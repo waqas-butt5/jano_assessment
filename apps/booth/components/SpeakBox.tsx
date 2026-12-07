@@ -19,6 +19,7 @@ type SpeakBoxProps = {
 export function SpeakBox({ language, value, onChange, disabled, onAudio, onRaw, onVoiceUsed }: SpeakBoxProps) {
   const [listening, setListening] = useState(false);
   const [editedLocal, setEditedLocal] = useState(false);
+  const editedLocalRef = useRef(false);
   const [speechState, setSpeechState] = useState({ raw: '', interim: '' });
   const recognizerRef = useRef<ReturnType<typeof createRecognizer> | null>(null);
   const recorderRef = useRef<{ stop(): Promise<Blob> } | null>(null);
@@ -41,16 +42,17 @@ export function SpeakBox({ language, value, onChange, disabled, onAudio, onRaw, 
     }
     setListening(false);
     setSpeechState((prev) => {
-      if (!editedLocal && prev.raw.trim()) onChange(prev.raw.trim());
+      if (!editedLocalRef.current && prev.raw.trim()) onChange(prev.raw.trim());
       onRaw?.(prev.raw.trim() || null);
       return { ...prev, interim: '' };
     });
-  }, [editedLocal, onAudio, onChange, onRaw]);
+  }, [onAudio, onChange, onRaw]);
 
   const startListening = useCallback(async () => {
     if (!canSpeak || disabled) return;
     onVoiceUsed?.();
     resetSpeech();
+    editedLocalRef.current = false;
     setEditedLocal(false);
     setListening(true);
     try {
@@ -63,7 +65,7 @@ export function SpeakBox({ language, value, onChange, disabled, onAudio, onRaw, 
         setSpeechState((prev) => {
           const next = applySpeechEvent(prev, { final: false, text });
           onRaw?.(next.raw.trim() || null);
-          if (!editedLocal) onChange(next.raw.trim() ? `${next.raw} ${next.interim}`.trim() : next.interim);
+          if (!editedLocalRef.current) onChange(next.raw.trim() ? `${next.raw} ${next.interim}`.trim() : next.interim);
           return next;
         });
       },
@@ -71,7 +73,7 @@ export function SpeakBox({ language, value, onChange, disabled, onAudio, onRaw, 
         setSpeechState((prev) => {
           const next = applySpeechEvent(prev, { final: true, text });
           onRaw?.(next.raw.trim() || null);
-          if (!editedLocal) onChange(next.raw.trim());
+          if (!editedLocalRef.current) onChange(next.raw.trim());
           return next;
         });
       },
@@ -81,7 +83,7 @@ export function SpeakBox({ language, value, onChange, disabled, onAudio, onRaw, 
     });
     recognizerRef.current = recognizer;
     recognizer.start();
-  }, [canSpeak, disabled, editedLocal, language, onChange, onRaw, onVoiceUsed, resetSpeech, stopListening]);
+  }, [canSpeak, disabled, language, onChange, onRaw, onVoiceUsed, resetSpeech, stopListening]);
 
   useEffect(() => {
     if (disabled && listening) void stopListening();
@@ -118,6 +120,7 @@ export function SpeakBox({ language, value, onChange, disabled, onAudio, onRaw, 
           value={displayValue}
           disabled={disabled}
           onChange={(event) => {
+            editedLocalRef.current = true;
             setEditedLocal(true);
             onChange(event.target.value);
           }}

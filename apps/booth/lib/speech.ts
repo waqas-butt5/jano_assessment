@@ -10,6 +10,7 @@ type SpeechRecognitionLike = {
 };
 
 type SpeechRecognitionEventLike = {
+  resultIndex: number;
   results: { length: number; [index: number]: { isFinal: boolean; [index: number]: { transcript: string } } };
 };
 
@@ -36,7 +37,7 @@ export function createRecognizer(
   recognition.interimResults = true;
   recognition.lang = lang;
   recognition.onresult = (event) => {
-    for (let i = 0; i < event.results.length; i++) {
+    for (let i = event.resultIndex; i < event.results.length; i++) {
       const result = event.results[i];
       const text = result[0]?.transcript ?? '';
       if (!text.trim()) continue;

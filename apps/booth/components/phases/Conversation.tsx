@@ -108,9 +108,10 @@ export function Conversation({
               type="button"
               className="min-h-11"
               disabled={inputsDisabled || !answer.trim()}
+              aria-busy={busy || undefined}
               onClick={() => void send()}
             >
-              Send answer
+              {busy ? 'Sending…' : 'Send answer'}
             </Button>
           </div>
         </div>
