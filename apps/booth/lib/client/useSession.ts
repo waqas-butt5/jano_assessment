@@ -9,6 +9,8 @@ import {
   getHealth,
   postAnswer,
   postMeasurements,
+  postSummaryReply,
+  postTick,
   retrySession,
   startSession,
   type AnswerInput,
@@ -54,6 +56,25 @@ export function useSession() {
     void load(controller.signal, ticket);
     return () => controller.abort();
   }, [load]);
+
+  useEffect(() => {
+    if (!view.polling || !view.consultationId) return;
+    const consultationId = view.consultationId;
+    const interval = window.setInterval(() => {
+      void (async () => {
+        try {
+          const next = await postTick(consultationId, life.current?.signal);
+          if (viewRef.current.consultationId !== consultationId) return;
+          setView(next);
+        } catch (error) {
+          if (life.current?.signal.aborted || viewRef.current.consultationId !== consultationId) return;
+          if (isAbort(error)) return;
+          applyFailure(error);
+        }
+      })();
+    }, 1000);
+    return () => window.clearInterval(interval);
+  }, [view.polling, view.consultationId, applyFailure]);
 
   const start = useCallback(
     async (input: StartInput) => {
@@ -222,5 +243,45 @@ export function useSession() {
     [applyFailure],
   );
 
-  return { view, health, busy, start, retry, sendAnswer, submitReadings, stopSession, acknowledgeStop, speechLanguage };
+  const sendSummary = useCallback(
+    async (input: AnswerInput) => {
+      const current = viewRef.current;
+      if (!current.consultationId) return;
+      const ticket = ++generation.current;
+      setBusy(true);
+      try {
+        const next = await postSummaryReply(current.consultationId, input, life.current?.signal);
+        if (generation.current !== ticket) return;
+        if (next.error) {
+          setView((prev) => ({ ...prev, consultationId: next.consultationId ?? prev.consultationId, error: next.error }));
+          return;
+        }
+        setView(next);
+      } catch (error) {
+        if (life.current?.signal.aborted || generation.current !== ticket) return;
+        if (isAbort(error)) {
+          applyFailure(new ApiError('The booth did not answer in time. Try again.', true));
+          return;
+        }
+        applyFailure(error);
+      } finally {
+        if (generation.current === ticket) setBusy(false);
+      }
+    },
+    [applyFailure],
+  );
+
+  return {
+    view,
+    health,
+    busy,
+    start,
+    retry,
+    sendAnswer,
+    sendSummary,
+    submitReadings,
+    stopSession,
+    acknowledgeStop,
+    speechLanguage,
+  };
 }

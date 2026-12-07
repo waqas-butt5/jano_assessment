@@ -2,16 +2,29 @@
 
 import { TurnBanner } from '@/components/TurnBanner';
 import { Header } from '@/components/Header';
+import { AlertScreen } from '@/components/phases/AlertScreen';
 import { Conversation } from '@/components/phases/Conversation';
 import { IntakeForm } from '@/components/phases/IntakeForm';
 import { MeasurementCard } from '@/components/phases/MeasurementCard';
+import { PatientSummary } from '@/components/phases/PatientSummary';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { useSession } from '@/lib/client/useSession';
 
 export function BoothApp() {
-  const { view, health, busy, start, retry, sendAnswer, submitReadings, stopSession, acknowledgeStop, speechLanguage } =
-    useSession();
+  const {
+    view,
+    health,
+    busy,
+    start,
+    retry,
+    sendAnswer,
+    sendSummary,
+    submitReadings,
+    stopSession,
+    acknowledgeStop,
+    speechLanguage,
+  } = useSession();
   const showStopSession = view.phase !== 'intake' && view.phase !== 'stopped';
 
   return (
@@ -97,6 +110,24 @@ export function BoothApp() {
             language={speechLanguage}
             onSend={(input) => void sendAnswer(input)}
             onRetry={() => void retry()}
+          />
+        ) : view.phase === 'alert' && view.alert ? (
+          <AlertScreen
+            alert={view.alert}
+            physicianSummaryText={view.physicianSummaryText}
+            statusMessage={view.statusMessage}
+            polling={view.polling}
+          />
+        ) : view.phase === 'patient_summary' && view.patientSummary ? (
+          <PatientSummary
+            version={view.patientSummary.version}
+            text={view.patientSummary.text}
+            clarify={view.patientSummary.clarify}
+            polling={view.polling}
+            statusMessage={view.statusMessage}
+            busy={busy}
+            language={speechLanguage}
+            onSend={(input) => void sendSummary(input)}
           />
         ) : (
           <p>Session in progress</p>

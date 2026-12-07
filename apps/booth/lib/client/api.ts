@@ -100,5 +100,17 @@ export function postMeasurements(consultationId: string, input: ReadingsInput, s
   ) as Promise<BoothView>;
 }
 
+export function postSummaryReply(consultationId: string, input: AnswerInput, signal?: AbortSignal) {
+  return request(
+    `/api/sessions/${encodeURIComponent(consultationId)}/summary-replies`,
+    { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) },
+    120_000,
+  ) as Promise<BoothView>;
+}
+
+export function postTick(consultationId: string, signal?: AbortSignal) {
+  return request(`/api/sessions/${encodeURIComponent(consultationId)}/tick`, { method: 'POST', signal }, 120_000) as Promise<BoothView>;
+}
+
 export type { AnswerInput, ReadingsInput };
 export { LOAD_ERROR };
