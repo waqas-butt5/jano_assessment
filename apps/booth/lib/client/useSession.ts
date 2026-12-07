@@ -9,13 +9,14 @@ import {
   getHealth,
   postAnswer,
   postMeasurements,
+  postFinish,
   postSummaryReply,
   postTick,
   retrySession,
   startSession,
   type AnswerInput,
 } from './api';
-import { intakeView, type BoothView, type CloseReason, type HealthStatus, type StartInput } from './types';
+import { intakeView, type BoothView, type CloseReason, type FinishInput, type HealthStatus, type StartInput } from './types';
 
 function isAbort(error: unknown) {
   return error instanceof Error && error.name === 'AbortError';
@@ -28,6 +29,7 @@ export function useSession() {
   const viewRef = useRef(view);
   const startBody = useRef<StartInput | null>(null);
   const [speechLanguage, setSpeechLanguage] = useState('en-US');
+  const [savedNotice, setSavedNotice] = useState(false);
   const life = useRef<AbortController | null>(null);
   const generation = useRef(0);
   viewRef.current = view;
@@ -81,6 +83,7 @@ export function useSession() {
       const ticket = ++generation.current;
       startBody.current = input;
       setSpeechLanguage(input.speechLanguage);
+      setSavedNotice(false);
       setBusy(true);
       try {
         const next = await startSession(input, life.current?.signal);
@@ -243,6 +246,44 @@ export function useSession() {
     [applyFailure],
   );
 
+  const finish = useCallback(
+    async (input: FinishInput) => {
+      const current = viewRef.current;
+      if (!current.consultationId) return;
+      const ticket = ++generation.current;
+      setBusy(true);
+      try {
+        const next = await postFinish(current.consultationId, input, life.current?.signal);
+        if (generation.current !== ticket) return;
+        if (next.error) {
+          setView((prev) => ({ ...prev, consultationId: next.consultationId ?? prev.consultationId, error: next.error }));
+          return;
+        }
+        startBody.current = null;
+        setSavedNotice(true);
+        setView(intakeView(current.mode));
+      } catch (error) {
+        if (life.current?.signal.aborted || generation.current !== ticket) return;
+        if (isAbort(error)) {
+          applyFailure(new ApiError('The booth did not answer in time. Try again.', true));
+          return;
+        }
+        if (error instanceof ApiError && error.reminder) {
+          setView((prev) => ({
+            ...prev,
+            reminderShown: true,
+            error: { message: error.message, retryable: false },
+          }));
+          return;
+        }
+        applyFailure(error);
+      } finally {
+        if (generation.current === ticket) setBusy(false);
+      }
+    },
+    [applyFailure],
+  );
+
   const sendSummary = useCallback(
     async (input: AnswerInput) => {
       const current = viewRef.current;
@@ -275,10 +316,12 @@ export function useSession() {
     view,
     health,
     busy,
+    savedNotice,
     start,
     retry,
     sendAnswer,
     sendSummary,
+    finish,
     submitReadings,
     stopSession,
     acknowledgeStop,

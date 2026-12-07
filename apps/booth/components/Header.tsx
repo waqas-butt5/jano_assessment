@@ -7,11 +7,13 @@ const STEPS = ['Intake', 'Conversation', 'Readings', 'Summary', 'Review'] as con
 export function Header({
   mode,
   aiUp,
+  savedNotice,
   showStopSession,
   onStop,
 }: {
   mode: 'demo' | 'model';
   aiUp: boolean;
+  savedNotice?: boolean;
   showStopSession?: boolean;
   onStop?: (reason: CloseReason) => void;
 }) {
@@ -28,6 +30,11 @@ export function Header({
         </ol>
       </div>
       <div className="flex flex-wrap items-center gap-3">
+        {savedNotice ? (
+          <p role="status" aria-live="polite" className="text-sm font-medium text-primary">
+            Session saved
+          </p>
+        ) : null}
         {showStopSession && onStop ? <StopDialog onStop={onStop} /> : null}
         <Badge variant="secondary">{mode === 'demo' ? 'Demo mode' : 'Model mode'}</Badge>
         <p className="text-sm text-muted-foreground">{aiUp ? 'AI service ready' : 'AI service unavailable'}</p>

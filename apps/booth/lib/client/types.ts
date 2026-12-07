@@ -37,6 +37,15 @@ export type ReadingsInput = {
   failureReason: string | null;
 };
 
+export type FinishInput = {
+  accuracy: number | null;
+  missing: string;
+  wrong: string;
+  notes: string;
+  ratedBy: string;
+  skip: boolean;
+};
+
 export type StartInput = {
   confirmedBy: string;
   age: number;

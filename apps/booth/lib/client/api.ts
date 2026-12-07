@@ -1,9 +1,10 @@
-import type { AnswerInput, BoothView, CloseReason, HealthStatus, ReadingsInput, StartInput } from './types';
+import type { AnswerInput, BoothView, CloseReason, FinishInput, HealthStatus, ReadingsInput, StartInput } from './types';
 
 export class ApiError extends Error {
   constructor(
     message: string,
     readonly retryable: boolean,
+    readonly reminder = false,
   ) {
     super(message);
     this.name = 'ApiError';
@@ -27,11 +28,11 @@ async function readBody(response: Response): Promise<unknown> {
   }
 }
 
-function errorBody(body: unknown): { message: string; retryable: boolean } | null {
+function errorBody(body: unknown): { message: string; retryable: boolean; reminder: boolean } | null {
   if (!body || typeof body !== 'object' || !('error' in body)) return null;
-  const error = (body as { error?: { message?: unknown; retryable?: unknown } }).error;
+  const error = (body as { error?: { message?: unknown; retryable?: unknown; reminder?: unknown } }).error;
   if (!error || typeof error.message !== 'string' || !error.message.trim()) return null;
-  return { message: error.message, retryable: Boolean(error.retryable) };
+  return { message: error.message, retryable: Boolean(error.retryable), reminder: Boolean(error.reminder) };
 }
 
 async function request(path: string, init: RequestInit, ms: number): Promise<unknown> {
@@ -51,7 +52,11 @@ async function request(path: string, init: RequestInit, ms: number): Promise<unk
   const body = await readBody(response);
   if (!response.ok) {
     const parsed = errorBody(body);
-    throw new ApiError(parsed?.message ?? 'The request could not be completed.', parsed?.retryable ?? response.status >= 500);
+    throw new ApiError(
+      parsed?.message ?? 'The request could not be completed.',
+      parsed?.retryable ?? response.status >= 500,
+      parsed?.reminder ?? false,
+    );
   }
   return body;
 }
@@ -110,6 +115,14 @@ export function postSummaryReply(consultationId: string, input: AnswerInput, sig
 
 export function postTick(consultationId: string, signal?: AbortSignal) {
   return request(`/api/sessions/${encodeURIComponent(consultationId)}/tick`, { method: 'POST', signal }, 120_000) as Promise<BoothView>;
+}
+
+export function postFinish(consultationId: string, input: FinishInput, signal?: AbortSignal) {
+  return request(
+    `/api/sessions/${encodeURIComponent(consultationId)}/finish`,
+    { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) },
+    120_000,
+  ) as Promise<BoothView>;
 }
 
 export type { AnswerInput, ReadingsInput };

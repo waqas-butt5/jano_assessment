@@ -6,6 +6,7 @@ import { AlertScreen } from '@/components/phases/AlertScreen';
 import { Conversation } from '@/components/phases/Conversation';
 import { IntakeForm } from '@/components/phases/IntakeForm';
 import { MeasurementCard } from '@/components/phases/MeasurementCard';
+import { DoctorReview } from '@/components/phases/DoctorReview';
 import { PatientSummary } from '@/components/phases/PatientSummary';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -23,6 +24,8 @@ export function BoothApp() {
     submitReadings,
     stopSession,
     acknowledgeStop,
+    finish,
+    savedNotice,
     speechLanguage,
   } = useSession();
   const showStopSession = view.phase !== 'intake' && view.phase !== 'stopped';
@@ -32,6 +35,7 @@ export function BoothApp() {
       <Header
         mode={health?.mode ?? view.mode}
         aiUp={health?.ai === 'up'}
+        savedNotice={savedNotice}
         showStopSession={showStopSession}
         onStop={(reason) => void stopSession(reason)}
       />
@@ -128,6 +132,15 @@ export function BoothApp() {
             busy={busy}
             language={speechLanguage}
             onSend={(input) => void sendSummary(input)}
+          />
+        ) : view.phase === 'doctor_review' && view.physicianSummaryText ? (
+          <DoctorReview
+            text={view.physicianSummaryText}
+            alert={view.alert}
+            reminderShown={view.reminderShown}
+            busy={busy}
+            error={view.error?.message ?? null}
+            onFinish={(input) => void finish(input)}
           />
         ) : (
           <p>Session in progress</p>
