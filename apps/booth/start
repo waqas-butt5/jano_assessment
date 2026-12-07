@@ -16,7 +16,9 @@ python tools/run_ai.py > .ai-data/run_ai.log 2>&1 &
 AI_PID=$!
 cleanup() {
   kill -INT "$AI_PID" 2>/dev/null || true
-  kill "$NODE_PID" 2>/dev/null || true
+  if [ -n "${NODE_PID:-}" ]; then
+    kill "$NODE_PID" 2>/dev/null || true
+  fi
 }
 trap cleanup EXIT INT TERM
 ready=0
