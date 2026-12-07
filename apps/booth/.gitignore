@@ -1,7 +1,7 @@
 booth.env
 .ai-venv/
 .ai-data/
-sessions/
+/sessions/
 node_modules/
 dist/
 .next/
