@@ -37,6 +37,7 @@ export function BoothApp() {
         aiUp={health?.ai === 'up'}
         savedNotice={savedNotice}
         showStopSession={showStopSession}
+        stopDisabled={busy}
         onStop={(reason) => void stopSession(reason)}
       />
       <main className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-4 py-6 sm:px-8">
@@ -112,7 +113,7 @@ export function BoothApp() {
             error={view.error}
             busy={busy}
             language={speechLanguage}
-            onSend={(input) => void sendAnswer(input)}
+            onSend={(input) => sendAnswer(input)}
             onRetry={() => void retry()}
           />
         ) : view.phase === 'alert' && view.alert ? (
@@ -131,7 +132,7 @@ export function BoothApp() {
             statusMessage={view.statusMessage}
             busy={busy}
             language={speechLanguage}
-            onSend={(input) => void sendSummary(input)}
+            onSend={(input) => sendSummary(input)}
           />
         ) : view.phase === 'doctor_review' && view.physicianSummaryText ? (
           <DoctorReview

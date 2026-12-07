@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom/vitest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -69,6 +69,27 @@ describe('PatientSummary', () => {
     );
     expect(screen.getByText('Please say whether the summary is right.')).toBeInTheDocument();
     expect(screen.getByText((_, element) => element?.tagName === 'P' && element.textContent === SUMMARY_TEXT)).toBeInTheDocument();
+  });
+
+  it('keeps the reply when onSend rejects', async () => {
+    const onSend = vi.fn().mockRejectedValue(new Error('network'));
+    render(
+      <PatientSummary
+        version={1}
+        text={SUMMARY_TEXT}
+        clarify={null}
+        polling={false}
+        statusMessage={null}
+        busy={false}
+        language="en-US"
+        onSend={onSend}
+      />,
+    );
+    const field = screen.getByLabelText(/What the AI will receive/i);
+    await userEvent.type(field, "Yes, that's correct");
+    await userEvent.click(screen.getByRole('button', { name: 'Send to the AI' }));
+    await waitFor(() => expect(onSend).toHaveBeenCalled());
+    expect(field).toHaveValue("Yes, that's correct");
   });
 
   it('hides send while polling and shows waiting copy', () => {

@@ -16,7 +16,7 @@ type ConversationProps = {
   error: { message: string; retryable: boolean } | null;
   busy: boolean;
   language: string;
-  onSend: (input: AnswerInput) => void;
+  onSend: (input: AnswerInput) => void | Promise<void>;
   onRetry: () => void;
 };
 
@@ -62,17 +62,21 @@ export function Conversation({
     const text = answer.trim();
     if (!text || inputsDisabled) return;
     const mode = usedVoice ? 'voice' : 'typed';
-    onSend({
-      text,
-      mode,
-      sttRaw: mode === 'voice' ? sttRaw : null,
-      speechLanguage: mode === 'voice' ? language : null,
-      audioBase64: mode === 'voice' ? await audioToBase64(audio) : null,
-    });
-    setAnswer('');
-    setSttRaw(null);
-    setAudio(null);
-    setUsedVoice(false);
+    try {
+      await onSend({
+        text,
+        mode,
+        sttRaw: mode === 'voice' ? sttRaw : null,
+        speechLanguage: mode === 'voice' ? language : null,
+        audioBase64: mode === 'voice' ? await audioToBase64(audio) : null,
+      });
+      setAnswer('');
+      setSttRaw(null);
+      setAudio(null);
+      setUsedVoice(false);
+    } catch {
+      // UX-004: keep draft when send fails
+    }
   };
 
   return (

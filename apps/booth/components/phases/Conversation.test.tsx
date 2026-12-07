@@ -66,6 +66,16 @@ describe('Conversation', () => {
     expect(screen.getByRole('status')).toHaveTextContent('The consultation summary is being prepared.');
   });
 
+  it('keeps the textarea value when onSend rejects', async () => {
+    const onSend = vi.fn().mockRejectedValue(new Error('network'));
+    render(<Conversation {...baseProps} onSend={onSend} />);
+    const field = screen.getByLabelText(/What the AI will receive/i);
+    await userEvent.type(field, 'Cough for three days');
+    await userEvent.click(screen.getByRole('button', { name: 'Send answer' }));
+    await waitFor(() => expect(onSend).toHaveBeenCalled());
+    expect(field).toHaveValue('Cough for three days');
+  });
+
   it('shows Retry for retryable errors without removing the transcript', async () => {
     const onRetry = vi.fn();
     render(
@@ -83,6 +93,11 @@ describe('Conversation', () => {
 });
 
 describe('StopDialog', () => {
+  it('disables the trigger when disabled is true', () => {
+    render(<StopDialog onStop={vi.fn()} disabled />);
+    expect(screen.getByRole('button', { name: 'Stop session' })).toBeDisabled();
+  });
+
   it('calls onStop when Patient left is chosen', async () => {
     const onStop = vi.fn();
     render(<StopDialog onStop={onStop} />);

@@ -16,6 +16,7 @@ export type BoothView = {
   polling: boolean;
   endState: 'in_progress' | 'completed' | 'alert' | 'stopped' | 'error' | null;
   reminderShown: boolean;
+  speechLanguage: string;
 };
 
 export type BoothViewError = { message: string; retryable: boolean } | null;
@@ -51,6 +52,7 @@ export function toView(session: SessionFile | null, live: LiveState | null, mode
       polling: false,
       endState: null,
       reminderShown: live?.reminderShown ?? false,
+      speechLanguage: 'en-US',
     };
   }
   const state: LiveState = live ?? {
@@ -86,5 +88,6 @@ export function toView(session: SessionFile | null, live: LiveState | null, mode
     polling: placed.polling,
     endState: session.end_state,
     reminderShown: state.reminderShown,
+    speechLanguage: state.speechLanguage,
   };
 }

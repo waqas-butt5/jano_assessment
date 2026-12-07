@@ -14,7 +14,7 @@ afterEach(() => {
 
 const CONSULTATION_ID = 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee';
 
-function conversationView(): BoothView {
+function conversationView(speechLanguage = 'en-US'): BoothView {
   return {
     consultationId: CONSULTATION_ID,
     phase: 'conversation',
@@ -35,6 +35,7 @@ function conversationView(): BoothView {
     polling: false,
     endState: 'in_progress',
     reminderShown: false,
+    speechLanguage,
   };
 }
 
@@ -60,6 +61,8 @@ function SessionHarness() {
 
   if (view.phase === 'conversation' && view.question) {
     return (
+      <>
+        <p data-testid="speech-lang">{speechLanguage}</p>
       <Conversation
         question={view.question}
         transcript={view.transcript}
@@ -72,6 +75,7 @@ function SessionHarness() {
         onSend={() => void sendAnswer({ text: '', mode: 'typed', sttRaw: null, speechLanguage: null, audioBase64: null })}
         onRetry={() => void retry()}
       />
+      </>
     );
   }
 
@@ -95,6 +99,13 @@ describe('useSession resume after refresh', () => {
         name: 'Is there anything else you would like to add? (API demo)',
       }),
     ).toBeInTheDocument();
+  });
+
+  it('uses speechLanguage from GET /api/sessions/current', async () => {
+    mockFetchForCurrent(conversationView('fil-PH'));
+    render(<SessionHarness />);
+    await screen.findByRole('heading', { name: /anything else/i });
+    expect(screen.getByTestId('speech-lang')).toHaveTextContent('fil-PH');
   });
 
   it('keeps intake when GET /api/sessions/current returns intake', async () => {

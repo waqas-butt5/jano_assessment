@@ -9,12 +9,14 @@ export function Header({
   aiUp,
   savedNotice,
   showStopSession,
+  stopDisabled,
   onStop,
 }: {
   mode: 'demo' | 'model';
   aiUp: boolean;
   savedNotice?: boolean;
   showStopSession?: boolean;
+  stopDisabled?: boolean;
   onStop?: (reason: CloseReason) => void;
 }) {
   return (
@@ -35,7 +37,7 @@ export function Header({
             Session saved
           </p>
         ) : null}
-        {showStopSession && onStop ? <StopDialog onStop={onStop} /> : null}
+        {showStopSession && onStop ? <StopDialog onStop={onStop} disabled={stopDisabled} /> : null}
         <Badge variant="secondary">{mode === 'demo' ? 'Demo mode' : 'Model mode'}</Badge>
         <p className="text-sm text-muted-foreground">{aiUp ? 'AI service ready' : 'AI service unavailable'}</p>
       </div>

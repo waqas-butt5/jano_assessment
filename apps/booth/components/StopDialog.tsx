@@ -20,7 +20,7 @@ const REASONS: { value: CloseReason; label: string }[] = [
   { value: 'staff_terminated', label: 'Staff stopped' },
 ];
 
-export function StopDialog({ onStop }: { onStop: (reason: CloseReason) => void }) {
+export function StopDialog({ onStop, disabled }: { onStop: (reason: CloseReason) => void; disabled?: boolean }) {
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState<CloseReason>('patient_exit');
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -41,7 +41,14 @@ export function StopDialog({ onStop }: { onStop: (reason: CloseReason) => void }
 
   return (
     <>
-      <Button ref={triggerRef} type="button" variant="outline" className="min-h-11" onClick={() => setOpen(true)}>
+      <Button
+        ref={triggerRef}
+        type="button"
+        variant="outline"
+        className="min-h-11"
+        disabled={disabled}
+        onClick={() => setOpen(true)}
+      >
         Stop session
       </Button>
       <Dialog open={open} onOpenChange={handleOpenChange}>

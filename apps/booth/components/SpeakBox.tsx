@@ -89,6 +89,12 @@ export function SpeakBox({ language, value, onChange, disabled, onAudio, onRaw, 
     if (disabled && listening) void stopListening();
   }, [disabled, listening, stopListening]);
 
+  useEffect(() => {
+    return () => {
+      if (listening) void stopListening();
+    };
+  }, [listening, stopListening]);
+
   const displayValue =
     listening && !editedLocal
       ? `${speechState.raw} ${speechState.interim}`.trim() || value

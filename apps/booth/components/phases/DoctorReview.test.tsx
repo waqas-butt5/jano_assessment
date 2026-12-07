@@ -54,6 +54,30 @@ describe('DoctorReview', () => {
     });
   });
 
+  it('calls onFinish with skip after Continue without rating in the dialog', async () => {
+    const onFinish = vi.fn();
+    render(
+      <DoctorReview
+        text={'## Subjective\n\nCough.'}
+        alert={null}
+        reminderShown={false}
+        busy={false}
+        error={null}
+        onFinish={onFinish}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Start next patient' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Continue without rating' }));
+    expect(onFinish).toHaveBeenCalledWith({
+      accuracy: null,
+      missing: '',
+      wrong: '',
+      notes: '',
+      ratedBy: '',
+      skip: true,
+    });
+  });
+
   it('skips rating immediately after the reminder was shown', async () => {
     const onFinish = vi.fn();
     render(

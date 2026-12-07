@@ -32,7 +32,13 @@ export function useSession() {
   const [savedNotice, setSavedNotice] = useState(false);
   const life = useRef<AbortController | null>(null);
   const generation = useRef(0);
+  const tickInFlight = useRef(false);
   viewRef.current = view;
+
+  const adoptView = useCallback((next: BoothView) => {
+    setView(next);
+    setSpeechLanguage(next.speechLanguage);
+  }, []);
 
   const applyFailure = useCallback((error: unknown) => {
     const message = error instanceof Error ? error.message : 'The request could not be completed.';
@@ -45,11 +51,11 @@ export function useSession() {
     if (signal.aborted || generation.current !== ticket) return;
     if (healthResult.status === 'fulfilled') setHealth(healthResult.value);
     if (currentResult.status === 'fulfilled') {
-      setView(currentResult.value);
+      adoptView(currentResult.value);
       return;
     }
     setView((prev) => ({ ...prev, error: { message: LOAD_ERROR, retryable: true } }));
-  }, []);
+  }, [adoptView]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -63,20 +69,27 @@ export function useSession() {
     if (!view.polling || !view.consultationId) return;
     const consultationId = view.consultationId;
     const interval = window.setInterval(() => {
+      if (tickInFlight.current) return;
+      tickInFlight.current = true;
       void (async () => {
         try {
           const next = await postTick(consultationId, life.current?.signal);
           if (viewRef.current.consultationId !== consultationId) return;
-          setView(next);
+          adoptView(next);
         } catch (error) {
           if (life.current?.signal.aborted || viewRef.current.consultationId !== consultationId) return;
           if (isAbort(error)) return;
           applyFailure(error);
+        } finally {
+          tickInFlight.current = false;
         }
       })();
     }, 1000);
-    return () => window.clearInterval(interval);
-  }, [view.polling, view.consultationId, applyFailure]);
+    return () => {
+      window.clearInterval(interval);
+      tickInFlight.current = false;
+    };
+  }, [view.polling, view.consultationId, adoptView, applyFailure]);
 
   const start = useCallback(
     async (input: StartInput) => {
@@ -97,7 +110,7 @@ export function useSession() {
           return;
         }
         startBody.current = null;
-        setView(next);
+        adoptView(next);
       } catch (error) {
         if (life.current?.signal.aborted || generation.current !== ticket) return;
         if (isAbort(error)) {
@@ -109,7 +122,7 @@ export function useSession() {
         if (generation.current === ticket) setBusy(false);
       }
     },
-    [applyFailure],
+    [adoptView, applyFailure],
   );
 
   const reload = useCallback(async () => {
@@ -144,7 +157,7 @@ export function useSession() {
         return;
       }
       startBody.current = null;
-      setView(next);
+      adoptView(next);
     } catch (error) {
       if (life.current?.signal.aborted || generation.current !== ticket) return;
       if (isAbort(error)) {
@@ -155,7 +168,7 @@ export function useSession() {
     } finally {
       if (generation.current === ticket) setBusy(false);
     }
-  }, [applyFailure, reload, start]);
+  }, [adoptView, applyFailure, reload, start]);
 
   const sendAnswer = useCallback(
     async (input: AnswerInput) => {
@@ -168,21 +181,22 @@ export function useSession() {
         if (generation.current !== ticket) return;
         if (next.error) {
           setView((prev) => ({ ...prev, consultationId: next.consultationId ?? prev.consultationId, error: next.error }));
-          return;
+          throw new ApiError(next.error.message, next.error.retryable);
         }
-        setView(next);
+        adoptView(next);
       } catch (error) {
         if (life.current?.signal.aborted || generation.current !== ticket) return;
         if (isAbort(error)) {
           applyFailure(new ApiError('The booth did not answer in time. Try again.', true));
-          return;
+          throw error;
         }
         applyFailure(error);
+        throw error;
       } finally {
         if (generation.current === ticket) setBusy(false);
       }
     },
-    [applyFailure],
+    [adoptView, applyFailure],
   );
 
   const stopSession = useCallback(
@@ -194,7 +208,7 @@ export function useSession() {
       try {
         const next = await closeSession(current.consultationId, reason, life.current?.signal);
         if (generation.current !== ticket) return;
-        setView(next);
+        adoptView(next);
       } catch (error) {
         if (life.current?.signal.aborted || generation.current !== ticket) return;
         if (isAbort(error)) {
@@ -206,11 +220,13 @@ export function useSession() {
         if (generation.current === ticket) setBusy(false);
       }
     },
-    [applyFailure],
+    [adoptView, applyFailure],
   );
 
   const acknowledgeStop = useCallback(() => {
-    setView((prev) => intakeView(prev.mode));
+    const next = intakeView(viewRef.current.mode);
+    setView(next);
+    setSpeechLanguage(next.speechLanguage);
     startBody.current = null;
   }, []);
 
@@ -231,7 +247,7 @@ export function useSession() {
           setView((prev) => ({ ...prev, consultationId: next.consultationId ?? prev.consultationId, error: next.error }));
           return;
         }
-        setView(next);
+        adoptView(next);
       } catch (error) {
         if (life.current?.signal.aborted || generation.current !== ticket) return;
         if (isAbort(error)) {
@@ -243,7 +259,7 @@ export function useSession() {
         if (generation.current === ticket) setBusy(false);
       }
     },
-    [applyFailure],
+    [adoptView, applyFailure],
   );
 
   const finish = useCallback(
@@ -261,7 +277,9 @@ export function useSession() {
         }
         startBody.current = null;
         setSavedNotice(true);
-        setView(intakeView(current.mode));
+        const intake = intakeView(current.mode);
+        setView(intake);
+        setSpeechLanguage(intake.speechLanguage);
       } catch (error) {
         if (life.current?.signal.aborted || generation.current !== ticket) return;
         if (isAbort(error)) {
@@ -295,21 +313,22 @@ export function useSession() {
         if (generation.current !== ticket) return;
         if (next.error) {
           setView((prev) => ({ ...prev, consultationId: next.consultationId ?? prev.consultationId, error: next.error }));
-          return;
+          throw new ApiError(next.error.message, next.error.retryable);
         }
-        setView(next);
+        adoptView(next);
       } catch (error) {
         if (life.current?.signal.aborted || generation.current !== ticket) return;
         if (isAbort(error)) {
           applyFailure(new ApiError('The booth did not answer in time. Try again.', true));
-          return;
+          throw error;
         }
         applyFailure(error);
+        throw error;
       } finally {
         if (generation.current === ticket) setBusy(false);
       }
     },
-    [applyFailure],
+    [adoptView, applyFailure],
   );
 
   return {

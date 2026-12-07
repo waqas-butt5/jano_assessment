@@ -14,6 +14,7 @@ export type BoothView = {
   polling: boolean;
   endState: 'in_progress' | 'completed' | 'alert' | 'stopped' | 'error' | null;
   reminderShown: boolean;
+  speechLanguage: string;
 };
 
 export type HealthStatus = {
@@ -72,5 +73,6 @@ export function intakeView(mode: BoothView['mode'] = 'demo'): BoothView {
     polling: false,
     endState: null,
     reminderShown: false,
+    speechLanguage: 'en-US',
   };
 }
