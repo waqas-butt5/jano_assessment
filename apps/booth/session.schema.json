@@ -1,0 +1,530 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://jano.care/schemas/booth-session-1.0.json",
+  "title": "Booth session (session.json)",
+  "description": "One file per session folder. Times are ISO 8601 with a time zone (e.g. 2026-12-04T10:02:11.120Z). Paths are relative to the session folder. Never store names, phone numbers, ID numbers or addresses.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "consultation_id",
+    "started_at",
+    "ended_at",
+    "end_state",
+    "app",
+    "ai",
+    "consent",
+    "patient",
+    "initial_readings",
+    "turns",
+    "reading_requests",
+    "alerts",
+    "patient_summary",
+    "physician_summary",
+    "rating",
+    "errors"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "reading": {
+      "type": "object",
+      "required": [
+        "metric",
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "metric": {
+          "enum": [
+            "bp_systolic",
+            "bp_diastolic",
+            "spo2",
+            "heart_rate",
+            "temperature_c",
+            "height_cm",
+            "weight_kg"
+          ]
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string"
+        }
+      }
+    },
+    "spoken": {
+      "type": "object",
+      "description": "One answer or summary reply as the patient gave it.",
+      "required": [
+        "mode",
+        "stt_raw_text",
+        "sent_text",
+        "edited",
+        "audio_file",
+        "speech_language",
+        "sent_at"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "voice",
+            "typed"
+          ]
+        },
+        "stt_raw_text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "What speech recognition produced, before any correction. null when typed."
+        },
+        "sent_text": {
+          "type": "string",
+          "description": "Exactly what was sent to the AI."
+        },
+        "edited": {
+          "type": "boolean",
+          "description": "true when sent_text differs from stt_raw_text."
+        },
+        "audio_file": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "e.g. audio/answer-01.webm; null when typed. The file must exist."
+        },
+        "speech_language": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "e.g. en-US, fil-PH"
+        },
+        "sent_at": {
+          "$ref": "#/$defs/time"
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "consultation_id": {
+      "$ref": "#/$defs/uuid"
+    },
+    "started_at": {
+      "$ref": "#/$defs/time"
+    },
+    "ended_at": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "end_state": {
+      "enum": [
+        "in_progress",
+        "completed",
+        "alert",
+        "stopped",
+        "error"
+      ]
+    },
+    "app": {
+      "type": "object",
+      "required": [
+        "name",
+        "version"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      }
+    },
+    "ai": {
+      "type": "object",
+      "required": [
+        "base_url",
+        "mode",
+        "profile"
+      ],
+      "properties": {
+        "base_url": {
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "demo",
+            "model"
+          ]
+        },
+        "profile": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "consent": {
+      "type": "object",
+      "required": [
+        "ai_conversation",
+        "audio_recording",
+        "confirmed_by",
+        "confirmed_at"
+      ],
+      "properties": {
+        "ai_conversation": {
+          "const": true
+        },
+        "audio_recording": {
+          "type": "boolean"
+        },
+        "confirmed_by": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The doctor's name or role, never the patient's."
+        },
+        "confirmed_at": {
+          "$ref": "#/$defs/time"
+        }
+      }
+    },
+    "patient": {
+      "type": "object",
+      "required": [
+        "age",
+        "sex",
+        "pregnancy_status"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "age": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 130
+        },
+        "sex": {
+          "enum": [
+            "F",
+            "M",
+            "other",
+            "unknown"
+          ]
+        },
+        "pregnancy_status": {
+          "enum": [
+            "not_pregnant",
+            "pregnant",
+            "not_applicable",
+            "prefer_not_to_say"
+          ]
+        }
+      }
+    },
+    "initial_readings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/reading"
+      }
+    },
+    "turns": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "index",
+          "question_id",
+          "question_text",
+          "asked_at",
+          "answer"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "question_id": {
+            "type": "string"
+          },
+          "question_text": {
+            "type": "string"
+          },
+          "asked_at": {
+            "$ref": "#/$defs/time"
+          },
+          "answer": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/spoken"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "null if the session ended before an answer."
+          }
+        }
+      }
+    },
+    "reading_requests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "request_id",
+          "requested_at",
+          "reason",
+          "metrics",
+          "outcome",
+          "submitted",
+          "failure_reason",
+          "submitted_at"
+        ],
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "requested_at": {
+            "$ref": "#/$defs/time"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "metrics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "outcome": {
+            "enum": [
+              "completed",
+              "not_completed",
+              "pending"
+            ]
+          },
+          "submitted": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/reading"
+            }
+          },
+          "failure_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "submitted_at": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        }
+      }
+    },
+    "alerts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "at",
+          "level",
+          "reason"
+        ],
+        "properties": {
+          "at": {
+            "$ref": "#/$defs/time"
+          },
+          "level": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "description": "the alert response's message"
+          }
+        }
+      }
+    },
+    "patient_summary": {
+      "type": "object",
+      "required": [
+        "versions",
+        "replies",
+        "confirmed_at"
+      ],
+      "properties": {
+        "versions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "summary_id",
+              "version",
+              "received_at",
+              "text"
+            ],
+            "properties": {
+              "summary_id": {
+                "type": "string"
+              },
+              "version": {
+                "type": "integer"
+              },
+              "received_at": {
+                "$ref": "#/$defs/time"
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "replies": {
+          "type": "array",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/spoken"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "summary_version"
+                ],
+                "properties": {
+                  "summary_version": {
+                    "type": "integer"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "confirmed_at": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "physician_summary": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "received_at",
+            "text"
+          ],
+          "properties": {
+            "received_at": {
+              "$ref": "#/$defs/time"
+            },
+            "text": {
+              "type": "string",
+              "description": "physician_summary_text from the API"
+            }
+          }
+        }
+      ]
+    },
+    "rating": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "accuracy",
+            "missing",
+            "wrong",
+            "notes",
+            "rated_at"
+          ],
+          "properties": {
+            "accuracy": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5,
+              "description": "1 = poor, 5 = fully accurate"
+            },
+            "missing": {
+              "type": "string"
+            },
+            "wrong": {
+              "type": "string"
+            },
+            "notes": {
+              "type": "string"
+            },
+            "rated_at": {
+              "$ref": "#/$defs/time"
+            },
+            "rated_by": {
+              "type": "string",
+              "description": "Doctor's name or role. Optional."
+            }
+          }
+        }
+      ],
+      "description": "Required whenever end_state is completed or alert. null only if the doctor skipped it after a reminder."
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "at",
+          "where",
+          "message"
+        ],
+        "properties": {
+          "at": {
+            "$ref": "#/$defs/time"
+          },
+          "where": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

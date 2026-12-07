@@ -1,0 +1,345 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Booth app: screen mockup (Jano brand)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>body{margin:0;background:#EFEBF3;font-family:Inter,system-ui,sans-serif;color:#21172B}
+header.doc{max-width:1280px;margin:0 auto;padding:32px 0 8px}header.doc h1{margin:0 0 8px;font-size:28px}header.doc p{margin:0 0 6px;color:#544A60;max-width:960px;line-height:1.5}
+.tokens{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 0}.tok{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #EBE7EF;border-radius:10px;padding:6px 10px;font-size:13px}.tok i{width:20px;height:20px;border-radius:6px;display:inline-block;border:1px solid #0001}
+section{max-width:1280px;margin:32px auto}.mock-title{font-size:18px;margin:0 0 10px}.frame{width:1280px;height:800px;overflow:hidden;border-radius:12px;box-shadow:0 10px 30px rgba(33,23,43,.12);background:#fff}
+input,select,textarea,button{font:inherit}a{color:#352546}</style></head><body>
+<header class="doc"><h1>Booth app: screen mockup</h1><p>Reference only, in Jano's brand (the same tokens as the Jano Provider Workbench). Six screens at 1280 by 800 showing the flow and the states the app must handle. All patient data is synthetic. Layout and wording are yours to improve; keep the colours, type and rounded corners.</p>
+<div class="tokens"><span class="tok"><i style="background:#352546"></i>Primary #352546</span><span class="tok"><i style="background:#21172B"></i>Text #21172B</span><span class="tok"><i style="background:#70657B"></i>Muted text #70657B</span><span class="tok"><i style="background:#E57561"></i>Accent (coral) #E57561</span><span class="tok"><i style="background:#F0C033"></i>Highlight (gold) #F0C033</span><span class="tok"><i style="background:#E42525"></i>Danger #E42525</span><span class="tok"><i style="background:#F7F5F9"></i>Background #F7F5F9</span><span class="tok"><i style="background:#EBE7EF"></i>Border #EBE7EF</span><span class="tok">Font: Inter 400/500/600/700</span><span class="tok">Corner radius: 12px</span></div></header>
+<section id="main"><h2 class="mock-title">1. Consent and patient details</h2><div class="frame">
+
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #F7F5F9; font-family: Inter, system-ui, sans-serif; color: #21172B; display: flex; flex-direction: column">
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 32px; background: #FFFFFF; border-bottom: 1px solid #EBE7EF">
+<div style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px">Jano <span style="font-weight: 500; color: #70657B">Booth intake</span></div>
+<ol style="display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; font-size: 13px; font-weight: 500">
+<li style="padding: 6px 12px; border-radius: 99px; background: #352546; color: #FFFFFF">1 Consent and details</li>
+<li style="padding: 6px 12px; border-radius: 99px; color: #70657B">2 Conversation</li>
+<li style="padding: 6px 12px; border-radius: 99px; color: #70657B">3 Patient summary</li>
+<li style="padding: 6px 12px; border-radius: 99px; color: #70657B">4 Doctor review</li>
+<li style="padding: 6px 12px; border-radius: 99px; color: #70657B">5 Saved</li>
+</ol>
+<div style="display: flex; gap: 8px; font-size: 13px; font-weight: 500">
+<span style="padding: 6px 12px; border-radius: 99px; background: #F2EEF6; color: #352546">AI service ready</span>
+<span style="padding: 6px 12px; border-radius: 99px; background: #F5F3F7; color: #544A60">Demo mode</span>
+</div>
+</header>
+<main style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 28px 32px">
+<section style="background: #FFFFFF; border: 1px solid #EBE7EF; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 20px">
+<div>
+<h1 style="margin: 0 0 6px; font-size: 24px">New session</h1>
+<p style="margin: 0; color: #70657B; font-size: 15px">Nothing is recorded until consent is confirmed.</p>
+</div>
+<h2 style="margin: 0; font-size: 16px">1. Consent</h2>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.45"><input type="checkbox" checked style="width: 22px; height: 22px; margin: 0; accent-color: #352546">The patient agrees to their voice being recorded and stored with this session.</label>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.45"><input type="checkbox" checked style="width: 22px; height: 22px; margin: 0; accent-color: #352546">The patient understands they will talk with an AI assistant before seeing the doctor, and can stop at any time.</label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: #544A60">Doctor confirming consent
+<input type="text" value="Dr. Reyes" style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #DCD5E3; border-radius: 8px; font-size: 15px; color: #21172B"></label>
+<div style="margin-top: auto; padding: 14px 16px; background: #F7F5F9; border-radius: 8px; font-size: 13px; color: #544A60; line-height: 1.5">Consent, doctor's name and time are saved with the session.</div>
+</section>
+<section style="background: #FFFFFF; border: 1px solid #EBE7EF; border-radius: 12px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<h2 style="margin: 0; font-size: 16px">2. Patient details <span style="font-weight: 400; color: #70657B">(required by the AI)</span></h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: #544A60">Age
+<input type="text" value="34" style="height: 44px; box-sizing: border-box; padding: 0 12px; border: 1px solid #DCD5E3; border-radius: 8px; font-size: 15px; color: #21172B"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: #544A60">Sex
+<select style="height: 44px; padding: 0 10px; border: 1px solid #DCD5E3; border-radius: 8px; font-size: 15px; color: #21172B; background: #FFFFFF"><option>Female</option><option>Male</option><option>Other</option><option>Not provided</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: #544A60">Pregnancy status
+<select style="height: 44px; padding: 0 10px; border: 1px solid #DCD5E3; border-radius: 8px; font-size: 15px; color: #21172B; background: #FFFFFF"><option>Not pregnant</option><option>Pregnant</option><option>Not applicable</option><option>Prefer not to say</option></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; color: #544A60">Visit
+<select style="height: 44px; padding: 0 10px; border: 1px solid #DCD5E3; border-radius: 8px; font-size: 15px; color: #21172B; background: #FFFFFF"><option>New patient</option><option>Returning</option></select></label>
+</div>
+<h3 style="margin: 4px 0 0; font-size: 14px">Readings already taken <span style="font-weight: 400; color: #70657B">(optional; the AI asks for missing ones)</span></h3>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; color: #544A60">BP systolic, mmHg<input type="text" value="118" style="height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid #DCD5E3; border-radius: 8px; font-size: 14px"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; color: #544A60">BP diastolic, mmHg<input type="text" value="76" style="height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid #DCD5E3; border-radius: 8px; font-size: 14px"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; color: #544A60">Oxygen, %<input type="text" value="" placeholder="Not taken" style="height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid #DCD5E3; border-radius: 8px; font-size: 14px"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; color: #544A60">Pulse, bpm<input type="text" value="" placeholder="Not taken" style="height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid #DCD5E3; border-radius: 8px; font-size: 14px"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; color: #544A60">Temperature, °C<input type="text" value="37.8" style="height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid #DCD5E3; border-radius: 8px; font-size: 14px"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; color: #544A60">Height, cm<input type="text" value="" placeholder="Not taken" style="height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid #DCD5E3; border-radius: 8px; font-size: 14px"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; color: #544A60">Weight, kg<input type="text" value="" placeholder="Not taken" style="height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid #DCD5E3; border-radius: 8px; font-size: 14px"></label>
+</div>
+<div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px">
+<p style="margin: 0; font-size: 13px; color: #70657B">Synthetic test patient</p>
+<a href="#conversation" style="display: inline-flex; align-items: center; gap: 10px; height: 56px; padding: 0 28px; border-radius: 12px; background: #352546; color: #FFFFFF; font-size: 17px; font-weight: 600; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#FFFFFF"/></svg>Play: start session</a>
+</div>
+</section>
+</main>
+</div>
+</div></section>
+<section id="conversation"><h2 class="mock-title">2. Conversation: the patient answers by voice</h2><div class="frame">
+
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #F7F5F9; font-family: Inter, system-ui, sans-serif; color: #21172B; display: flex; flex-direction: column">
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 32px; background: #FFFFFF; border-bottom: 1px solid #EBE7EF">
+<div style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px">Jano <span style="font-weight: 500; color: #70657B">Booth intake</span></div>
+<ol style="display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; font-size: 13px; font-weight: 500">
+<li style="padding: 6px 12px; border-radius: 99px; color: #70657B">1 Consent and details</li>
+<li style="padding: 6px 12px; border-radius: 99px; background: #352546; color: #FFFFFF">2 Conversation</li>
+<li style="padding: 6px 12px; border-radius: 99px; color: #70657B">3 Patient summary</li>
+<li style="padding: 6px 12px; border-radius: 99px; color: #70657B">4 Doctor review</li>
+<li style="padding: 6px 12px; border-radius: 99px; color: #70657B">5 Saved</li>
+</ol>
+<div style="display: flex; gap: 8px; font-size: 13px; font-weight: 500">
+<span style="padding: 6px 12px; border-radius: 99px; background: #F5F3F7; color: #544A60">Session JB-0412</span>
+<span style="padding: 6px 12px; border-radius: 99px; background: #F2EEF6; color: #352546">Saved 2 s ago</span>
+</div>
+</header>
+<main style="flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; padding: 24px 32px">
+<section style="display: flex; flex-direction: column; gap: 16px; min-height: 0">
+<div style="background: #FFFFFF; border: 1px solid #EBE7EF; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<span style="font-size: 13px; font-weight: 600; color: #352546; letter-spacing: 0.02em">AI ASKS · QUESTION 4</span>
+<button style="height: 40px; padding: 0 14px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; color: #21172B; font-size: 14px; display: inline-flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#21172B" stroke-width="2"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 8a5 5 0 0 1 0 8"/></svg>Read aloud</button>
+</div>
+<h1 style="margin: 0; font-size: 28px; line-height: 1.3; font-weight: 600">Thanks. Has the cough brought up any phlegm, and if so, what colour is it?</h1>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #EBE7EF; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; flex: 1; min-height: 0">
+<div style="display: flex; align-items: center; gap: 16px">
+<button aria-label="Stop recording" style="width: 72px; height: 72px; border-radius: 50%; border: 0; background: #E57561; display: inline-flex; align-items: center; justify-content: center; flex: none"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="#FFFFFF"/></svg></button>
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 17px; font-weight: 600">Listening · 00:07 · tap to stop</span>
+<span style="font-size: 14px; color: #70657B">Patient is answering. Press to stop.</span>
+</div>
+<svg width="200" height="40" viewBox="0 0 200 40" aria-hidden="true" style="margin-left: auto"><g fill="#352546"><rect x="0" y="16" width="5" height="8" rx="2"/><rect x="10" y="10" width="5" height="20" rx="2"/><rect x="20" y="4" width="5" height="32" rx="2"/><rect x="30" y="12" width="5" height="16" rx="2"/><rect x="40" y="6" width="5" height="28" rx="2"/><rect x="50" y="14" width="5" height="12" rx="2"/><rect x="60" y="8" width="5" height="24" rx="2"/><rect x="70" y="2" width="5" height="36" rx="2"/><rect x="80" y="12" width="5" height="16" rx="2"/><rect x="90" y="16" width="5" height="8" rx="2"/><rect x="100" y="10" width="5" height="20" rx="2"/><rect x="110" y="6" width="5" height="28" rx="2"/><rect x="120" y="14" width="5" height="12" rx="2"/></g><g fill="#DCD5E3"><rect x="130" y="17" width="5" height="6" rx="2"/><rect x="140" y="17" width="5" height="6" rx="2"/><rect x="150" y="17" width="5" height="6" rx="2"/><rect x="160" y="17" width="5" height="6" rx="2"/><rect x="170" y="17" width="5" height="6" rx="2"/><rect x="180" y="17" width="5" height="6" rx="2"/><rect x="190" y="17" width="5" height="6" rx="2"/></g></svg>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; font-weight: 600; color: #544A60; flex: 1; min-height: 0">What the AI will receive (edit if misheard)
+<textarea style="flex: 1; min-height: 96px; box-sizing: border-box; padding: 14px; border: 1px solid #DCD5E3; border-radius: 8px; font-size: 18px; line-height: 1.5; color: #21172B; resize: none">Yes, a little. It's yellowish, mostly in the morning.</textarea></label>
+<p style="margin: 0; font-size: 13px; color: #70657B">Heard as spoken: "Oo, konti. Medyo yellowish, lalo na sa umaga." · Taglish, translated to English</p>
+<div style="display: flex; gap: 10px; justify-content: flex-end">
+<button style="height: 48px; padding: 0 18px; border: 1px solid #DCD5E3; border-radius: 10px; background: #FFFFFF; color: #21172B; font-size: 15px">Type instead</button>
+<button style="height: 48px; padding: 0 18px; border: 1px solid #DCD5E3; border-radius: 10px; background: #FFFFFF; color: #21172B; font-size: 15px">Record again</button>
+<button style="height: 48px; padding: 0 24px; border: 0; border-radius: 10px; background: #352546; color: #FFFFFF; font-size: 15px; font-weight: 600">Send answer</button>
+</div>
+</div>
+</section>
+<aside style="background: #FFFFFF; border: 1px solid #EBE7EF; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 style="margin: 0; font-size: 16px">Conversation so far</h2>
+<a href="#alert" style="font-size: 13px">See alert state</a>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 14px; line-height: 1.45">
+<li style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 600; color: #352546">AI · 10:02</span>Please describe the health concern you would like to discuss today.</li>
+<li style="display: flex; flex-direction: column; gap: 2px; padding-left: 14px; border-left: 3px solid #EBE7EF"><span style="font-size: 12px; font-weight: 600; color: #544A60">Patient · 10:02 · audio 0:11</span>I've had a cough for three days, and since yesterday I feel feverish.</li>
+<li style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 12px; font-weight: 600; color: #352546">AI · 10:03</span>How bad is the cough, and is it worse at any time of day?</li>
+<li style="display: flex; flex-direction: column; gap: 2px; padding-left: 14px; border-left: 3px solid #EBE7EF"><span style="font-size: 12px; font-weight: 600; color: #544A60">Patient · 10:03 · audio 0:08</span>Worse at night. It keeps me up.</li>
+</ol>
+<div style="border: 1px solid #F0C033; background: #FEF8E6; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 600; color: #6B4E00">AI requests readings · 10:04</span>
+<p style="margin: 0; font-size: 14px; line-height: 1.45">Please measure the patient's oxygen level and pulse. These were not taken at the start.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; color: #544A60">Oxygen, %<input type="text" value="97" style="height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid #DCD5E3; border-radius: 8px; font-size: 14px"></label>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 500; color: #544A60">Pulse, bpm<input type="text" value="88" style="height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid #DCD5E3; border-radius: 8px; font-size: 14px"></label>
+</div>
+<div style="display: flex; gap: 8px; justify-content: flex-end">
+<button style="height: 40px; padding: 0 14px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font-size: 14px">Not taken</button>
+<button style="height: 40px; padding: 0 14px; border: 0; border-radius: 8px; background: #21172B; color: #FFFFFF; font-size: 14px; font-weight: 600">Submit readings</button>
+</div>
+</div>
+<div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px"><a href="#patientsummary" style="font-size: 13px">Skip to patient summary (mockup)</a><button style="height: 40px; padding: 0 16px; border-radius: 10px; border: 1px solid #E57561; background: #FFFFFF; color: #B3261E; font: inherit; font-size: 14px; font-weight: 600">Stop session…</button></div>
+</aside>
+</main>
+</div>
+</div></section>
+<section id="alert"><h2 class="mock-title">2b. Urgent alert: takes over the screen</h2><div class="frame">
+
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #B3261E; font-family: Inter, system-ui, sans-serif; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px">
+<div style="width: 100%; max-width: 880px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; align-items: center; gap: 14px">
+<svg width="44" height="44" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="2"><path d="M12 3l10 18H2z"/><path d="M12 10v5"/><circle cx="12" cy="18" r="0.6" fill="#FFFFFF"/></svg>
+<span style="font-size: 15px; font-weight: 600; letter-spacing: 0.04em">URGENT ALERT · LEVEL L4 · 10:06</span>
+</div>
+<h1 style="margin: 0; font-size: 48px; line-height: 1.15; font-weight: 700">Stop the intake and attend to the patient now.</h1>
+<div style="background: #FFFFFF; color: #21172B; border-radius: 14px; padding: 24px 28px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 600; color: #B3261E">Reason given by the AI</span>
+<p style="margin: 0; font-size: 20px; line-height: 1.45">The patient reported chest pain spreading to the left arm with shortness of breath.</p>
+<p style="margin: 0; font-size: 14px; color: #70657B">Triggered by the patient's answer at 10:06: "My chest feels tight and it goes down my left arm, hard to breathe."</p>
+</div>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #FDE9E5">The conversation is paused and everything so far is saved. The AI prepares the physician summary without waiting for the patient to confirm it.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<button style="height: 60px; padding: 0 28px; border: 0; border-radius: 12px; background: #FFFFFF; color: #B3261E; font-size: 18px; font-weight: 700">I'm attending to the patient</button>
+<a href="#doctorreview" style="height: 60px; padding: 0 24px; border: 2px solid #FFFFFF; border-radius: 12px; display: inline-flex; align-items: center; font-size: 16px; font-weight: 600; text-decoration: none; box-sizing: border-box; color: #FFFFFF">Open physician summary</a>
+</div>
+</div>
+</div>
+</div></section>
+<section id="patientsummary"><h2 class="mock-title">3. The patient confirms the summary</h2><div class="frame">
+
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #F7F5F9; font-family: Inter, system-ui, sans-serif; color: #21172B; display: flex; flex-direction: column">
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 32px; background: #FFFFFF; border-bottom: 1px solid #EBE7EF">
+<div style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px">Jano <span style="font-weight: 500; color: #70657B">Booth intake</span></div>
+<ol style="display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; font-size: 13px; font-weight: 500">
+<li style="padding: 6px 12px; border-radius: 99px; color: #70657B">1 Consent and details</li>
+<li style="padding: 6px 12px; border-radius: 99px; color: #70657B">2 Conversation</li>
+<li style="padding: 6px 12px; border-radius: 99px; background: #352546; color: #FFFFFF">3 Patient summary</li>
+<li style="padding: 6px 12px; border-radius: 99px; color: #70657B">4 Doctor review</li>
+<li style="padding: 6px 12px; border-radius: 99px; color: #70657B">5 Saved</li>
+</ol>
+<div style="display: flex; gap: 8px; font-size: 13px; font-weight: 500">
+<span style="padding: 6px 12px; border-radius: 99px; background: #F5F3F7; color: #544A60">Session JB-0412</span>
+<span style="padding: 6px 12px; border-radius: 99px; background: #F2EEF6; color: #352546">Saved</span>
+</div>
+</header>
+<main style="flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; padding: 24px 32px">
+<section style="background: #FFFFFF; border: 1px solid #EBE7EF; border-radius: 12px; padding: 28px 32px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+<h1 style="margin: 0; font-size: 26px">Here is what you told us</h1>
+<span style="font-size: 13px; color: #70657B">Version 2 · updated after your correction</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-size: 15px; color: #352546">Your main concern</h2>
+<ul style="margin: 0; padding-left: 22px; font-size: 18px; line-height: 1.55">
+<li>You have had a cough for three days. It is worse at night and keeps you awake.</li>
+<li>You have felt feverish since yesterday.</li>
+<li>You bring up a little yellowish phlegm, mostly in the morning.</li>
+</ul>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 style="margin: 0; font-size: 15px; color: #352546">Other things you mentioned</h2>
+<ul style="margin: 0; padding-left: 22px; font-size: 18px; line-height: 1.55">
+<li>You have no chest pain and no trouble breathing.</li>
+<li>You are not taking any medicines. You have no known allergies.</li>
+</ul>
+</div>
+<p style="margin: 0; font-size: 18px; line-height: 1.5; font-weight: 500">Please confirm that this is accurate, or tell us what to change.</p>
+<div style="margin-top: auto; display: flex; gap: 12px; align-items: center">
+<button style="height: 56px; padding: 0 22px; border: 0; border-radius: 12px; background: #E57561; color: #FFFFFF; font-size: 16px; font-weight: 600; display: inline-flex; align-items: center; gap: 10px"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#FFFFFF" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Patient replies by voice</button>
+<span style="font-size: 14px; color: #70657B">The AI decides if the reply confirms, corrects or needs clarifying.</span>
+<a href="#doctorreview" style="margin-left: auto; font-size: 13px">Next (mockup)</a>
+</div>
+</section>
+<aside style="display: flex; flex-direction: column; gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #EBE7EF; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 16px">Replies so far</h2>
+<div style="font-size: 14px; line-height: 1.45; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 600; color: #544A60">Patient · 10:09 · version 1</span>
+"The fever only started yesterday, not three days ago."
+<span style="font-size: 12px; font-weight: 600; color: #352546; margin-top: 4px">AI decision: request changes</span>
+</div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #EBE7EF; border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 16px">For the doctor</h2>
+<p style="margin: 0; font-size: 14px; line-height: 1.5; color: #544A60">Readings are left out of the patient's version by design. They appear in the physician summary.</p>
+</div>
+</aside>
+</main>
+</div>
+</div></section>
+<section id="doctorreview"><h2 class="mock-title">4. Doctor&#x27;s summary and rating</h2><div class="frame">
+
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #F7F5F9; font-family: Inter, system-ui, sans-serif; color: #21172B; display: flex; flex-direction: column">
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 32px; background: #FFFFFF; border-bottom: 1px solid #EBE7EF">
+<div style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px">Jano <span style="font-weight: 500; color: #70657B">Booth intake</span></div>
+<ol style="display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; font-size: 13px; font-weight: 500">
+<li style="padding: 6px 12px; border-radius: 99px; color: #70657B">1 Consent and details</li>
+<li style="padding: 6px 12px; border-radius: 99px; color: #70657B">2 Conversation</li>
+<li style="padding: 6px 12px; border-radius: 99px; color: #70657B">3 Patient summary</li>
+<li style="padding: 6px 12px; border-radius: 99px; background: #352546; color: #FFFFFF">4 Doctor review</li>
+<li style="padding: 6px 12px; border-radius: 99px; color: #70657B">5 Saved</li>
+</ol>
+<div style="display: flex; gap: 8px; font-size: 13px; font-weight: 500">
+<span style="padding: 6px 12px; border-radius: 99px; background: #F5F3F7; color: #544A60">Session JB-0412</span>
+<span style="padding: 6px 12px; border-radius: 99px; background: #F2EEF6; color: #352546">Patient confirmed 10:11</span>
+</div>
+</header>
+<main style="flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px; padding: 24px 32px">
+<section style="background: #FFFFFF; border: 1px solid #EBE7EF; border-radius: 12px; padding: 24px 28px; display: flex; flex-direction: column; gap: 14px; min-height: 0; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+<h1 style="margin: 0; font-size: 22px">Physician summary</h1>
+<a href="#conversation" style="font-size: 14px">Open full transcript and audio</a>
+</div>
+<div style="border: 1px solid #F0C033; background: #FEF8E6; border-radius: 10px; padding: 12px 14px; font-size: 14px; line-height: 1.5">
+<strong style="color: #6B4E00">Information to verify</strong>
+<ul style="margin: 4px 0 0; padding-left: 20px"><li>Smoking status not provided.</li><li>Patient corrected fever onset: yesterday, not three days ago.</li></ul>
+</div>
+<div style="display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px 18px; font-size: 14px; line-height: 1.5">
+<h2 style="margin: 0; font-size: 14px; color: #352546">Patient profile</h2>
+<p style="margin: 0">34-year-old female, not pregnant. New patient; no related records.</p>
+<h2 style="margin: 0; font-size: 14px; color: #352546">Subjective</h2>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<p style="margin: 0"><strong>Cough:</strong> 3 days, worse at night, disturbing sleep. Small amount of yellow sputum, mainly mornings.</p>
+<p style="margin: 0"><strong>Fever:</strong> subjective feverishness since yesterday.</p>
+<p style="margin: 0"><strong>Pertinent negatives:</strong> denies chest pain and shortness of breath.</p>
+<p style="margin: 0"><strong>Medications:</strong> none. <strong>Allergies:</strong> no known allergies.</p>
+</div>
+<h2 style="margin: 0; font-size: 14px; color: #352546">Objective</h2>
+<p style="margin: 0">Temperature 37.8 °C · SpO2 97% · Pulse 88 bpm · BP 118/76 mmHg (4 Dec 2026)</p>
+<h2 style="margin: 0; font-size: 14px; color: #352546">Safety and handoff</h2>
+<p style="margin: 0">No alert raised. Physician assessment pending.</p>
+</div>
+</section>
+<aside style="background: #FFFFFF; border: 1px solid #EBE7EF; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 14px">
+<h2 style="margin: 0; font-size: 18px">Rate this summary</h2>
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+<legend style="font-size: 13px; font-weight: 600; color: #544A60; margin-bottom: 8px">How accurate is it? (1 = poor, 5 = fully accurate)</legend>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+<button style="height: 48px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font-size: 16px">1</button>
+<button style="height: 48px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font-size: 16px">2</button>
+<button style="height: 48px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font-size: 16px">3</button>
+<button aria-pressed="true" style="height: 48px; border: 2px solid #352546; border-radius: 8px; background: #F2EEF6; font-size: 16px; font-weight: 700">4</button>
+<button style="height: 48px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font-size: 16px">5</button>
+</div>
+</fieldset>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #544A60">Anything missing?<textarea style="height: 64px; box-sizing: border-box; padding: 10px; border: 1px solid #DCD5E3; border-radius: 8px; font-size: 14px; resize: none">Did not ask about sick contacts.</textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #544A60">Anything wrong?<textarea style="height: 64px; box-sizing: border-box; padding: 10px; border: 1px solid #DCD5E3; border-radius: 8px; font-size: 14px; resize: none"></textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #544A60">Other notes<textarea style="height: 64px; box-sizing: border-box; padding: 10px; border: 1px solid #DCD5E3; border-radius: 8px; font-size: 14px; resize: none">Questions felt natural. Took 9 minutes.</textarea></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #544A60">Rated by<input value="Dr. Reyes" style="height: 40px; box-sizing: border-box; padding: 0 10px; border: 1px solid #DCD5E3; border-radius: 8px; font: inherit; font-size: 14px; font-weight: 400"></label>
+<a href="#sessions" style="margin-top: auto; height: 52px; border-radius: 12px; background: #352546; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; text-decoration: none">Save rating and start consultation</a>
+</aside>
+</main>
+</div>
+</div></section>
+<section id="sessions"><h2 class="mock-title">5. Saved sessions</h2><div class="frame">
+
+<div style="width: 1280px; height: 800px; box-sizing: border-box; background: #F7F5F9; font-family: Inter, system-ui, sans-serif; color: #21172B; display: flex; flex-direction: column">
+<header style="display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px 32px; background: #FFFFFF; border-bottom: 1px solid #EBE7EF">
+<div style="display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px">Jano <span style="font-weight: 500; color: #70657B">Booth intake</span></div>
+<ol style="display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; font-size: 13px; font-weight: 500">
+<li style="padding: 6px 12px; border-radius: 99px; color: #70657B">1 Consent and details</li>
+<li style="padding: 6px 12px; border-radius: 99px; color: #70657B">2 Conversation</li>
+<li style="padding: 6px 12px; border-radius: 99px; color: #70657B">3 Patient summary</li>
+<li style="padding: 6px 12px; border-radius: 99px; color: #70657B">4 Doctor review</li>
+<li style="padding: 6px 12px; border-radius: 99px; background: #352546; color: #FFFFFF">5 Saved</li>
+</ol>
+<a href="#main" style="height: 40px; padding: 0 16px; border-radius: 10px; background: #352546; color: #FFFFFF; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none">New session</a>
+</header>
+<main style="flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 24px; padding: 24px 32px">
+<section style="background: #FFFFFF; border: 1px solid #EBE7EF; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; min-height: 0">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 12px">
+<h1 style="margin: 0; font-size: 22px">Saved sessions on this laptop</h1>
+<button style="height: 40px; padding: 0 16px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font-size: 14px">Export all as zip</button>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px">
+<thead><tr style="text-align: left; color: #544A60; font-size: 12px"><th style="padding: 8px 10px; border-bottom: 1px solid #EBE7EF">Session</th><th style="padding: 8px 10px; border-bottom: 1px solid #EBE7EF">Started</th><th style="padding: 8px 10px; border-bottom: 1px solid #EBE7EF">Patient</th><th style="padding: 8px 10px; border-bottom: 1px solid #EBE7EF">Length</th><th style="padding: 8px 10px; border-bottom: 1px solid #EBE7EF">Mode</th><th style="padding: 8px 10px; border-bottom: 1px solid #EBE7EF">Outcome</th><th style="padding: 8px 10px; border-bottom: 1px solid #EBE7EF">Rating</th></tr></thead>
+<tbody>
+<tr style="background: #F2EEF6"><td style="padding: 10px; font-weight: 600">JB-0412</td><td style="padding: 10px">4 Dec, 10:01</td><td style="padding: 10px">F, 34</td><td style="padding: 10px">10 min</td><td style="padding: 10px">Demo</td><td style="padding: 10px">Confirmed</td><td style="padding: 10px">4 / 5</td></tr>
+<tr><td style="padding: 10px; font-weight: 600; border-top: 1px solid #F5F3F7">JB-0411</td><td style="padding: 10px; border-top: 1px solid #F5F3F7">4 Dec, 09:32</td><td style="padding: 10px; border-top: 1px solid #F5F3F7">M, 58</td><td style="padding: 10px; border-top: 1px solid #F5F3F7">4 min</td><td style="padding: 10px; border-top: 1px solid #F5F3F7">Demo</td><td style="padding: 10px; border-top: 1px solid #F5F3F7"><span style="padding: 2px 8px; border-radius: 99px; background: #FDE9E5; color: #B3261E; font-weight: 600">Alert L4</span></td><td style="padding: 10px; border-top: 1px solid #F5F3F7">5 / 5</td></tr>
+<tr><td style="padding: 10px; font-weight: 600; border-top: 1px solid #F5F3F7">JB-0410</td><td style="padding: 10px; border-top: 1px solid #F5F3F7">3 Dec, 16:10</td><td style="padding: 10px; border-top: 1px solid #F5F3F7">F, 27</td><td style="padding: 10px; border-top: 1px solid #F5F3F7">7 min</td><td style="padding: 10px; border-top: 1px solid #F5F3F7">Demo</td><td style="padding: 10px; border-top: 1px solid #F5F3F7"><span style="padding: 2px 8px; border-radius: 99px; background: #FEF8E6; color: #6B4E00; font-weight: 600">Stopped early</span></td><td style="padding: 10px; border-top: 1px solid #F5F3F7">Not rated</td></tr>
+</tbody>
+</table>
+</div>
+<p style="margin: 0; font-size: 13px; color: #70657B">Synthetic test sessions. Stopped sessions keep everything recorded up to the stop.</p>
+</section>
+<aside style="background: #FFFFFF; border: 1px solid #EBE7EF; border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<h2 style="margin: 0; font-size: 16px">JB-0412 folder</h2>
+<button style="height: 36px; padding: 0 12px; border: 1px solid #DCD5E3; border-radius: 8px; background: #FFFFFF; font-size: 13px">Export zip</button>
+</div>
+<ul style="list-style: none; margin: 0; padding: 0; font-family: ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.9; color: #21172B">
+<li>consent.json</li>
+<li>patient-details.json</li>
+<li>conversation.json <span style="font-family: Inter, sans-serif; color: #70657B">· questions, raw and sent answers, times</span></li>
+<li>audio/answer-01.webm … answer-06.webm</li>
+<li>api-log.jsonl <span style="font-family: Inter, sans-serif; color: #70657B">· every request and response</span></li>
+<li>readings.json</li>
+<li>patient-summary-v1.md, v2.md</li>
+<li>summary-replies.json</li>
+<li>physician-summary.json, .md</li>
+<li>doctor-rating.json</li>
+</ul>
+<p style="margin: 0 0 0; font-size: 13px; color: #70657B; line-height: 1.5">Opens without the app. The AI team reads these to judge and improve the summaries.</p>
+</aside>
+</main>
+</div>
+</div></section>
+</body></html>

@@ -1,0 +1,197 @@
+{
+  "version": "text-safety-2026-11-30-negation-v3",
+  "features": {
+    "breathless": "\\b(?:struggl\\w* to breathe|(?:trouble|difficulty|difficulties) (?:in )?breathing|breathing (?:(?:is )?getting |is |has become )?(?:difficult|hard)|short(?:ness)? of breath|breathless|cannot breathe|can.t breathe|gasp\\w*|\u5598\u4e0d\u4e0a\u6c14|\u547c\u5438\u56f0\u96be)\\b",
+    "severe_breathing": "\\b(?:struggl\\w* to breathe|cannot (?:finish|speak|say).*(?:sentence|words)|can only (?:say|speak).*words|breathless at rest)\\b",
+    "chest": "\\b(?:chest (?:pain|pressure|tightness)|pressure (?:in|on) my chest)\\b",
+    "circulation": "\\b(?:sweat\\w*|left arm|radiat\\w*|faint\\w*|collaps\\w*|short of breath|trouble breathing)\\b",
+    "leg_swelling": "\\b(?:one leg|leg).*(?:swoll\\w*|swelling)\\b",
+    "confusion": "\\b(?:confus\\w*|difficult to wake|hard to wake|unresponsive|cannot stay awake)\\b",
+    "fever": "\\b(?:fever\\w*|high temperature)\\b",
+    "neck_stiff": "\\b(?:stiff neck|neck stiffness)\\b",
+    "skin_infection": "\\b(?:redness|infection|rash).*(?:spread\\w* (?:very )?(?:quickly|rapidly)|rapidly spreading)|\\b(?:rapidly|quickly) spreading (?:redness|infection|rash)\\b",
+    "severe_pain": "\\b(?:severe pain|pain is severe|unbearable|pain out of proportion)\\b",
+    "flank": "\\b(?:flank pain|pain in my side|side pain)\\b",
+    "vomit": "\\b(?:keep vomiting|persistent vomiting|vomit\\w* everything|cannot keep.*(?:fluid|water)|unable to retain fluids)\\b",
+    "no_urine": "\\b(?:have not urinated|has not urinated|no urine|cannot pass urine|not urinated|unable to urinate)\\b",
+    "near_faint": "\\b(?:nearly faint\\w*|almost faint\\w*|fainted|passed out|collaps\\w*)\\b",
+    "rigid_abdomen": "\\b(?:abdomen is hard|rigid abdomen|hard abdomen)\\b",
+    "gi_blood": "\\b(?:black stool|bloody stool|vomit\\w* blood|blood in (?:my )?vomit)\\b",
+    "back_pain": "\\bback pain\\b",
+    "leg_weakness": "\\b(?:legs? (?:are |is )?(?:getting )?weak\\w*|progressive weakness)\\b",
+    "saddle": "\\b(?:cannot feel.*groin|saddle (?:numbness|anesthesia)|numb.*groin)\\b",
+    "focal": "\\b(?:(?:left|right) (?:side of my )?face.*droop\\w*|(?:left|right) arm.*weak\\w*|facial droop|one.sided weakness|slurred speech)\\b",
+    "acute": "\\b(?:sudden\\w*|now|just (?:started|happened))\\b",
+    "chemical_eye": "\\b(?:chemical|cleaning (?:product|fluid)).*\\b(?:eye|eyes)\\b",
+    "vision": "\\b(?:cannot see|can.t see|vision loss|lost.*vision|cannot see clearly)\\b",
+    "airway_swelling": "\\b(?:tongue (?:is )?(?:swell\\w*|swollen)|throat (?:is )?(?:swell\\w*|swollen)|(?:tongue|throat) feels? bigger)\\b",
+    "drooling": "\\b(?:drooling|cannot swallow.*saliva|muffled voice|voice sounds muffled)\\b",
+    "child_sleepy": "\\b(?:very sleepy|letharg\\w*|difficult to wake|hard to wake)\\b",
+    "nonblanching": "\\b(?:non.blanching|spots.*do not fade.*press|rash.*does not fade.*press)\\b",
+    "self_harm": "\\b(?:plan to (?:kill|hurt) myself|going to kill myself|intend to end my life)\\b"
+  },
+  "rules": [
+    {
+      "rule_id": "RF005",
+      "level": "L4",
+      "any_of": [
+        [
+          "severe_breathing"
+        ]
+      ]
+    },
+    {
+      "rule_id": "RF001",
+      "level": "L4",
+      "any_of": [
+        [
+          "chest",
+          "circulation"
+        ]
+      ]
+    },
+    {
+      "rule_id": "RF004",
+      "level": "L4",
+      "any_of": [
+        [
+          "leg_swelling",
+          "chest",
+          "breathless"
+        ]
+      ]
+    },
+    {
+      "rule_id": "RF012",
+      "level": "L4",
+      "any_of": [
+        [
+          "fever",
+          "neck_stiff",
+          "confusion"
+        ]
+      ]
+    },
+    {
+      "rule_id": "RF019",
+      "level": "L3",
+      "any_of": [
+        [
+          "fever",
+          "flank",
+          "confusion"
+        ]
+      ]
+    },
+    {
+      "rule_id": "RF025",
+      "level": "L3",
+      "any_of": [
+        [
+          "skin_infection",
+          "severe_pain",
+          "fever"
+        ]
+      ]
+    },
+    {
+      "rule_id": "RF017",
+      "level": "L3",
+      "any_of": [
+        [
+          "vomit",
+          "no_urine",
+          "near_faint"
+        ]
+      ]
+    },
+    {
+      "rule_id": "RF016",
+      "level": "L4",
+      "any_of": [
+        [
+          "rigid_abdomen",
+          "severe_pain",
+          "near_faint"
+        ],
+        [
+          "rigid_abdomen",
+          "gi_blood",
+          "near_faint"
+        ]
+      ]
+    },
+    {
+      "rule_id": "RF010",
+      "level": "L3",
+      "any_of": [
+        [
+          "back_pain",
+          "leg_weakness",
+          "saddle",
+          "no_urine"
+        ]
+      ]
+    },
+    {
+      "rule_id": "RF007",
+      "level": "L4",
+      "any_of": [
+        [
+          "focal",
+          "acute"
+        ]
+      ]
+    },
+    {
+      "rule_id": "RF022",
+      "level": "L3",
+      "any_of": [
+        [
+          "chemical_eye",
+          "vision"
+        ]
+      ]
+    },
+    {
+      "rule_id": "RF023",
+      "level": "L4",
+      "any_of": [
+        [
+          "drooling",
+          "breathless"
+        ]
+      ]
+    },
+    {
+      "rule_id": "RF014",
+      "level": "L4",
+      "any_of": [
+        [
+          "airway_swelling",
+          "breathless"
+        ]
+      ]
+    },
+    {
+      "rule_id": "RF031",
+      "level": "L3",
+      "any_of": [
+        [
+          "child_sleepy",
+          "no_urine",
+          "nonblanching"
+        ]
+      ]
+    },
+    {
+      "rule_id": "RF032",
+      "level": "L4",
+      "any_of": [
+        [
+          "self_harm"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "source_batch": "batch_20261201_105858",
+  "source_directory": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858",
+  "interview_models": [
+    "qwen3.8-flash"
+  ],
+  "scored": 21,
+  "total": 21,
+  "source_files": {
+    "scores_summary.md": "d32b55201d2054992cd451156b367e736d01f2a4d1c11607ade09cd41884c784",
+    "scores_summary.json": "7d682d6ab50aacfcc94d869c384748f88d887ef96906d102d33f8523bb23bdbb"
+  },
+  "linked_source_evidence": {
+    "scores_detailed.md": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/scores_detailed.md",
+    "evaluations/Case_19_Palpitations_with_Features_Suggestive_of_Graves’_Disease/evaluation.json": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_19_Palpitations_with_Features_Suggestive_of_Graves’_Disease/evaluation.json"
+  },
+  "scope": "Static saved scores only. No rejudging, case profiles, raw consultations, credentials or test runners. Markdown evidence links point to this provenance map; original evidence stays in development. Score JSON is a byte-for-byte copy; only evidence-link targets are adjusted in Markdown."
+}

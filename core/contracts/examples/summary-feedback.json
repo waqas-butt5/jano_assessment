@@ -1,0 +1,38 @@
+{
+  "request": {
+    "message_id": "00000000-0000-4000-8000-000000000021",
+    "summary_id": "00000000-0000-4000-8000-000000000011",
+    "summary_version": 1,
+    "text": "Everything looks right except the pain started five days ago.",
+    "occurred_at": "2026-12-01T09:30:00+08:00"
+  },
+  "responses": {
+    "confirm": {
+      "consultation_id": "00000000-0000-4000-8000-000000000001",
+      "summary_id": "00000000-0000-4000-8000-000000000011",
+      "summary_version": 1,
+      "decision": "confirm",
+      "status": "completed",
+      "action": "close_conversation",
+      "message": "Thank you. Please wait for the clinician to join."
+    },
+    "request_changes": {
+      "consultation_id": "00000000-0000-4000-8000-000000000001",
+      "summary_id": "00000000-0000-4000-8000-000000000011",
+      "summary_version": 1,
+      "decision": "request_changes",
+      "status": "summary_revising",
+      "action": "generate_summary",
+      "message": "I'll update the summary."
+    },
+    "clarify": {
+      "consultation_id": "00000000-0000-4000-8000-000000000001",
+      "summary_id": "00000000-0000-4000-8000-000000000011",
+      "summary_version": 1,
+      "decision": "clarify",
+      "status": "summary_pending_confirmation",
+      "action": "clarify_summary",
+      "message": "Which part of the summary would you like me to change?"
+    }
+  }
+}

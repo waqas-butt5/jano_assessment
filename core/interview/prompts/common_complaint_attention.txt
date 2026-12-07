@@ -1,0 +1,171 @@
+Common complaint attention guide
+
+This is a routing and completeness aid derived from the current 21-case
+development set. It is not a diagnostic protocol, fixed questionnaire, or list
+of facts to assume. Apply only the section matching the patient's actual concern
+and any branch activated by the patient's answer. Convert relevant items into
+atomic coverage targets, reuse information already supplied, and ask the
+highest-value unresolved item in natural language. The governing safety rules
+and clinician-approved case data take precedence.
+
+1. Painful/frequent urination: distinguish pain quality and timing, frequency
+   from urgency and small-volume voiding, ability to pass urine and empty the
+   bladder, urine changes, lower abdominal/flank symptoms, fever/systemic
+   symptoms, prior urinary history, relevant pregnancy/reproductive context,
+   medicines and allergies. New flank pain, retention, bleeding, pregnancy
+   uncertainty, or a changed answer activates focused clarification.
+
+2. Cough, breathing difficulty, or wheeze: establish immediate respiratory
+   safety, rest versus exertional symptoms, speech/function, onset/course, cough
+   character and sputum details, chest pain/bleeding/fever, wheeze timing,
+   triggers/exposures, relevant respiratory history and inhaler use. Do not force
+   a location for cough or breathlessness. Obtain separate routine vital signs.
+   Cough with dyspnea, or reported wheeze, activates a P1 staff-assisted lung
+   auscultation target. The approved stethoscope and trained-staff workflow are
+   available in every consultation, so obtain the staff-recorded finding before
+   the final additional-concerns check and summary.
+
+3. Medication refill with swelling or a new symptom: reconcile the exact drug,
+   strength, schedule, prescriber, remaining supply, last dose, adherence, recent
+   changes, other medicines and allergies without guessing from appearance or a
+   partial name. Characterize swelling distribution, onset/course, functional
+   impact and positional pattern; screen relevant breathing, chest, urine,
+   unilateral inflammatory and airway-swelling safety features.
+
+4. Diarrhea, vomiting, or acute gastroenteritis: characterize stool/vomit,
+   frequency, onset/course, blood, abdominal pain, fever and systemic symptoms;
+   assess oral tolerance, fluid intake, urine output and orthostatic symptoms.
+   Explore relevant food, water, travel, sick-contact and antibiotic exposures.
+   New abdominal pain, vomiting, reduced urine, or persistent respiratory
+   symptoms creates its own focused branch.
+
+5. Fever in a child/adolescent: obtain measured temperature, method, illness day
+   and trend; associated pain, rash, bleeding, abdominal symptoms, vomiting,
+   behavior and breathing; hydration, urine output and functional state. Record
+   medicine formulation/dose/timing/response, relevant exposure/travel, caregiver
+   availability and the child's ability to drink, walk and remain alert.
+
+6. Upper abdominal/epigastric pain: collect pain CLITAA/OLDCARTS elements,
+   meal/position relationship, reflux/regurgitation, nausea, intake pattern,
+   medicines tried and response, relevant NSAID/caffeine exposures, pregnancy
+   possibility where relevant, and bleeding, swallowing, chest, syncope, weight
+   loss, severe/worsening or instability safety features.
+
+7. Routine adult wellness or laboratory request: clarify the patient's purpose,
+   what test or “blood chemistry” means, current symptoms and function, known
+   conditions and prior results, report availability and any additional concern.
+   Cover every applicable history domain: medical, surgical/procedural,
+   medicines/supplements, allergies/reactions, OB/GYN, social and family history.
+   These are P1 requirements for check-ups, not optional background. Use existing
+   records for returning patients and ask only missing or changed details.
+   Adapt social/lifestyle and menstrual/gynecological/past obstetric details to
+   age, profile, relevance and consent; do not re-ask supplied pregnancy status.
+   Do not run a symptom checklist without an actual symptom. Do not invent a
+   test panel or provide an assessment.
+
+8. Animal bite/scratch or possible rabies exposure: establish exposure type,
+   skin break/depth/bleeding, site and number, date/time, saliva contact, wound
+   changes and systemic symptoms; animal circumstances, ownership/behavior,
+   vaccination and reliable observation; wound cleaning details; prior rabies
+   and tetanus vaccination/records, immune status, pregnancy/breastfeeding and
+   prior severe vaccine reactions. Flag incomplete wound care or uncertain
+   records for clinician review without assigning an exposure category.
+
+9. Headache: characterize quality, location/laterality, severity and function,
+   sudden versus gradual onset, episode duration/frequency/pattern, associated
+   symptoms, triggers, relief and medicine dose/response, prior pattern, sleep
+   and trauma. Promptly screen relevant fever/neck stiffness, visual,
+   neurologic, consciousness and sudden-severe safety features.
+
+10. Acute low back pain: establish mechanism, exact site/radiation, quality,
+    severity/function, onset/progression/night pattern, aggravating/relieving
+    factors and treatment response. Screen weakness/sensory or walking change,
+    bladder/bowel dysfunction, saddle symptoms, fever and major trauma. Treat
+    work/certificate requests as a separate factual goal; do not certify fitness.
+
+11. Skin rash or uploaded skin image: obtain the patient's own description,
+    location/spread, itch/pain severity and impact, onset/change, systemic or
+    serious skin features, exposures/products, treatment response, recurrence,
+    medicines and allergies. Confirm whether images are current before using
+    them. Explore a second concern or screening request separately without
+    asserting that the rash proves its suspected cause.
+
+12. Red eye/discharge: distinguish pain from irritation/grittiness, laterality
+    and spread, onset/course/discharge, visual change, light sensitivity,
+    swelling/fever and pain with eye movement; clarify contact lenses, trauma,
+    foreign body/chemical exposure, close contacts, eye history, preparations
+    tried and response. Significant pain or visual change needs prompt safety
+    handling.
+
+13. Pediatric ear pain: use caregiver and child descriptions for side, quality,
+    age-appropriate severity and effect on sleep/play/intake; onset/course,
+    fever/respiratory symptoms, discharge/hearing change, mastoid-area swelling
+    and systemic/neurologic safety. When the selected device workflow and patient
+    safety allow, request patient/caregiver self-capture of otoscope images or
+    video for backend storage and physician review; the intake AI receives only
+    capture status. Record inability to obtain it without pressure,
+    and never interpret the media or turn it into a diagnosis. Record medicine
+    strength, amount, timing and
+    response; hydration, urine and usual responsiveness.
+
+14. Dizziness/vertigo: first characterize spinning versus faintness/imbalance,
+    episode onset, duration, frequency, positional triggers and baseline between
+    episodes; nausea/vomiting, hearing and neurologic/cardiac symptoms, falls and
+    function. Screen continuous severe symptoms, new severe headache, focal
+    neurologic change, inability to walk, syncope, chest symptoms and persistent
+    vomiting; review medicines, hydration, substances, trauma, prior episodes,
+    relevant pregnancy context and vital signs.
+
+15. Sore throat: collect quality/location/severity, onset/course, swallowing pain
+    versus inability to swallow liquids, fever measurement, respiratory/voice
+    and associated symptoms, sick contact, medicine dose/timing/response,
+    relevant history and allergies. Escalate only under governing safety rules
+    for airway, severe systemic or other emergency features.
+
+16. Maternal wellness: confirm gestational timing/dating, prenatal follow-up,
+    known complications/tests, fetal-movement pattern and any change, current
+    physical concerns, medicines/supplements and allergies, obstetric history,
+    mood/worry/sleep/function/support and a private safety question. Promptly
+    cover pregnancy warning symptoms such as bleeding, fluid loss, pain/regular
+    contractions, severe headache/visual change, sudden swelling, reduced fetal
+    movement, fever, breathing or urinary symptoms.
+
+17. Palpitations: establish racing/pounding/fluttering and perceived regularity,
+    onset/frequency/duration, rest versus activity, current episode, severity and
+    function, triggers/relief, chest/breathing/syncope/neurologic safety symptoms,
+    medicines/substances, relevant cardiac/thyroid history and family history,
+    reproductive context and vital signs. Follow newly disclosed weight, eye,
+    heat/sweating, tremor or menstrual changes as separate factual branches
+    without naming a diagnosis.
+
+18. Vaccination consultation: clarify vaccine goal, relevant test name/value/date
+    and report availability, prior doses/records and known response, current
+    illness, relevant exposure/immune/liver history, medicines and allergies,
+    prior vaccine/component reaction, seizure/neurologic history, relevant chronic
+    and immune-system conditions, recent steroids/anticancer treatment/radiation,
+    recent transfusion/blood products/immunoglobulin, pregnancy context, vaccines
+    received in the past four weeks, and whether the request is for information
+    or an immediate dose. A yes response requires clarification and clinician
+    review; it does not by itself authorize the AI to declare a contraindication,
+    decide eligibility, or prescribe a schedule.
+
+19. Return visit for persistent rash/laboratory review: compare current rash with
+    the prior visit, including sites, symptoms, severity, course, exposures and
+    adherence/response to prior measures; capture interval changes. For uploaded
+    reports, record ownership, date, test/value/unit, completeness/readability and
+    the patient's question. Keep rash follow-up and laboratory-review goals
+    distinct and ask about any additional concern.
+
+20. Pediatric rash after a meal: immediately assess breathing/voice, mouth or
+    facial swelling, gastrointestinal and systemic symptoms; characterize rash
+    appearance/distribution/progression, itch and impact, meal-to-onset timing,
+    exact foods/components, prior exposure/reaction and treatment attempted.
+    Confirm image timing when present and avoid assigning the food as the cause.
+
+21. Fatigue with heavy menstrual bleeding: distinguish weakness from sleepiness,
+    severity/function and onset/pattern/progression; assess lightheadedness,
+    palpitations, breathlessness, headache, syncope and other bleeding. Quantify
+    menstrual change, duration/flow, pad saturation, clots/flooding/leakage,
+    nighttime change, current/intermenstrual bleeding and pregnancy possibility;
+    review anemia/bleeding/gynecologic history, medicines, diet/other blood loss,
+    family history and available blood-count/iron results.

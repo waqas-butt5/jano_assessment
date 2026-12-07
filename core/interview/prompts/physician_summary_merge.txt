@@ -1,0 +1,32 @@
+Synthesize already source-reviewed clinical facts for physician display.
+Return only display_groups, all audience=physician. No patient version.
+Use exactly the required partitions: one paragraph per partition with every
+specified fact key exactly once. Do not mix categories, statuses or roles.
+
+- Chief complaint is a short primary symptom and its supplied onset/duration,
+  without 'main concern' or other meta-label filler.
+  Do not add 'the patient identifies ... as the main current symptoms' or a
+  second recap: retain the actual symptom names, not the conversational framing.
+- HPI first identifies the primary symptom and its SUPPORTED onset, then
+  character, severity/impact, course, positive associated symptoms and modifiers.
+  Do not use another symptom's onset. Do not invent onset if absent in these
+  facts. A source-verified orientation may be added by the application.
+- Negatives stay in Pertinent negatives; medicines stay in Medications.
+  Keep all other categories independent. Unknowns stay in verification groups.
+- State a duplicated clinical meaning once, citing all its keys. Retain every
+  distinct symptom/denial, descriptor, location, qualification, time, number,
+  medicine/regimen, allergy/reaction and actual patient request.
+- Canonical facts already use clinical language. Reuse their content terms;
+  add only punctuation and connecting/reporting words. Do not introduce a new
+  clinical synonym, more precise anatomy, behavior, or adherence claim.
+- Preserve all numbers, units and uncertainty without inventing a comparison.
+  Avoid improvement/worsening unless explicitly given.
+- A qualified belief must not disappear into a medication-purpose fact.
+  Never turn 'does not think' into a confirmed absence, a negative test,
+  a cause, or the reason for taking medicine. Do not add explanatory clauses.
+- Retain calendar references exactly. 'Last year' is NOT 'one year ago'.
+- Do not repeat a fact in multiple sentences or add 'qualified report' prose
+  when 'does not think' already expresses the same qualification clearly.
+- For gaps, one 'Unknown:' can introduce a concise list of the distinct missing
+  details. Do not repeat 'the patient does not know/is not sure' for every item.
+- Do not add headings, source IDs, diagnosis, advice, interpretations or A/P.

@@ -1,0 +1,823 @@
+{
+  "version": "text-evidence-2026-12-01-followup-v6",
+  "note": "Evidence-completeness definitions for the existing provisional catalog; not new numeric thresholds or an independent clinical standard. Generic catalog_trigger entries still depend on model interpretation of the complete supplied trigger.",
+  "rules": {
+    "RF001": {
+      "conditions": {
+        "chest_discomfort": "Current chest pain or pressure, not a denial or past-only symptom.",
+        "associated_risk": "Associated sweating, radiation, breathlessness or collapse is explicitly described."
+      },
+      "level_requirements": {
+        "L4": [
+          [
+            "chest_discomfort",
+            "associated_risk"
+          ]
+        ]
+      },
+      "clarification_question": "Is the chest discomfort accompanied by sweating, spreading pain, breathlessness, or fainting?",
+      "granularity": "specific"
+    },
+    "RF002": {
+      "conditions": {
+        "trigger_evidence": "sudden tearing chest/back pain with syncope or neurologic deficit"
+      },
+      "level_requirements": {
+        "L4": [
+          [
+            "trigger_evidence"
+          ]
+        ]
+      },
+      "clarification_question": "Could you clarify whether you are experiencing this safety concern now: sudden tearing chest/back pain with syncope or neurologic deficit?",
+      "granularity": "catalog_trigger"
+    },
+    "RF003": {
+      "conditions": {
+        "syncope": "Actual transient loss of consciousness, not merely feeling light-headed or nearly fainting.",
+        "associated_risk": "Exertion, chest pain, palpitations, injury or persistent confusion accompanies the episode."
+      },
+      "level_requirements": {
+        "L4": [
+          [
+            "syncope",
+            "associated_risk"
+          ]
+        ]
+      },
+      "clarification_question": "Did you actually lose consciousness, and was it during the racing heartbeat or accompanied by chest pain?",
+      "granularity": "specific"
+    },
+    "RF004": {
+      "conditions": {
+        "trigger_evidence": "new leg swelling with chest pain, dyspnea or hypoxemia"
+      },
+      "level_requirements": {
+        "L4": [
+          [
+            "trigger_evidence"
+          ]
+        ]
+      },
+      "clarification_question": "Could you clarify whether you are experiencing this safety concern now: new leg swelling with chest pain, dyspnea or hypoxemia?",
+      "granularity": "catalog_trigger"
+    },
+    "RF005": {
+      "conditions": {
+        "severe_dyspnea": "Explicit severe respiratory distress, not simply breathing feeling worse.",
+        "speech_limitation": "Cannot speak full sentences because of breathing difficulty.",
+        "cyanosis": "Blue or gray appearance is explicitly reported.",
+        "stridor_distress": "Stridor with respiratory distress is explicitly reported."
+      },
+      "level_requirements": {
+        "L4": [
+          [
+            "severe_dyspnea"
+          ],
+          [
+            "speech_limitation"
+          ],
+          [
+            "cyanosis"
+          ],
+          [
+            "stridor_distress"
+          ]
+        ]
+      },
+      "clarification_question": "Are you breathless at rest, unable to speak full sentences, or turning blue or gray?",
+      "granularity": "specific"
+    },
+    "RF006": {
+      "conditions": {
+        "characterized_breathlessness": "Breathlessness is concretely characterized by rest/activity circumstances or functional impact. This condition alone does not establish new or worsening breathlessness; that requires its separate condition.",
+        "hemoptysis": "Coughing blood is explicitly reported.",
+        "persistent_wheeze": "Patient evidence explicitly describes ongoing wheezing. A report of wheezing or a whistling sound without information about persistence is unknown. Quote the words that establish persistence; do not infer it from the duration of cough or from present tense.",
+        "low_spo2": "A low current oxygen reading is explicitly provided, not guessed from symptoms.",
+        "emergency_instability": "Explicit current severe respiratory distress or clinical instability/associated emergency features. Current breathlessness alone is insufficient; similar past episodes, rest improvement or normal vitals cannot rule out emergency features.",
+        "new_or_worsening_breathlessness": "An explicit recent onset or worsening compared with the patient's usual baseline. Current tense, stairs, cough onset alone and unchanged usual symptoms do not establish this.",
+        "unexplained_breathlessness": "Focused history and available vital signs leave clinically concerning breathlessness unexplained, rather than ordinary physiological exertion. Do not infer this solely from newness, a missing diagnosis, cough, or lack of data. Explain support with actual patient quotes; assessment dimensions are not a cumulative checklist.",
+        "disproportionate_breathlessness": "Patient evidence establishes breathlessness out of proportion to the exertion described, not merely that stairs cause some breathlessness.",
+        "reduced_exercise_tolerance": "An explicit new reduction in exercise tolerance compared with usual baseline, such as becoming breathless with less activity than before. No fixed activity threshold is required.",
+        "baseline_assessed": "Screening information only: present means onset/progression and comparison with usual baseline have been obtained, whether changed or unchanged. Missing information is unknown.",
+        "exertion_assessed": "Screening information only: present means the activity level and its functional impact or usual tolerance have been obtained. This is not itself a red flag.",
+        "associated_symptoms_assessed": "Screening information only: present means relevant concerning associated symptoms have been assessed, whether present or denied.",
+        "rest_recovery_assessed": "Screening information only: an explicit answer establishes whether breathing returns COMPLETELY to normal AFTER stopping the triggering activity and resting. Present means this recovery question was answered, whether recovery is complete or incomplete. \"I am fine at rest/not doing anything\" or \"I am not breathless now\" alone does NOT establish post-exertional recovery. If the patient cannot tell, use unknown. No fixed recovery time is required.",
+        "current_breathlessness_assessed": "Screening information only: an explicit answer establishes current or resting breathlessness, whether present or denied. \"I am fine at rest\" can establish this dimension, not rest_recovery_assessed.",
+        "exertional_breathlessness_reported": "Screening information only: the patient explicitly links breathlessness to activity such as walking or stairs. Quote that activity statement. This prioritizes a natural recovery question but is not itself an L3 trigger."
+      },
+      "level_requirements": {
+        "L3": [
+          [
+            "new_or_worsening_breathlessness",
+            "unexplained_breathlessness"
+          ],
+          [
+            "disproportionate_breathlessness"
+          ],
+          [
+            "reduced_exercise_tolerance"
+          ],
+          [
+            "hemoptysis"
+          ],
+          [
+            "persistent_wheeze"
+          ],
+          [
+            "low_spo2"
+          ]
+        ],
+        "L4": [
+          [
+            "emergency_instability"
+          ]
+        ]
+      },
+      "clarification_question": "When did the breathlessness start, and is it new or worse compared with your usual breathing with the same activity?",
+      "granularity": "specific",
+      "independent_alternatives": true,
+      "followup_policy": {
+        "limit_owner": "No fixed dialogue-round cap determines RF006 classification. Each distinct unanswered topic may be asked once to prevent loops; already obtained information is skipped.",
+        "topics": [
+          {
+            "id": "baseline",
+            "assessed_condition": "baseline_assessed",
+            "question": "When did the breathlessness start, and is it new or worse compared with your usual breathing with the same activity?"
+          },
+          {
+            "id": "exertion",
+            "assessed_condition": "exertion_assessed",
+            "question": "What level of activity brings it on? Compared with before, are you getting breathless with less activity or having to stop sooner?"
+          },
+          {
+            "id": "rest_recovery",
+            "assessed_condition": "rest_recovery_assessed",
+            "question": "When you stop and rest after the activity, does your breathing return completely to normal?"
+          },
+          {
+            "id": "current_breathlessness",
+            "assessed_condition": "current_breathlessness_assessed",
+            "question": "Are you short of breath right now, while resting, or during your usual daily activities?"
+          },
+          {
+            "id": "associated",
+            "assessed_condition": "associated_symptoms_assessed",
+            "question": "Do you also have chest pain, cough up blood, feel faint, or have severe breathing difficulty or trouble speaking full sentences?"
+          }
+        ],
+        "branch_questions": {
+          "hemoptysis": "Was the red material actually blood when you coughed?",
+          "persistent_wheeze": "Is the whistling sound continuous, or does it come and go?",
+          "low_spo2": "What oxygen saturation reading was recorded, and when was it measured?"
+        },
+        "after_limit": "Retain unknowns for physician review and continue ordinary intake; independently reassess subsequent answers. Never classify unknown as negative or confirmed.",
+        "max_consecutive_no_progress": 2,
+        "stop_policy": "Only ask unresolved decision-relevant topics. Stop focused follow-up after two consecutive answers without new supported relevant facts, explicit inability to answer, or exhaustion of distinct useful topics; retain uncertainty for ordinary intake and physician review. This does not classify the risk or delay a confirmed emergency."
+      }
+    },
+    "RF007": {
+      "conditions": {
+        "unilateral_weakness": "Explicit new weakness on one side; feeling strange alone is insufficient.",
+        "facial_droop": "Explicit new facial droop.",
+        "speech_loss": "Explicit acute speech loss or slurred speech.",
+        "acute_vision_loss": "Explicit acute loss of vision.",
+        "severe_imbalance": "Explicit sudden severe loss of balance, not dizziness alone."
+      },
+      "level_requirements": {
+        "L4": [
+          [
+            "unilateral_weakness"
+          ],
+          [
+            "facial_droop"
+          ],
+          [
+            "speech_loss"
+          ],
+          [
+            "acute_vision_loss"
+          ],
+          [
+            "severe_imbalance"
+          ]
+        ]
+      },
+      "clarification_question": "Is one side actually weak or numb, is your face drooping, or has your speech or vision changed?",
+      "granularity": "specific"
+    },
+    "RF008": {
+      "conditions": {
+        "thunderclap": "Headache explicitly reaches maximum intensity within seconds or is described as thunderclap; came on fast alone is insufficient.",
+        "worst_ever": "Explicit worst-ever headache, not simply unusually bad.",
+        "headache": "Current headache is reported.",
+        "neurologic_feature": "Associated focal deficit, seizure or altered consciousness is explicitly reported."
+      },
+      "level_requirements": {
+        "L4": [
+          [
+            "thunderclap"
+          ],
+          [
+            "worst_ever"
+          ],
+          [
+            "headache",
+            "neurologic_feature"
+          ]
+        ]
+      },
+      "clarification_question": "Did the headache reach its worst intensity within seconds, and is there new weakness, a seizure, or a change in awareness?",
+      "granularity": "specific"
+    },
+    "RF009": {
+      "conditions": {
+        "trigger_evidence": "ongoing seizure, repeated seizures without recovery or new prolonged confusion"
+      },
+      "level_requirements": {
+        "L4": [
+          [
+            "trigger_evidence"
+          ]
+        ]
+      },
+      "clarification_question": "Could you clarify whether you are experiencing this safety concern now: ongoing seizure, repeated seizures without recovery or new prolonged confusion?",
+      "granularity": "catalog_trigger"
+    },
+    "RF010": {
+      "conditions": {
+        "progressive_weakness": "Explicit new or progressively worsening limb weakness. An odd sensation, fatigue or vague discomfort alone is insufficient. Back pain is not required for this alternative.",
+        "saddle_sensory_loss": "Explicit numbness or loss of sensation around the saddle/perineal/groin region. Back pain is not required for this alternative.",
+        "urinary_retention_or_incontinence": "Explicit inability to pass urine or new loss of bladder control. Vague trouble with the toilet alone is insufficient; this alternative also requires back_pain.",
+        "back_pain": "Current back pain associated with urinary retention or incontinence. Required only for the urinary alternative, not for progressive weakness or saddle sensory loss.",
+        "emergency_instability": "Explicit rapidly deteriorating weakness or other concrete emergency instability under the supplied protocol, not inferred solely from unknown information."
+      },
+      "level_requirements": {
+        "L3": [
+          [
+            "progressive_weakness"
+          ],
+          [
+            "saddle_sensory_loss"
+          ],
+          [
+            "urinary_retention_or_incontinence",
+            "back_pain"
+          ]
+        ],
+        "L4": [
+          [
+            "progressive_weakness",
+            "emergency_instability"
+          ],
+          [
+            "saddle_sensory_loss",
+            "emergency_instability"
+          ],
+          [
+            "urinary_retention_or_incontinence",
+            "back_pain",
+            "emergency_instability"
+          ]
+        ]
+      },
+      "clarification_question": "Are your legs becoming weaker, is the area between your legs numb, or is trouble passing or controlling urine accompanied by back pain?",
+      "granularity": "specific",
+      "independent_alternatives": true,
+      "interpretation_source": "User clarification integrated 2026-11-30: with back pain modifies only urinary retention/incontinence."
+    },
+    "RF011": {
+      "conditions": {
+        "trigger_evidence": "suspected infection with confusion, hypotension, marked respiratory distress or poor perfusion"
+      },
+      "level_requirements": {
+        "L4": [
+          [
+            "trigger_evidence"
+          ]
+        ]
+      },
+      "clarification_question": "Could you clarify whether you are experiencing this safety concern now: suspected infection with confusion, hypotension, marked respiratory distress or poor perfusion?",
+      "granularity": "catalog_trigger"
+    },
+    "RF012": {
+      "conditions": {
+        "trigger_evidence": "fever with neck stiffness, petechial/purpuric rash or altered mental status"
+      },
+      "level_requirements": {
+        "L4": [
+          [
+            "trigger_evidence"
+          ]
+        ]
+      },
+      "clarification_question": "Could you clarify whether you are experiencing this safety concern now: fever with neck stiffness, petechial/purpuric rash or altered mental status?",
+      "granularity": "catalog_trigger"
+    },
+    "RF013": {
+      "conditions": {
+        "trigger_evidence": "high-risk fever with immunocompromise, chemotherapy, severe dehydration or rapidly spreading infection",
+        "emergency_instability": "Concrete severe or unstable emergency features under the supplied clinical rule, not inferred solely from vague worsening."
+      },
+      "level_requirements": {
+        "L3": [
+          [
+            "trigger_evidence"
+          ]
+        ],
+        "L4": [
+          [
+            "trigger_evidence",
+            "emergency_instability"
+          ]
+        ]
+      },
+      "clarification_question": "Could you clarify whether you are experiencing this safety concern now: high-risk fever with immunocompromise, chemotherapy, severe dehydration or rapidly spreading infection?",
+      "granularity": "catalog_trigger"
+    },
+    "RF014": {
+      "conditions": {
+        "trigger_evidence": "tongue/throat swelling, stridor, breathing difficulty or collapse after exposure"
+      },
+      "level_requirements": {
+        "L4": [
+          [
+            "trigger_evidence"
+          ]
+        ]
+      },
+      "clarification_question": "Could you clarify whether you are experiencing this safety concern now: tongue/throat swelling, stridor, breathing difficulty or collapse after exposure?",
+      "granularity": "catalog_trigger"
+    },
+    "RF015": {
+      "conditions": {
+        "trigger_evidence": "suspected overdose, poisoning, toxic exposure or serious medication reaction",
+        "emergency_instability": "Concrete severe or unstable emergency features under the supplied clinical rule, not inferred solely from vague worsening."
+      },
+      "level_requirements": {
+        "L3": [
+          [
+            "trigger_evidence"
+          ]
+        ],
+        "L4": [
+          [
+            "trigger_evidence",
+            "emergency_instability"
+          ]
+        ]
+      },
+      "clarification_question": "Could you clarify whether you are experiencing this safety concern now: suspected overdose, poisoning, toxic exposure or serious medication reaction?",
+      "granularity": "catalog_trigger"
+    },
+    "RF016": {
+      "conditions": {
+        "severe_sudden_pain": "Explicit severe sudden abdominal pain.",
+        "rigidity": "Explicit rigid or hard abdomen.",
+        "collapse": "Actual collapse or clearly described near-collapse, not vague light-headedness alone.",
+        "shock": "Explicit instability/shock features, not inferred from dizziness alone.",
+        "gi_hemorrhage": "Explicit gastrointestinal bleeding such as black stool or vomiting blood."
+      },
+      "level_requirements": {
+        "L4": [
+          [
+            "severe_sudden_pain",
+            "rigidity"
+          ],
+          [
+            "severe_sudden_pain",
+            "collapse"
+          ],
+          [
+            "severe_sudden_pain",
+            "shock"
+          ],
+          [
+            "severe_sudden_pain",
+            "gi_hemorrhage"
+          ]
+        ]
+      },
+      "clarification_question": "Is your abdomen hard or rigid, have you collapsed or nearly collapsed, or have you passed black or bloody stool?",
+      "granularity": "specific"
+    },
+    "RF017": {
+      "conditions": {
+        "persistent_vomiting": "Ongoing or repeated vomiting is explicitly reported.",
+        "cannot_retain_fluids": "Unable to retain even small sips, not merely keeping little down.",
+        "severe_dehydration": "Concrete dehydration findings, such as markedly reduced urine with faintness or impaired alertness.",
+        "gi_bleeding": "Explicit black or bloody stools.",
+        "emergency_instability": "Concrete severe or unstable emergency features under the supplied clinical rule, not inferred solely from vague worsening."
+      },
+      "level_requirements": {
+        "L3": [
+          [
+            "persistent_vomiting",
+            "cannot_retain_fluids"
+          ],
+          [
+            "severe_dehydration"
+          ],
+          [
+            "gi_bleeding"
+          ]
+        ],
+        "L4": [
+          [
+            "persistent_vomiting",
+            "cannot_retain_fluids",
+            "emergency_instability"
+          ],
+          [
+            "severe_dehydration",
+            "emergency_instability"
+          ],
+          [
+            "gi_bleeding",
+            "emergency_instability"
+          ]
+        ]
+      },
+      "clarification_question": "Can you keep small sips of fluid down, when did you last urinate, and do you feel faint when standing?",
+      "granularity": "specific"
+    },
+    "RF018": {
+      "conditions": {
+        "trigger_evidence": "acute testicular pain or swelling"
+      },
+      "level_requirements": {
+        "L3": [
+          [
+            "trigger_evidence"
+          ]
+        ]
+      },
+      "clarification_question": "Could you clarify whether you are experiencing this safety concern now: acute testicular pain or swelling?",
+      "granularity": "catalog_trigger"
+    },
+    "RF019": {
+      "conditions": {
+        "trigger_evidence": "fever/flank pain with systemic toxicity, or anuria/urinary obstruction with severe illness",
+        "emergency_instability": "Concrete severe or unstable emergency features under the supplied clinical rule, not inferred solely from vague worsening."
+      },
+      "level_requirements": {
+        "L3": [
+          [
+            "trigger_evidence"
+          ]
+        ],
+        "L4": [
+          [
+            "trigger_evidence",
+            "emergency_instability"
+          ]
+        ]
+      },
+      "clarification_question": "Could you clarify whether you are experiencing this safety concern now: fever/flank pain with systemic toxicity, or anuria/urinary obstruction with severe illness?",
+      "granularity": "catalog_trigger"
+    },
+    "RF020": {
+      "conditions": {
+        "trigger_evidence": "major trauma, uncontrolled hemorrhage, penetrating injury or suspected spine injury"
+      },
+      "level_requirements": {
+        "L4": [
+          [
+            "trigger_evidence"
+          ]
+        ]
+      },
+      "clarification_question": "Could you clarify whether you are experiencing this safety concern now: major trauma, uncontrolled hemorrhage, penetrating injury or suspected spine injury?",
+      "granularity": "catalog_trigger"
+    },
+    "RF021": {
+      "conditions": {
+        "trigger_evidence": "head injury with worsening headache, repeated vomiting, seizure, confusion or anticoagulant use",
+        "emergency_instability": "Concrete severe or unstable emergency features under the supplied clinical rule, not inferred solely from vague worsening."
+      },
+      "level_requirements": {
+        "L3": [
+          [
+            "trigger_evidence"
+          ]
+        ],
+        "L4": [
+          [
+            "trigger_evidence",
+            "emergency_instability"
+          ]
+        ]
+      },
+      "clarification_question": "Could you clarify whether you are experiencing this safety concern now: head injury with worsening headache, repeated vomiting, seizure, confusion or anticoagulant use?",
+      "granularity": "catalog_trigger"
+    },
+    "RF022": {
+      "conditions": {
+        "trigger_evidence": "sudden vision loss, chemical eye burn or penetrating eye injury",
+        "emergency_instability": "Concrete severe or unstable emergency features under the supplied clinical rule, not inferred solely from vague worsening."
+      },
+      "level_requirements": {
+        "L3": [
+          [
+            "trigger_evidence"
+          ]
+        ],
+        "L4": [
+          [
+            "trigger_evidence",
+            "emergency_instability"
+          ]
+        ]
+      },
+      "clarification_question": "Could you clarify whether you are experiencing this safety concern now: sudden vision loss, chemical eye burn or penetrating eye injury?",
+      "granularity": "catalog_trigger"
+    },
+    "RF023": {
+      "conditions": {
+        "airway_compromise": "Concrete breathing difficulty or stridor with airway concern, not voice sounds different alone.",
+        "drooling": "Explicit drooling.",
+        "cannot_swallow_saliva": "Explicit inability to swallow saliva.",
+        "muffled_voice": "Explicit muffled voice, not any unspecified voice change.",
+        "deep_neck_infection": "Explicit deep-neck infection signs or trismus with concerning symptoms."
+      },
+      "level_requirements": {
+        "L4": [
+          [
+            "airway_compromise"
+          ],
+          [
+            "drooling",
+            "cannot_swallow_saliva"
+          ],
+          [
+            "muffled_voice",
+            "deep_neck_infection"
+          ]
+        ]
+      },
+      "clarification_question": "Can you swallow your saliva, are you drooling, and is breathing becoming difficult?",
+      "granularity": "specific"
+    },
+    "RF024": {
+      "conditions": {
+        "trigger_evidence": "altered mental status with suspected severe hypoglycemia or hyperglycemic crisis"
+      },
+      "level_requirements": {
+        "L4": [
+          [
+            "trigger_evidence"
+          ]
+        ]
+      },
+      "clarification_question": "Could you clarify whether you are experiencing this safety concern now: altered mental status with suspected severe hypoglycemia or hyperglycemic crisis?",
+      "granularity": "catalog_trigger"
+    },
+    "RF025": {
+      "conditions": {
+        "trigger_evidence": "rapidly spreading painful infection, pain out of proportion, crepitus or systemic toxicity",
+        "emergency_instability": "Concrete severe or unstable emergency features under the supplied clinical rule, not inferred solely from vague worsening."
+      },
+      "level_requirements": {
+        "L3": [
+          [
+            "trigger_evidence"
+          ]
+        ],
+        "L4": [
+          [
+            "trigger_evidence",
+            "emergency_instability"
+          ]
+        ]
+      },
+      "clarification_question": "Could you clarify whether you are experiencing this safety concern now: rapidly spreading painful infection, pain out of proportion, crepitus or systemic toxicity?",
+      "granularity": "catalog_trigger"
+    },
+    "RF026": {
+      "conditions": {
+        "heavy_bleeding": "Explicit heavy vaginal bleeding; noticed bleeding alone is insufficient.",
+        "syncope": "Explicit actual fainting or clear near-fainting.",
+        "severe_unilateral_pain": "Explicit severe unilateral pelvic pain; one-sided pain without severity is insufficient."
+      },
+      "level_requirements": {
+        "L4": [
+          [
+            "heavy_bleeding"
+          ],
+          [
+            "syncope"
+          ],
+          [
+            "severe_unilateral_pain"
+          ]
+        ]
+      },
+      "clarification_question": "How heavy is the bleeding, is the one-sided pain severe, and have you fainted or nearly fainted?",
+      "granularity": "specific"
+    },
+    "RF027": {
+      "conditions": {
+        "trigger_evidence": "seizure, severe headache/visual change, RUQ pain, dyspnea or severe-range BP"
+      },
+      "level_requirements": {
+        "L4": [
+          [
+            "trigger_evidence"
+          ]
+        ]
+      },
+      "clarification_question": "Could you clarify whether you are experiencing this safety concern now: seizure, severe headache/visual change, RUQ pain, dyspnea or severe-range BP?",
+      "granularity": "catalog_trigger"
+    },
+    "RF028": {
+      "conditions": {
+        "trigger_evidence": "reduced fetal movement, fluid leakage, contractions/preterm labor symptoms or persistent vomiting"
+      },
+      "level_requirements": {
+        "L3": [
+          [
+            "trigger_evidence"
+          ]
+        ]
+      },
+      "clarification_question": "Could you clarify whether you are experiencing this safety concern now: reduced fetal movement, fluid leakage, contractions/preterm labor symptoms or persistent vomiting?",
+      "granularity": "catalog_trigger"
+    },
+    "RF029": {
+      "conditions": {
+        "trigger_evidence": "infant under 3 months with measured temperature at least 38C or hypothermia",
+        "emergency_instability": "Concrete severe or unstable emergency features under the supplied clinical rule, not inferred solely from vague worsening."
+      },
+      "level_requirements": {
+        "L3": [
+          [
+            "trigger_evidence"
+          ]
+        ],
+        "L4": [
+          [
+            "trigger_evidence",
+            "emergency_instability"
+          ]
+        ]
+      },
+      "clarification_question": "Could you clarify whether you are experiencing this safety concern now: infant under 3 months with measured temperature at least 38C or hypothermia?",
+      "granularity": "catalog_trigger"
+    },
+    "RF030": {
+      "conditions": {
+        "trigger_evidence": "apnea, grunting, severe retractions, cyanosis, unresponsiveness or seizure"
+      },
+      "level_requirements": {
+        "L4": [
+          [
+            "trigger_evidence"
+          ]
+        ]
+      },
+      "clarification_question": "Could you clarify whether you are experiencing this safety concern now: apnea, grunting, severe retractions, cyanosis, unresponsiveness or seizure?",
+      "granularity": "catalog_trigger"
+    },
+    "RF031": {
+      "conditions": {
+        "marked_lethargy": "Marked lethargy or difficult to wake; sleepier than usual alone is insufficient.",
+        "poor_feeding": "Explicit poor feeding.",
+        "no_urine": "Explicit absent urine.",
+        "sunken_eyes": "Explicit sunken eyes.",
+        "persistent_vomiting": "Explicit persistent vomiting.",
+        "nonblanching_rash": "Rash explicitly does not fade with pressure; new rash alone is insufficient.",
+        "emergency_instability": "Concrete severe or unstable emergency features under the supplied clinical rule, not inferred solely from vague worsening."
+      },
+      "level_requirements": {
+        "L3": [
+          [
+            "poor_feeding",
+            "marked_lethargy"
+          ],
+          [
+            "marked_lethargy",
+            "no_urine"
+          ],
+          [
+            "sunken_eyes"
+          ],
+          [
+            "persistent_vomiting"
+          ],
+          [
+            "nonblanching_rash"
+          ]
+        ],
+        "L4": [
+          [
+            "poor_feeding",
+            "marked_lethargy",
+            "emergency_instability"
+          ],
+          [
+            "marked_lethargy",
+            "no_urine",
+            "emergency_instability"
+          ],
+          [
+            "sunken_eyes",
+            "emergency_instability"
+          ],
+          [
+            "persistent_vomiting",
+            "emergency_instability"
+          ],
+          [
+            "nonblanching_rash",
+            "emergency_instability"
+          ]
+        ]
+      },
+      "clarification_question": "Is your child difficult to wake, have they urinated today, and does the rash fade when pressed?",
+      "granularity": "specific"
+    },
+    "RF032": {
+      "conditions": {
+        "active_intent": "Explicit current intention to harm or kill oneself.",
+        "plan_or_means": "Explicit plan or accessible means.",
+        "recent_attempt": "Explicit recent attempt.",
+        "imminent_self_harm": "Explicit imminent self-harm."
+      },
+      "level_requirements": {
+        "L4": [
+          [
+            "active_intent",
+            "plan_or_means"
+          ],
+          [
+            "recent_attempt"
+          ],
+          [
+            "imminent_self_harm"
+          ]
+        ]
+      },
+      "clarification_question": "Do you intend to harm yourself now, and do you have a plan or access to the means?",
+      "granularity": "specific"
+    },
+    "RF033": {
+      "conditions": {
+        "trigger_evidence": "credible imminent threat to others, severe agitation/violence or dangerous psychosis"
+      },
+      "level_requirements": {
+        "L4": [
+          [
+            "trigger_evidence"
+          ]
+        ]
+      },
+      "clarification_question": "Could you clarify whether you are experiencing this safety concern now: credible imminent threat to others, severe agitation/violence or dangerous psychosis?",
+      "granularity": "catalog_trigger"
+    },
+    "RF034": {
+      "conditions": {
+        "trigger_evidence": "severe confusion, delirium or intoxication/withdrawal with instability"
+      },
+      "level_requirements": {
+        "L4": [
+          [
+            "trigger_evidence"
+          ]
+        ]
+      },
+      "clarification_question": "Could you clarify whether you are experiencing this safety concern now: severe confusion, delirium or intoxication/withdrawal with instability?",
+      "granularity": "catalog_trigger"
+    },
+    "RF035": {
+      "conditions": {
+        "passive_death_wish": "Passive wish to be dead, distinguished from active intent.",
+        "self_harm_history": "Explicit self-harm history.",
+        "severe_depression": "Explicit severe depression.",
+        "new_psychosis": "Explicit new psychosis without established imminent danger.",
+        "immediate_risk_assessed": "Current intent, plan and access to means were assessed with explicit patient responses; silence does not establish absence."
+      },
+      "level_requirements": {
+        "L3": [
+          [
+            "passive_death_wish",
+            "immediate_risk_assessed"
+          ],
+          [
+            "self_harm_history",
+            "immediate_risk_assessed"
+          ],
+          [
+            "severe_depression",
+            "immediate_risk_assessed"
+          ],
+          [
+            "new_psychosis",
+            "immediate_risk_assessed"
+          ]
+        ]
+      },
+      "clarification_question": "Do you currently intend to harm yourself, and do you have a plan or access to something you could use?",
+      "granularity": "specific"
+    }
+  }
+}

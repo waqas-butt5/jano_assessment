@@ -1,0 +1,8 @@
+{
+  "event_id": "00000000-0000-4000-8000-000000000010",
+  "summary_id": "00000000-0000-4000-8000-000000000011",
+  "sequence": 3,
+  "summary_version": 1,
+  "generated_at": "2026-11-09T10:00:00+08:00",
+  "patient_confirmation_text": "You reported a cough lasting three days. Please confirm that this is accurate or describe any corrections."
+}

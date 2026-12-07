@@ -1,0 +1,756 @@
+{
+  "schema_version": "1.2",
+  "rule_set_id": "monica_measurement_safety_email_2026_11_27_v2",
+  "status": "requires_clinical_governance_approval_before_live_use",
+  "source_documents": [
+    {
+      "path": "docs/from_monica/measurement/Adult Patient Clinical Measurement Triggers, Validation & Safety Escalation Protocol.docx",
+      "sha256": "2f29a8d7543ce6b6615fdd09e78446c00ce9629015cf1a2710094072b30787e9"
+    },
+    {
+      "path": "docs/from_monica/measurement/Pediatric Patient Clinical Measurement Triggers, Validation & Safety Escalation Protocol.docx",
+      "sha256": "b2a2ba543bd2c11c83e7e4f3f1769979ff01b786e8d73d01c91219d196a14025"
+    },
+    {
+      "path": "docs/from_monica/measurement/Pregnant Patient Clinical Measurement Triggers, Validation & Safety Escalation Protocol.docx",
+      "sha256": "f30079ae5623f5d0a70c2707c1ebf437a1db72447a97015a3354a459022621c5"
+    },
+    {
+      "path": "docs/from_monica/measurement/Medical devices and remeasure rule.docx",
+      "sha256": "35348f51435b31e6eca52ec1540086a0f0e96e7b512e4a9552e7d96ae4dda091"
+    }
+  ],
+  "repeat_policy": {
+    "ordinary_clinical_abnormality": "record_and_continue_without_repeat_unless_the_reading_may_be_inaccurate",
+    "extreme_but_stable_reading": "follow_metric_specific_policy; adult_extreme_bp_requires_prompt_confirmation; explicitly_urgent_hr_temperature_and_spo2_escalate_without_waiting_for_repeat",
+    "stable_noncritical_abnormal": "request_one_quality_controlled_repeat_only_when_the_metric_rule_marks_it_for_repeat",
+    "persistent_abnormal_after_repeat": "preserve_both_readings_and_flag_physician",
+    "critical_or_concerning_symptoms": "initiate_applicable_L3_or_L4_pathway_immediately; repeat_only_if_no_delay; numerical_urgency_does_not_imply_L4",
+    "suspected_l4": "activate_emergency_response_without_waiting_for_repeat",
+    "quality_checks": [
+      "correct cuff size and position",
+      "correct device placement",
+      "minimize motion",
+      "appropriate rest state",
+      "remove ambient interference",
+      "check device error messages"
+    ]
+  },
+  "metric_aliases": {
+    "blood_pressure": [
+      "blood_pressure",
+      "bp"
+    ],
+    "systolic_bp": [
+      "systolic",
+      "systolic_bp",
+      "systolic_blood_pressure"
+    ],
+    "diastolic_bp": [
+      "diastolic",
+      "diastolic_bp",
+      "diastolic_blood_pressure"
+    ],
+    "pulse_rate": [
+      "pulse_rate",
+      "pulse",
+      "heart_rate",
+      "hr"
+    ],
+    "oxygen_saturation": [
+      "oxygen_saturation",
+      "spo2",
+      "sp_o2"
+    ],
+    "temperature_c": [
+      "temperature",
+      "temperature_c",
+      "body_temperature",
+      "temp_c"
+    ],
+    "height_cm": [
+      "height",
+      "height_cm",
+      "length_cm"
+    ],
+    "weight_kg": [
+      "weight",
+      "weight_kg"
+    ]
+  },
+  "profiles": {
+    "adult": {
+      "rules": {
+        "systolic_bp": {
+          "unit": "mmHg",
+          "normal": {
+            "min": 90,
+            "max": 119
+          },
+          "accepted_clinical_ranges": [
+            {
+              "min": 120,
+              "max": 139,
+              "code": "adult_elevated_systolic_bp",
+              "interpretation": "record_as_elevated"
+            }
+          ],
+          "repeat_thresholds": [
+            {
+              "operator": ">=",
+              "value": 180,
+              "level": "urgent_after_confirmation",
+              "code": "adult_extreme_systolic_bp_recheck",
+              "confirmed_level": "L3"
+            },
+            {
+              "operator": ">=",
+              "value": 140,
+              "level": "review_after_confirmation",
+              "code": "adult_high_systolic_bp_recheck",
+              "confirmed_level": "L2"
+            }
+          ]
+        },
+        "diastolic_bp": {
+          "unit": "mmHg",
+          "normal": {
+            "min": 60,
+            "max": 79
+          },
+          "accepted_clinical_ranges": [
+            {
+              "min": 80,
+              "max": 89,
+              "code": "adult_elevated_diastolic_bp",
+              "interpretation": "record_as_elevated"
+            }
+          ],
+          "repeat_thresholds": [
+            {
+              "operator": ">=",
+              "value": 120,
+              "level": "urgent_after_confirmation",
+              "code": "adult_extreme_diastolic_bp_recheck",
+              "confirmed_level": "L3"
+            },
+            {
+              "operator": ">=",
+              "value": 90,
+              "level": "review_after_confirmation",
+              "code": "adult_high_diastolic_bp_recheck",
+              "confirmed_level": "L2"
+            }
+          ]
+        },
+        "pulse_rate": {
+          "unit": "bpm",
+          "normal": {
+            "min": 60,
+            "max": 100
+          },
+          "repeat_thresholds": [
+            {
+              "operator": "<",
+              "value": 60,
+              "level": "review_after_confirmation",
+              "code": "adult_low_pulse_recheck"
+            },
+            {
+              "operator": ">",
+              "value": 100,
+              "level": "review_after_confirmation",
+              "code": "adult_high_pulse_recheck"
+            }
+          ],
+          "critical": [
+            {
+              "operator": "<",
+              "value": 40,
+              "level": "L3",
+              "code": "adult_extreme_bradycardia_urgent"
+            },
+            {
+              "operator": ">=",
+              "value": 131,
+              "level": "L3",
+              "code": "adult_extreme_tachycardia_urgent"
+            }
+          ]
+        },
+        "oxygen_saturation": {
+          "unit": "%",
+          "normal": {
+            "min": 95,
+            "max": 100
+          },
+          "critical": [
+            {
+              "operator": "<=",
+              "value": 92,
+              "level": "L3",
+              "code": "adult_critical_low_spo2"
+            }
+          ],
+          "repeat_thresholds": [
+            {
+              "operator": "<=",
+              "value": 94,
+              "level": "prompt_review_after_confirmation",
+              "code": "adult_borderline_low_spo2_recheck"
+            }
+          ]
+        },
+        "temperature_c": {
+          "unit": "°C",
+          "normal": {
+            "min": 36.1,
+            "max": 37.9
+          },
+          "accepted_clinical_ranges": [
+            {
+              "min": 35.1,
+              "max": 36.0,
+              "code": "adult_low_temperature",
+              "interpretation": "low_temperature_assess_symptoms"
+            },
+            {
+              "min": 38.0,
+              "max": 39.9,
+              "code": "adult_fever",
+              "interpretation": "fever_assess_symptoms"
+            }
+          ],
+          "repeat_thresholds": [],
+          "critical": [
+            {
+              "operator": "<=",
+              "value": 35,
+              "level": "L3",
+              "code": "adult_extreme_hypothermia_urgent"
+            },
+            {
+              "operator": ">=",
+              "value": 40,
+              "level": "L3",
+              "code": "adult_extreme_hyperthermia_urgent"
+            }
+          ]
+        }
+      }
+    },
+    "pregnant": {
+      "rules": {
+        "systolic_bp": {
+          "unit": "mmHg",
+          "normal": {
+            "max_exclusive": 140
+          },
+          "critical": [
+            {
+              "operator": ">=",
+              "value": 160,
+              "level": "L4",
+              "code": "pregnancy_severe_range_systolic_bp"
+            }
+          ],
+          "repeat_thresholds": [
+            {
+              "operator": ">=",
+              "value": 140,
+              "level": "prompt_obstetric_review_after_confirmation",
+              "code": "pregnancy_high_systolic_bp_recheck"
+            }
+          ]
+        },
+        "diastolic_bp": {
+          "unit": "mmHg",
+          "normal": {
+            "max_exclusive": 90
+          },
+          "critical": [
+            {
+              "operator": ">=",
+              "value": 110,
+              "level": "L4",
+              "code": "pregnancy_severe_range_diastolic_bp"
+            }
+          ],
+          "repeat_thresholds": [
+            {
+              "operator": ">=",
+              "value": 90,
+              "level": "prompt_obstetric_review_after_confirmation",
+              "code": "pregnancy_high_diastolic_bp_recheck"
+            }
+          ]
+        },
+        "oxygen_saturation": {
+          "unit": "%",
+          "normal": {
+            "min": 95,
+            "max": 100
+          },
+          "critical": [],
+          "repeat_thresholds": [
+            {
+              "operator": "<",
+              "value": 95,
+              "level": "prompt_obstetric_review_after_confirmation",
+              "code": "pregnancy_low_spo2_recheck"
+            }
+          ]
+        },
+        "temperature_c": {
+          "unit": "°C",
+          "normal": {
+            "min": 36.1,
+            "max": 37.9
+          },
+          "critical": [],
+          "accepted_clinical_ranges": [
+            {
+              "min": 38.0,
+              "max": 39.9,
+              "code": "pregnancy_fever",
+              "interpretation": "clinical_assessment_especially_with_urinary_or_obstetric_symptoms"
+            }
+          ],
+          "repeat_thresholds": [
+            {
+              "operator": ">=",
+              "value": 40,
+              "level": "urgent_after_confirmation",
+              "code": "pregnancy_extreme_hyperthermia_recheck"
+            }
+          ]
+        }
+      },
+      "contextual_critical_conditions": [
+        "seizure",
+        "stroke signs",
+        "pulmonary edema",
+        "shock",
+        "severe dyspnea",
+        "cyanosis",
+        "fever with suspected sepsis",
+        "altered mental status",
+        "hypotension with severe symptoms",
+        "severe abdominal pain",
+        "obstetric infection"
+      ]
+    },
+    "pediatric": {
+      "heart_rate_age_bands": [
+        {
+          "min_age_days": 0,
+          "max_age_days": 28,
+          "normal_min": 100,
+          "normal_max": 160
+        },
+        {
+          "min_age_days": 29,
+          "max_age_days": 364,
+          "normal_min": 100,
+          "normal_max": 160
+        },
+        {
+          "min_age_years": 1,
+          "max_age_years": 2,
+          "normal_min": 90,
+          "normal_max": 150
+        },
+        {
+          "min_age_years": 3,
+          "max_age_years": 5,
+          "normal_min": 80,
+          "normal_max": 140
+        },
+        {
+          "min_age_years": 6,
+          "max_age_years": 12,
+          "normal_min": 70,
+          "normal_max": 120
+        },
+        {
+          "min_age_years": 13,
+          "max_age_years": 17,
+          "normal_min": 60,
+          "normal_max": 100
+        }
+      ],
+      "rules": {
+        "oxygen_saturation": {
+          "unit": "%",
+          "normal": {
+            "min": 95,
+            "max": 100
+          },
+          "critical": [
+            {
+              "operator": "<=",
+              "value": 92,
+              "level": "L3",
+              "code": "pediatric_critical_low_spo2"
+            }
+          ],
+          "repeat_thresholds": [
+            {
+              "operator": "<=",
+              "value": 94,
+              "level": "prompt_review_after_confirmation",
+              "code": "pediatric_borderline_low_spo2_recheck"
+            }
+          ]
+        },
+        "temperature_c": {
+          "unit": "°C",
+          "normal": {
+            "min": 36.1,
+            "max": 37.9
+          },
+          "critical": [],
+          "accepted_clinical_ranges": [
+            {
+              "min": 35.1,
+              "max": 36.0,
+              "code": "pediatric_low_temperature",
+              "interpretation": "assess_age_technique_and_symptoms"
+            },
+            {
+              "min": 38.0,
+              "max": 39.9,
+              "code": "pediatric_fever",
+              "interpretation": "assess_age_technique_and_symptoms"
+            }
+          ],
+          "repeat_thresholds": [
+            {
+              "operator": "<=",
+              "value": 35,
+              "level": "urgent_after_confirmation",
+              "code": "pediatric_extreme_hypothermia_recheck"
+            },
+            {
+              "operator": ">=",
+              "value": 40,
+              "level": "urgent_after_confirmation",
+              "code": "pediatric_extreme_hyperthermia_recheck"
+            }
+          ]
+        },
+        "systolic_bp_age_13_17": {
+          "unit": "mmHg",
+          "normal": {
+            "max_exclusive": 120
+          },
+          "critical": [],
+          "accepted_clinical_ranges": [
+            {
+              "min": 120,
+              "max": 129,
+              "code": "adolescent_elevated_systolic_bp",
+              "interpretation": "record_as_elevated"
+            }
+          ],
+          "repeat_thresholds": [
+            {
+              "operator": ">=",
+              "value": 130,
+              "level": "review_after_confirmation",
+              "code": "adolescent_high_systolic_bp_recheck"
+            }
+          ]
+        },
+        "diastolic_bp_age_13_17": {
+          "unit": "mmHg",
+          "normal": {
+            "max_exclusive": 80
+          },
+          "critical": [],
+          "repeat_thresholds": [
+            {
+              "operator": ">=",
+              "value": 80,
+              "level": "review_after_confirmation",
+              "code": "adolescent_high_diastolic_bp_recheck"
+            }
+          ]
+        }
+      },
+      "special_rules": [
+        {
+          "code": "infant_under_3_months_fever",
+          "condition": "age_days < 90 and temperature_c >= 38.0",
+          "level": "L3",
+          "action": "immediate_in_person_pediatric_assessment_l4_if_ill_appearing"
+        },
+        {
+          "code": "newborn_temperature_instability",
+          "condition": "age_days <= 28 and (temperature_c < 36.0 or temperature_c >= 38.0)",
+          "level": "L3",
+          "action": "urgent_in_person_assessment"
+        },
+        {
+          "code": "pediatric_bp_requires_percentiles",
+          "condition": "age_years < 13 and blood_pressure_present",
+          "level": "review",
+          "action": "use_aap_2017_tables_4_5_for_ages_1_to_12_with_current_measured_height; flag_missing_inputs_or_uncertain_height_boundary"
+        }
+      ]
+    }
+  },
+  "derived_metric_rules": {
+    "adult_bmi": {
+      "normal": {
+        "min": 18.5,
+        "max": 24.9,
+        "unit": "kg/m2"
+      },
+      "review": [
+        "below 18.5",
+        "at least 25"
+      ],
+      "asian_risk_action_points": [
+        23.0,
+        27.5
+      ],
+      "standalone_emergency_threshold": false
+    },
+    "pediatric_growth": {
+      "method": "validated WHO or CDC age- and sex-specific percentile or z-score implementation",
+      "age_under_2": "weight-for-length",
+      "age_2_and_over": "BMI-for-age",
+      "adult_bmi_cutoffs_prohibited": true,
+      "standalone_emergency_threshold": false
+    },
+    "pregnancy_weight_bmi": {
+      "method": "pre-pregnancy BMI and individualized gestational weight trend",
+      "current_bmi_is_emergency_trigger": false
+    }
+  },
+  "qualitative_rules": {
+    "adult": {
+      "stethoscope_lung": {
+        "expected": "normal vesicular breath sounds",
+        "review": [
+          "wheeze",
+          "crackles",
+          "reduced breath sounds",
+          "asymmetric breath sounds"
+        ],
+        "critical": [
+          "stridor with distress",
+          "absent or unilateral breath sounds with acute dyspnea",
+          "severe respiratory distress",
+          "instability"
+        ]
+      },
+      "stethoscope_heart": {
+        "expected": "normal rate and regular rhythm",
+        "review": [
+          "tachycardia",
+          "bradycardia",
+          "irregular rhythm",
+          "systolic murmur",
+          "diastolic murmur",
+          "S3 gallop",
+          "S4 gallop",
+          "muffled heart sounds",
+          "pericardial friction rub"
+        ],
+        "critical": [
+          "acute cardiac emergency",
+          "hemodynamic instability",
+          "syncope with concerning cardiac findings",
+          "severe chest pain",
+          "acute respiratory distress"
+        ]
+      },
+      "otoscope": {
+        "expected": "patent canal; intact translucent pearly-gray tympanic membrane with landmarks and no significant bulging or retraction",
+        "review": [
+          "canal erythema",
+          "canal edema",
+          "discharge",
+          "cerumen impaction",
+          "tympanic membrane erythema",
+          "bulging",
+          "retraction",
+          "perforation",
+          "middle-ear effusion",
+          "foreign body"
+        ],
+        "critical": [
+          "suspected mastoiditis",
+          "systemic toxicity",
+          "acute facial weakness",
+          "severe vertigo with neurological symptoms",
+          "complicated ear infection"
+        ]
+      }
+    },
+    "pediatric": {
+      "stethoscope_lung": {
+        "expected": "bilateral air entry with age-appropriate normal vesicular or bronchovesicular breath sounds",
+        "review": [
+          "wheezing",
+          "crackles",
+          "rhonchi",
+          "focal diminished breath sounds",
+          "asymmetric air entry",
+          "stridor"
+        ],
+        "critical": [
+          "stridor at rest with distress",
+          "markedly reduced or absent air entry with severe distress",
+          "cyanosis",
+          "apnea",
+          "exhaustion",
+          "altered consciousness",
+          "suspected respiratory failure"
+        ]
+      },
+      "stethoscope_heart": {
+        "expected": "normal S1 and S2 with age-appropriate rate and rhythm; physiological respiratory variation or innocent systolic murmur may occur",
+        "review": [
+          "new or concerning murmur",
+          "diastolic murmur",
+          "gallop rhythm",
+          "irregular rhythm",
+          "friction rub",
+          "muffled heart sounds"
+        ],
+        "critical": [
+          "cardiac finding with cyanosis",
+          "shock",
+          "poor perfusion",
+          "altered consciousness",
+          "syncope with instability",
+          "severe respiratory distress"
+        ]
+      },
+      "otoscope": {
+        "expected": "patent canal; intact translucent pearly-gray tympanic membrane with visible landmarks and no bulging, significant erythema, discharge or effusion",
+        "review": [
+          "bulging tympanic membrane",
+          "middle-ear effusion",
+          "reduced mobility",
+          "perforation",
+          "otorrhea",
+          "canal edema",
+          "foreign body",
+          "cerumen obstruction"
+        ],
+        "critical": [
+          "postauricular swelling or protruding ear",
+          "toxic appearance",
+          "altered consciousness",
+          "neck stiffness",
+          "facial weakness",
+          "suspected intracranial complication"
+        ]
+      }
+    },
+    "pregnant": {
+      "stethoscope_lung": {
+        "expected": "clear bilateral vesicular breath sounds",
+        "review": [
+          "wheezing",
+          "crackles",
+          "rhonchi",
+          "diminished or asymmetric breath sounds",
+          "stridor"
+        ],
+        "critical": [
+          "acute severe dyspnea",
+          "hypoxemia",
+          "cyanosis",
+          "suspected pulmonary edema",
+          "severe respiratory distress",
+          "hemodynamic instability"
+        ]
+      },
+      "stethoscope_heart": {
+        "expected": "normal S1 and S2; mild maternal tachycardia, soft systolic flow murmur and physiological splitting may occur",
+        "review": [
+          "new diastolic murmur",
+          "concerning systolic murmur",
+          "persistent symptomatic tachycardia",
+          "irregular rhythm",
+          "gallop",
+          "friction rub",
+          "muffled heart sounds"
+        ],
+        "critical": [
+          "acute cardiac emergency",
+          "shock",
+          "severe dyspnea",
+          "pulmonary edema",
+          "syncope with instability",
+          "chest pain with concerning features"
+        ]
+      },
+      "otoscope": {
+        "expected": "patent canal; intact translucent pearly-gray tympanic membrane with landmarks and no significant inflammation, discharge, bulging or perforation",
+        "review": [
+          "canal erythema",
+          "edema",
+          "discharge",
+          "cerumen impaction",
+          "tympanic membrane bulging",
+          "retraction",
+          "perforation",
+          "middle-ear effusion",
+          "foreign body"
+        ],
+        "critical": [
+          "suspected mastoiditis",
+          "severe systemic infection",
+          "acute facial weakness",
+          "neurological symptoms",
+          "suspected intracranial complication"
+        ]
+      }
+    }
+  },
+  "non_numeric_rules": {
+    "height": "no_standalone_emergency_threshold_verify_implausible_or_unexpected_change",
+    "weight": "no_standalone_emergency_threshold_verify_implausible_or_unexpected_change",
+    "bmi": "no_standalone_emergency_threshold_use_profile_specific_reference",
+    "stethoscope": "physician_interpretation_only; no_AI_alert_from_recordings_or_examination_findings; independently_screen_patient_reported_symptoms",
+    "otoscope": "physician_interpretation_only; conditional_capture; no_AI_alert_from_images_or_examination_findings; independently_screen_patient_reported_symptoms",
+    "spirometer": "no_thresholds_supplied_in_source_documents_do_not_classify_without_approved_protocol"
+  },
+  "adult_bp_confirmation_policy": {
+    "requires_known_adult_age": true,
+    "description": "Confirmed L2/L3 grading applies to known adults with explicit not_pregnant status or a male profile without pregnant/postpartum status. Female unknown status requires an early question; unclear status is not inferred.",
+    "female_requires_pregnancy_status": "not_pregnant"
+  },
+  "pediatric_bp_reference_policy": {
+    "reference_file": "pediatric_bp_aap2017.json",
+    "scope": "Single-reading classification, not hypertension diagnosis",
+    "height_method": "exact_or_bracketed_columns_no_extrapolation",
+    "stage2_to_l3_status": "not_implemented_pending_user_confirmation",
+    "routing_status": "Awaiting user confirmation; existing repeat and clinician-review routing retained"
+  },
+  "examination_policy": {
+    "effective_date": "2026-11-27",
+    "physician_review_only_devices": [
+      "stethoscope",
+      "otoscope"
+    ],
+    "media_interpretation_owner": "physician",
+    "examination_results_trigger_ai_alerts": false,
+    "patient_reported_symptom_screening": "unchanged"
+  },
+  "measurement_level_policy": {
+    "numeric_levels": "Use the explicit L3/L4 value in the applicable metric rule. Never promote an ambiguous range to L4.",
+    "adult_extreme_hr_temperature": "Immediate L3 for valid readings, including the first reading. Repetition must not delay urgent assessment.",
+    "adult_extreme_bp": "Prompt confirmation then L3 for stable severe-range adult BP; emergency symptoms are screened independently without waiting for repeat.",
+    "emergency_symptoms": "Patient-reported severe distress, cyanosis, altered consciousness, shock or other supplied emergency criteria remain independently screened as L4. Normal or L3 readings never negate them.",
+    "infant_temperature": "Urgent infant/newborn temperature alone routes to L3; emergency signs require L4. Source tables do not authorize automatically assigning L4 to every infant fever.",
+    "unspecified_thresholds": "Do not invent pediatric hypotension, pregnancy marked-hypoxemia or physician-only examination thresholds."
+  },
+  "qualitative_rule_policy": "qualitative_rules are physician-reference descriptions, not executable AI examination/media interpretation; patient symptoms use the independent text-safety rules"
+}

@@ -1,0 +1,18 @@
+{
+  "source_directory": "jano_interview",
+  "source_files": {
+    "baseline_interview.py": "d57d71c1d2ed3fc5d7ae7ca558d89a8267589f78ac75702540bf9e1d9b51c16b",
+    "clinical_safety.py": "a0d67129aeeec0bfed130d190d376bfeed0ad32ee478c9ae0d146ad5de6cc400",
+    "complaint_protocol_retriever.py": "8cc6e237403468c33af26a08916271888097c393277b33ed6f3024a18d2d5c9f",
+    "config.py": "c979253afb98fc394b4fead32b868e7b9b72a0196bbc2a8b34b04cd11e1c00a5",
+    "llm.py": "35f6c70474e48b39ef3313bf75c2a0f5d6e4e0d089d3a0178798602d7c682d6c",
+    "prompts/common_complaint_attention.txt": "c1f1c48d049cec4a3fb0333888108a08930f26a2d5518f4dcdae76803d4dc10a",
+    "prompts/baseline_decision_tracked.txt": "0e67b89731470b6fe89c8562454bf57ef527e505e47ea3413187c5c7bd46ec8e",
+    "prompts/baseline_summary.txt": "f405438d6541a9f84d2778bfc2453839379179b9ae5f31ba862adf205354964a",
+    "clinical_rules/measurement_rules.json": "a926116e9e76c351878dc39bd9287e73445e7330645e029dcdc8793b43ace45a",
+    "clinical_rules/red_flag_rules.json": "0d29bbe1b901ab42254f893bcf8e2e1f599cc85314fb786d4b28349d0d1af9a7"
+  },
+  "source_repository": "https://github.com/nannnncy28/jano-AI-interview.git",
+  "source_commit": "3957a659af85aec662ef821184f88f22eb052c36",
+  "remote_verified_at": "2026-11-23T17:04:22.861444+08:00"
+}

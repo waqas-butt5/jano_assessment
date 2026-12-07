@@ -1,0 +1,2014 @@
+{
+  "source_commit": "2b06d60b355315ed8f0422f9dd77cd11da48e7f4",
+  "selected_case": null,
+  "consultation_id": null,
+  "recorded_score": null,
+  "evaluation_version": null,
+  "copied_files": [
+    {
+      "source": "core/.env.example",
+      "target": "core/.env.example",
+      "sha256": "295b34b375cc79466e97fdfbda68e85d59cb165d86c01fd88f36e2e439d0c5a1",
+      "source_sha256": "4162e1b5cd32b04ddfe8b0bd3cc16566ea4ec0347dbf797e816d8afd191e1f93",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes."
+    },
+    {
+      "source": "core/README.md",
+      "target": "core/README.md",
+      "sha256": "acc160e0d7b0c869a46fdf5640f5bff2e85814d5d8f040ff92203227e404111d",
+      "source_sha256": "d5b11471fc43e4b9c825f44407f81db0f99b0f0827b40f99328661d45001ea61",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes."
+    },
+    {
+      "source": "core/__init__.py",
+      "target": "core/__init__.py",
+      "sha256": "a9307cd9be13c2cf1f4039a7b2ee037b044440130b1e0e4edefff2d194c5ab03",
+      "source_sha256": "a9307cd9be13c2cf1f4039a7b2ee037b044440130b1e0e4edefff2d194c5ab03"
+    },
+    {
+      "source": "core/app/__init__.py",
+      "target": "core/app/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "core/app/backend.py",
+      "target": "core/app/backend.py",
+      "sha256": "5b070b42f2d3985cf861dd0d5f66fc80f0048d634a32335ee7d6c2f966e426d0",
+      "source_sha256": "5b070b42f2d3985cf861dd0d5f66fc80f0048d634a32335ee7d6c2f966e426d0"
+    },
+    {
+      "source": "core/app/concurrency.py",
+      "target": "core/app/concurrency.py",
+      "sha256": "fbe6acd3b76585a9ee68f7a09e47362117d002c07e672c2c5ce1e6a55a1cad5b",
+      "source_sha256": "fbe6acd3b76585a9ee68f7a09e47362117d002c07e672c2c5ce1e6a55a1cad5b"
+    },
+    {
+      "source": "core/app/config.py",
+      "target": "core/app/config.py",
+      "sha256": "30deb6c473e51078ca0be414650157403f88573b2416957c21f99cac8a822929",
+      "source_sha256": "30deb6c473e51078ca0be414650157403f88573b2416957c21f99cac8a822929"
+    },
+    {
+      "source": "core/app/contract.py",
+      "target": "core/app/contract.py",
+      "sha256": "cfb7dcb9fa986417b78353337a0f9b36b2adf0dd2325e2292dd3ff693e9fede3",
+      "source_sha256": "cfb7dcb9fa986417b78353337a0f9b36b2adf0dd2325e2292dd3ff693e9fede3"
+    },
+    {
+      "source": "core/app/devices.py",
+      "target": "core/app/devices.py",
+      "sha256": "ca31894bcd85bd529d74ef89fb746c8b0195ed49383117b2e8924a8be1db216f",
+      "source_sha256": "ca31894bcd85bd529d74ef89fb746c8b0195ed49383117b2e8924a8be1db216f"
+    },
+    {
+      "source": "core/app/engine.py",
+      "target": "core/app/engine.py",
+      "sha256": "14ab46a686477a02bac31cda2da0020eaf41ea4a10af68a4d81f4494bf486dbb",
+      "source_sha256": "14ab46a686477a02bac31cda2da0020eaf41ea4a10af68a4d81f4494bf486dbb"
+    },
+    {
+      "source": "core/app/internal_differentials.py",
+      "target": "core/app/internal_differentials.py",
+      "sha256": "83261f14913ff31adc42bc1945fc31f8fc1e30b0a8c51331fa440f007160351f",
+      "source_sha256": "83261f14913ff31adc42bc1945fc31f8fc1e30b0a8c51331fa440f007160351f"
+    },
+    {
+      "source": "core/app/interview_engine.py",
+      "target": "core/app/interview_engine.py",
+      "sha256": "922323c7e7f828de659b4e88731ed0b42d9b6ff734958c88505d6156b04de0ab",
+      "source_sha256": "922323c7e7f828de659b4e88731ed0b42d9b6ff734958c88505d6156b04de0ab",
+      "delivery_change": "2026-12-03: retain source-linked concise summaries, semantic presentation and manual-only adaptations while merging upstream per-candidate safety evidence validation."
+    },
+    {
+      "source": "core/app/main.py",
+      "target": "core/app/main.py",
+      "sha256": "42505d0dfd50b907c7bb70cb855779e5a06d9f8e036dd89df552e4eeb84b8f1d",
+      "source_sha256": "42505d0dfd50b907c7bb70cb855779e5a06d9f8e036dd89df552e4eeb84b8f1d"
+    },
+    {
+      "source": "core/app/observability.py",
+      "target": "core/app/observability.py",
+      "sha256": "fd88150cdb6bec378d88d8035fc5f6e8fea42aa3843f3366a3a402c6c4aa39c7",
+      "source_sha256": "fd88150cdb6bec378d88d8035fc5f6e8fea42aa3843f3366a3a402c6c4aa39c7"
+    },
+    {
+      "source": "core/app/patient_messages.py",
+      "target": "core/app/patient_messages.py",
+      "sha256": "9ac1351b2f2dd41fe19480d75b9d2eb6f2782cd3df568d7e6f274dc219cb7b8c",
+      "source_sha256": "9ac1351b2f2dd41fe19480d75b9d2eb6f2782cd3df568d7e6f274dc219cb7b8c",
+      "delivery_change": "2026-12-02: consistent category-free patient summary wording; physician sections and clinical evidence unchanged."
+    },
+    {
+      "source": "core/app/physician_summary.py",
+      "target": "core/app/physician_summary.py",
+      "sha256": "a8f05c8007e3785daadb579eeb943b8fc53c19d0e76a4866f092f103b1f25a55",
+      "source_sha256": "a8f05c8007e3785daadb579eeb943b8fc53c19d0e76a4866f092f103b1f25a55",
+      "delivery_change": "2026-12-02: synchronize source-linked same-call semantic summary presentation and conservative coverage fallbacks."
+    },
+    {
+      "source": "core/app/pre_intake.py",
+      "target": "core/app/pre_intake.py",
+      "sha256": "dbf360e204da0ed1fb8e463f1b583806c90453c81ca926424da6af694dadfc74",
+      "source_sha256": "dbf360e204da0ed1fb8e463f1b583806c90453c81ca926424da6af694dadfc74",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes."
+    },
+    {
+      "source": "core/app/service.py",
+      "target": "core/app/service.py",
+      "sha256": "597138afb17897e1bcf6bfa56f203aa85d2f6778e2fed5aa08e3137dd7a1cd76",
+      "source_sha256": "597138afb17897e1bcf6bfa56f203aa85d2f6778e2fed5aa08e3137dd7a1cd76",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes."
+    },
+    {
+      "source": "core/app/storage.py",
+      "target": "core/app/storage.py",
+      "sha256": "5c17939628947f9e10838e304b29155da803071c97a37efef3a4600ebcc2734f",
+      "source_sha256": "5c17939628947f9e10838e304b29155da803071c97a37efef3a4600ebcc2734f"
+    },
+    {
+      "source": "core/app/summary_mapping.py",
+      "target": "core/app/summary_mapping.py",
+      "sha256": "3886f4eb0402ec6a8eee82a660098f685c6b5105c99440bfed9bae326f3daa0b",
+      "source_sha256": "3886f4eb0402ec6a8eee82a660098f685c6b5105c99440bfed9bae326f3daa0b",
+      "delivery_change": "2026-12-02: consistent category-free patient summary wording; physician sections and clinical evidence unchanged."
+    },
+    {
+      "source": "core/app/text_safety.py",
+      "target": "core/app/text_safety.py",
+      "sha256": "2942836580bff95eb805c8754d0257458a442ed420e86aeb1bd9fd84f0390037",
+      "source_sha256": "2942836580bff95eb805c8754d0257458a442ed420e86aeb1bd9fd84f0390037",
+      "delivery_change": "Per-candidate safety validation."
+    },
+    {
+      "source": "core/app/worker.py",
+      "target": "core/app/worker.py",
+      "sha256": "21a7a75aa2e60b064979869ea1c646d8ca4cfbfc4ac01bdc9e67f6d26769e58d",
+      "source_sha256": "21a7a75aa2e60b064979869ea1c646d8ca4cfbfc4ac01bdc9e67f6d26769e58d"
+    },
+    {
+      "source": "core/contracts/examples/README.md",
+      "target": "core/contracts/examples/README.md",
+      "sha256": "5c6fd518867d56f5919c01345cf2c5c4f4a56da75348e212130db87472e01f20",
+      "source_sha256": "5c6fd518867d56f5919c01345cf2c5c4f4a56da75348e212130db87472e01f20"
+    },
+    {
+      "source": "core/contracts/examples/context-new-patient.json",
+      "target": "core/contracts/examples/context-new-patient.json",
+      "sha256": "e6c551826e4a42d5442fa3f77ba685d22a528acf28428b3bf3ac9c9fc2386e53",
+      "source_sha256": "e6c551826e4a42d5442fa3f77ba685d22a528acf28428b3bf3ac9c9fc2386e53"
+    },
+    {
+      "source": "core/contracts/examples/context-response.json",
+      "target": "core/contracts/examples/context-response.json",
+      "sha256": "0e0be6222afc6ec41b6e30fa01d12ce8bd209aadc74537adda7f132b8724af36",
+      "source_sha256": "0e0be6222afc6ec41b6e30fa01d12ce8bd209aadc74537adda7f132b8724af36"
+    },
+    {
+      "source": "core/contracts/openapi.json",
+      "target": "core/contracts/openapi.json",
+      "sha256": "6c4ca6b191328ae3a857cecccffe2562dec8a7203dc9decda23b7b848ea011a4",
+      "source_sha256": "6c4ca6b191328ae3a857cecccffe2562dec8a7203dc9decda23b7b848ea011a4",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes."
+    },
+    {
+      "source": "core/docs/blood-pressure-workflow.md",
+      "target": "core/docs/blood-pressure-workflow.md",
+      "sha256": "efb0c312374f4f948c6f310594fb0f63ad7112609ba64f7712298bf670944490",
+      "source_sha256": "efb0c312374f4f948c6f310594fb0f63ad7112609ba64f7712298bf670944490"
+    },
+    {
+      "source": "core/docs/context-integration.md",
+      "target": "core/docs/context-integration.md",
+      "sha256": "dd81ad0b9eeb5978c49bc69ef766face3cb31a854a548ba5e99bbba5c5c59824",
+      "source_sha256": "dd81ad0b9eeb5978c49bc69ef766face3cb31a854a548ba5e99bbba5c5c59824",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes."
+    },
+    {
+      "source": "core/docs/device-document-review.md",
+      "target": "core/docs/device-document-review.md",
+      "sha256": "294750d2083e89376a8ea923436ce8e1fac01042d5043b4edeea20952198b552",
+      "source_sha256": "294750d2083e89376a8ea923436ce8e1fac01042d5043b4edeea20952198b552"
+    },
+    {
+      "source": "core/docs/device-measurements.md",
+      "target": "core/docs/device-measurements.md",
+      "sha256": "6af4d074523368b13c97c4b372598ca080a0cdd5d3134a4df841b9a30e9f5d7c",
+      "source_sha256": "6af4d074523368b13c97c4b372598ca080a0cdd5d3134a4df841b9a30e9f5d7c",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes."
+    },
+    {
+      "source": "core/docs/observability-and-context.md",
+      "target": "core/docs/observability-and-context.md",
+      "sha256": "ec8aa22aa0100651971b4ba15602e467e8f8b4c14894a9a1aa5bebd5a741d578",
+      "source_sha256": "077727b3b73f62f955bacb0a8eae8b12e8575bffd08702251359fd7f6b49a2fe",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes."
+    },
+    {
+      "source": "core/docs/pediatric-blood-pressure.md",
+      "target": "core/docs/pediatric-blood-pressure.md",
+      "sha256": "39929297350145a66f5f3209b21f25f494470e71d0b939a59c1ac2c98be5a9a0",
+      "source_sha256": "39929297350145a66f5f3209b21f25f494470e71d0b939a59c1ac2c98be5a9a0"
+    },
+    {
+      "source": "core/docs/text-safety-workflow.md",
+      "target": "core/docs/text-safety-workflow.md",
+      "sha256": "8350aea271b719d80fbfb45121b7c28cbf5ed75f11e525fd81619972095ad4c1",
+      "source_sha256": "8350aea271b719d80fbfb45121b7c28cbf5ed75f11e525fd81619972095ad4c1",
+      "delivery_change": "Per-candidate safety validation."
+    },
+    {
+      "source": "core/interview/UPSTREAM.json",
+      "target": "core/interview/UPSTREAM.json",
+      "sha256": "b6e271ac75f4ae44ff8772620fbf2b418587b36669e7e2d8533cb528169b962b",
+      "source_sha256": "b6e271ac75f4ae44ff8772620fbf2b418587b36669e7e2d8533cb528169b962b"
+    },
+    {
+      "source": "core/interview/__init__.py",
+      "target": "core/interview/__init__.py",
+      "sha256": "3c39515119c9287852c80533010c14020885c8f5ec52a0ae2c0289ce760ecfc7",
+      "source_sha256": "3c39515119c9287852c80533010c14020885c8f5ec52a0ae2c0289ce760ecfc7"
+    },
+    {
+      "source": "core/interview/baseline_interview.py",
+      "target": "core/interview/baseline_interview.py",
+      "sha256": "e99563653c7c3161bfa8cbbb39d7116a227e2483e1ff1f383a356f66c15af6df",
+      "source_sha256": "e99563653c7c3161bfa8cbbb39d7116a227e2483e1ff1f383a356f66c15af6df",
+      "delivery_change": "2026-12-02: synchronize source-linked same-call semantic summary presentation and conservative coverage fallbacks."
+    },
+    {
+      "source": "core/interview/clinical_rules/measurement_rules.json",
+      "target": "core/interview/clinical_rules/measurement_rules.json",
+      "sha256": "7170c64dc2d1f54c0d95e621c04cf05391c3f4115cf287fcfd09d33297aceb16",
+      "source_sha256": "7170c64dc2d1f54c0d95e621c04cf05391c3f4115cf287fcfd09d33297aceb16"
+    },
+    {
+      "source": "core/interview/clinical_rules/pediatric_bp_aap2017.json",
+      "target": "core/interview/clinical_rules/pediatric_bp_aap2017.json",
+      "sha256": "277462c7fae1a24375c44863c7385bc381752c1aa6a95a2054d62348b7ebc8d3",
+      "source_sha256": "277462c7fae1a24375c44863c7385bc381752c1aa6a95a2054d62348b7ebc8d3"
+    },
+    {
+      "source": "core/interview/clinical_rules/red_flag_rules.json",
+      "target": "core/interview/clinical_rules/red_flag_rules.json",
+      "sha256": "ea7ea87285ccb6503054d20d1e306b7019b786f8475dca70e7c45dc1568c5f77",
+      "source_sha256": "ea7ea87285ccb6503054d20d1e306b7019b786f8475dca70e7c45dc1568c5f77"
+    },
+    {
+      "source": "core/interview/clinical_rules/text_red_flag_patterns.json",
+      "target": "core/interview/clinical_rules/text_red_flag_patterns.json",
+      "sha256": "cf738a4595f87ba358102031ba03966eaf86b5035414b5ebed7ba5bb66093689",
+      "source_sha256": "cf738a4595f87ba358102031ba03966eaf86b5035414b5ebed7ba5bb66093689"
+    },
+    {
+      "source": "core/interview/clinical_rules/text_safety_requirements.json",
+      "target": "core/interview/clinical_rules/text_safety_requirements.json",
+      "sha256": "67b59926cea85d292b83b325b53e0a903de5697ace14b93a30fefff1392d10bc",
+      "source_sha256": "67b59926cea85d292b83b325b53e0a903de5697ace14b93a30fefff1392d10bc"
+    },
+    {
+      "source": "core/interview/clinical_safety.py",
+      "target": "core/interview/clinical_safety.py",
+      "sha256": "37428bdc558252f2422937858c237cac5cb270010dd6db99828c8ec22898ab06",
+      "source_sha256": "37428bdc558252f2422937858c237cac5cb270010dd6db99828c8ec22898ab06"
+    },
+    {
+      "source": "core/interview/complaint_protocol_retriever.py",
+      "target": "core/interview/complaint_protocol_retriever.py",
+      "sha256": "8cc6e237403468c33af26a08916271888097c393277b33ed6f3024a18d2d5c9f",
+      "source_sha256": "8cc6e237403468c33af26a08916271888097c393277b33ed6f3024a18d2d5c9f"
+    },
+    {
+      "source": "core/interview/config.py",
+      "target": "core/interview/config.py",
+      "sha256": "0e9842feee32977c8afd0deb6263c4907002a81cbff00a40ecc1300dc9d85bbe",
+      "source_sha256": "0e9842feee32977c8afd0deb6263c4907002a81cbff00a40ecc1300dc9d85bbe"
+    },
+    {
+      "source": "core/interview/llm.py",
+      "target": "core/interview/llm.py",
+      "sha256": "510f5f214696fe1a8a5b81e0341eaf5cee072abdcd6b144b9f32449ffe7cf4aa",
+      "source_sha256": "510f5f214696fe1a8a5b81e0341eaf5cee072abdcd6b144b9f32449ffe7cf4aa"
+    },
+    {
+      "source": "core/interview/measurement_display.py",
+      "target": "core/interview/measurement_display.py",
+      "sha256": "d9d349d668d76dda15fdc5baad1141212fa406215272e0238d418cec8a8d949f",
+      "source_sha256": "d9d349d668d76dda15fdc5baad1141212fa406215272e0238d418cec8a8d949f"
+    },
+    {
+      "source": "core/interview/pediatric_blood_pressure.py",
+      "target": "core/interview/pediatric_blood_pressure.py",
+      "sha256": "3967fb42b78ece0fd7ddaf3206d39a56db7652871f2ac9772087dfb9771cfcd4",
+      "source_sha256": "3967fb42b78ece0fd7ddaf3206d39a56db7652871f2ac9772087dfb9771cfcd4"
+    },
+    {
+      "source": "core/interview/prompts/baseline_decision_tracked.txt",
+      "target": "core/interview/prompts/baseline_decision_tracked.txt",
+      "sha256": "7d2d774453552dea3e9ca9d73dbae1fbaaf0a48bc827d938e9b5be678e0217c6",
+      "source_sha256": "7d2d774453552dea3e9ca9d73dbae1fbaaf0a48bc827d938e9b5be678e0217c6",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes."
+    },
+    {
+      "source": "core/interview/prompts/baseline_summary.txt",
+      "target": "core/interview/prompts/baseline_summary.txt",
+      "sha256": "79adbb0e3d923a8e1f0c520dad0a59d55b6bf865c405271eb2c7927afe705aec",
+      "source_sha256": "79adbb0e3d923a8e1f0c520dad0a59d55b6bf865c405271eb2c7927afe705aec",
+      "delivery_change": "2026-12-02: synchronize source-linked same-call semantic summary presentation and conservative coverage fallbacks."
+    },
+    {
+      "source": "core/interview/prompts/common_complaint_attention.txt",
+      "target": "core/interview/prompts/common_complaint_attention.txt",
+      "sha256": "23d3563824e32e674de9d653fc4ea9efd6351b49d37993a4fec8cae00eab431f",
+      "source_sha256": "23d3563824e32e674de9d653fc4ea9efd6351b49d37993a4fec8cae00eab431f"
+    },
+    {
+      "source": "core/interview/prompts/internal_differential.txt",
+      "target": "core/interview/prompts/internal_differential.txt",
+      "sha256": "114b1ad006a3a16b202d82376b91fcc25717952145909acb7fab7221f47e7fe6",
+      "source_sha256": "114b1ad006a3a16b202d82376b91fcc25717952145909acb7fab7221f47e7fe6"
+    },
+    {
+      "source": "core/interview/prompts/text_safety_screen.txt",
+      "target": "core/interview/prompts/text_safety_screen.txt",
+      "sha256": "28aa2afd5cc6bd7e973e1894e14ede0523842c5929cb75601feb62f1b3fe50bd",
+      "source_sha256": "28aa2afd5cc6bd7e973e1894e14ede0523842c5929cb75601feb62f1b3fe50bd",
+      "delivery_change": "Per-candidate safety validation."
+    },
+    {
+      "source": "core/interview/protocol_coverage_requirements.py",
+      "target": "core/interview/protocol_coverage_requirements.py",
+      "sha256": "b1cc599d6b68341268f05a05b6fa38b3f7c142ff56ad9104d13f3a569ec5bdb0",
+      "source_sha256": "b1cc599d6b68341268f05a05b6fa38b3f7c142ff56ad9104d13f3a569ec5bdb0"
+    },
+    {
+      "source": "core/requirements.txt",
+      "target": "core/requirements.txt",
+      "sha256": "1fadfb7f3708131d1c5c637dc4e380f359ab8e79d88ee3a7df23f8fd64bcbe00",
+      "source_sha256": "1fadfb7f3708131d1c5c637dc4e380f359ab8e79d88ee3a7df23f8fd64bcbe00"
+    },
+    {
+      "source": "testing/manual/__init__.py",
+      "target": "demo/__init__.py",
+      "sha256": "a22b2e31749986e9c8e9a8ca7c283818323157857fc78f44c490be90cd5cb9a4",
+      "previous_target": "testing/manual/__init__.py",
+      "source_sha256": "12e753ab81a367c23fe243d1bf7351975e82ebe0b5863d7bc58299825e5fe271"
+    },
+    {
+      "source": "testing/manual/app.py",
+      "target": "demo/app.py",
+      "sha256": "e024c053491f45d519fefaa083b8556f421e92fac99e86004d15c021d23569fc",
+      "source_sha256": "687f1f7eb1e842ebfc0d94cdc0546633a3bb47d66f69748f7de4959be9feaa76",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes.",
+      "previous_target": "testing/manual/app.py"
+    },
+    {
+      "source": "testing/manual/demo_engine.py",
+      "target": "demo/demo_engine.py",
+      "sha256": "7d7ede264c4e9f9a7d1871f6d38269239544d9b423e1d96973168d5865740e43",
+      "previous_target": "testing/manual/demo_engine.py",
+      "source_sha256": "7d7ede264c4e9f9a7d1871f6d38269239544d9b423e1d96973168d5865740e43"
+    },
+    {
+      "source": "testing/manual/mock_backend.py",
+      "target": "demo/mock_backend.py",
+      "sha256": "62fcd6588247226afb1813f19ab0be74046d7a4060895101cb0936f6993fd613",
+      "previous_target": "testing/manual/mock_backend.py",
+      "source_sha256": "62fcd6588247226afb1813f19ab0be74046d7a4060895101cb0936f6993fd613"
+    },
+    {
+      "source": "testing/manual/run.py",
+      "target": "demo/run.py",
+      "sha256": "b24e8454769520e03cc008191fa70360c9043a9548e344e929d8901227768884",
+      "source_sha256": "e4957d1c0b2f12799d013d8acea672c57c557fa1b2a385b90a4175700ca5e9b0",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes.",
+      "previous_target": "testing/manual/run.py"
+    },
+    {
+      "source": "testing/manual/selectable_engine.py",
+      "target": "demo/selectable_engine.py",
+      "sha256": "ee64c32670c37b4c3e06cf8b22ebf1a1100e7aebc408d638fa7f4587f5c63a45",
+      "previous_target": "testing/manual/selectable_engine.py",
+      "source_sha256": "ee64c32670c37b4c3e06cf8b22ebf1a1100e7aebc408d638fa7f4587f5c63a45"
+    },
+    {
+      "source": "testing/manual/tests/__init__.py",
+      "target": "tests/demo/__init__.py",
+      "sha256": "8c299061ccf1f52194683ae70cd3756a28db42a2c7bbac37f16b213b02dca6b1",
+      "previous_target": "testing/manual/tests/__init__.py",
+      "source_sha256": "cae0899829cbc9c1138ed949eb0309bc0380ddb60c1f35760824b68ed9b3cccc"
+    },
+    {
+      "source": "testing/manual/tests/test_selectable_internal_outputs.py",
+      "target": "tests/demo/test_selectable_internal_outputs.py",
+      "sha256": "5a79310c4e5042ddea9de88a90e06b12eb9ff1ca42d2cc3de8e08382fe3deb8e",
+      "previous_target": "testing/manual/tests/test_selectable_internal_outputs.py",
+      "source_sha256": "05bbf4890adc989971540df567796fc2e0cbd9bdd208078fae7e41911c04f22a"
+    },
+    {
+      "source": "testing/manual/tests/test_selectable_pre_intake.py",
+      "target": "tests/demo/test_selectable_pre_intake.py",
+      "sha256": "f23d8ca4004776a92c8424ab5fd8b7474ffb5aa6de0a3e872ff2efd9e3afbf11",
+      "source_sha256": "3af2c1817458152c9cbd01915e2371c7d127134dd3f99e76f4abc560754a16ff",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes.",
+      "previous_target": "testing/manual/tests/test_selectable_pre_intake.py"
+    },
+    {
+      "source": "testing/manual/tests/test_web_ui.py",
+      "target": "tests/demo/test_web_ui.py",
+      "sha256": "5aa9a3f7ff371cb565445ce2854a491a793e91169fa258a21eb42d9613f7f390",
+      "source_sha256": "2533e8aa0ba12e3ab1b87e44010217c38554deabb88b9d21129427b839a1afeb",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes.",
+      "previous_target": "testing/manual/tests/test_web_ui.py"
+    },
+    {
+      "source": "testing/manual/web/app.js",
+      "target": "demo/web/app.js",
+      "sha256": "7ce813ee70ece852f63bfa44000b76b041c61e8c67c71e112380bef07758db32",
+      "source_sha256": "aa7929f9983e6a3c8a4c0cde2ae1499d178bf20321befdbe589101ccb9568160",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes.",
+      "previous_target": "testing/manual/web/app.js"
+    },
+    {
+      "source": "testing/manual/web/index.html",
+      "target": "demo/web/index.html",
+      "sha256": "2c7447e3c8fb8f3fec285a4a2780092a12121ebdf4ef06c40b7e981d3ed2fb59",
+      "source_sha256": "b804dbf5fdba15a28bdfe2ae7aa5545da6b2348616fbaca6e33a7a20c2ebb732",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes.",
+      "previous_target": "testing/manual/web/index.html"
+    },
+    {
+      "source": "testing/manual/web/styles.css",
+      "target": "demo/web/styles.css",
+      "sha256": "36c5f45274f8e3ee972843a0d2804d64c591b463ff87e852a669fdf0913d2e3c",
+      "source_sha256": "068f25a173235021fc7f37d70b411e4aa48384772110f10f70e1572889e6952d",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes.",
+      "previous_target": "testing/manual/web/styles.css"
+    },
+    {
+      "source": "testing/manual/web_routes.py",
+      "target": "demo/web_routes.py",
+      "sha256": "c0760eb32d9bf94ffd7d652ccccbcbf6d8bef7822957a5b5834365d9acbc2107",
+      "source_sha256": "54f09d1dbb9da0e57e3a97674427e91689c03a0ae9de896ed46b9371cb5dc533",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes.",
+      "previous_target": "testing/manual/web_routes.py"
+    },
+    {
+      "source": "tests/__init__.py",
+      "target": "tests/__init__.py",
+      "sha256": "6e991308bbc3e2a6b435af686a090aea34c7b84307bbf6c273db7e350e4cabe5",
+      "source_sha256": "6e991308bbc3e2a6b435af686a090aea34c7b84307bbf6c273db7e350e4cabe5"
+    },
+    {
+      "source": "tests/core/__init__.py",
+      "target": "tests/core/__init__.py",
+      "sha256": "5ef85e946e3c2958bf1138d95eeb28e4a66d07bc289d2178fd84497c91ebeb33",
+      "source_sha256": "5ef85e946e3c2958bf1138d95eeb28e4a66d07bc289d2178fd84497c91ebeb33"
+    },
+    {
+      "source": "tests/core/smoke_test.py",
+      "target": "tests/core/smoke_test.py",
+      "sha256": "9239647ad67eb8093814f55821383fde7d0c504ad8e03e18470701e10c2a75e4",
+      "source_sha256": "29051efa37afcc77b65370a0868a8af6767576a430d70290941c0952facc3c10"
+    },
+    {
+      "source": "tests/core/test_api.py",
+      "target": "tests/core/test_api.py",
+      "sha256": "d95d29e14a27e203dd04755bbb347974f8820bb9e6047ce1c5b96b4570deb15c",
+      "source_sha256": "385b5d88c0f178f09d91bfdd124d93be254ee97381e0363cb3e1d2d01e8f5d9c"
+    },
+    {
+      "source": "tests/core/test_blood_pressure_grading.py",
+      "target": "tests/core/test_blood_pressure_grading.py",
+      "sha256": "743c67ad60e8e2bc00b97afab0db692be98b479a142e7ee87f701342a14a6e4b",
+      "source_sha256": "743c67ad60e8e2bc00b97afab0db692be98b479a142e7ee87f701342a14a6e4b",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes."
+    },
+    {
+      "source": "tests/core/test_context_documents.py",
+      "target": "tests/core/test_context_documents.py",
+      "sha256": "040aa97e70b6a61023e116c37f2beeefe7300b7d4535bea1125621b1eddc35eb",
+      "source_sha256": "040aa97e70b6a61023e116c37f2beeefe7300b7d4535bea1125621b1eddc35eb"
+    },
+    {
+      "source": "tests/core/test_coverage_atoms.py",
+      "target": "tests/core/test_coverage_atoms.py",
+      "sha256": "7b23864868f30332e5bc37b1ff0f56d76885376badebcb76a6fb12c3ba83867e",
+      "source_sha256": "7b23864868f30332e5bc37b1ff0f56d76885376badebcb76a6fb12c3ba83867e"
+    },
+    {
+      "source": "tests/core/test_device_http.py",
+      "target": "tests/core/test_device_http.py",
+      "sha256": "dac4c0fc639ef6a6c805057b9ba4a3fed8937074347903cb70469cf5737ac39c",
+      "source_sha256": "dac4c0fc639ef6a6c805057b9ba4a3fed8937074347903cb70469cf5737ac39c"
+    },
+    {
+      "source": "tests/core/test_dialogue_integrity.py",
+      "target": "tests/core/test_dialogue_integrity.py",
+      "sha256": "65a755f8fd17e7792831f51a446f0495b6d3e2d528e13ef58f3e80e16f9628d6",
+      "source_sha256": "65a755f8fd17e7792831f51a446f0495b6d3e2d528e13ef58f3e80e16f9628d6"
+    },
+    {
+      "source": "tests/core/test_escalation_summary.py",
+      "target": "tests/core/test_escalation_summary.py",
+      "sha256": "dfb68e02114f7c9368e88e2835cc86c9b94236e9c19958eb9cbdde7cfe437ee3",
+      "source_sha256": "dfb68e02114f7c9368e88e2835cc86c9b94236e9c19958eb9cbdde7cfe437ee3"
+    },
+    {
+      "source": "tests/core/test_initial_context_measurements.py",
+      "target": "tests/core/test_initial_context_measurements.py",
+      "sha256": "af2ba3264f159ae0bfce16585618ce977975d66478b236d1825b1d588153a2e3",
+      "source_sha256": "af2ba3264f159ae0bfce16585618ce977975d66478b236d1825b1d588153a2e3",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes."
+    },
+    {
+      "source": "tests/core/test_interview_engine.py",
+      "target": "tests/core/test_interview_engine.py",
+      "sha256": "03c75c65736c96af6604fba090bf1b5b970004da308288b27e343a0678af8c78",
+      "source_sha256": "03c75c65736c96af6604fba090bf1b5b970004da308288b27e343a0678af8c78",
+      "delivery_change": "2026-12-02: consistent category-free patient summary wording; physician sections and clinical evidence unchanged."
+    },
+    {
+      "source": "tests/core/test_local_negation_scope.py",
+      "target": "tests/core/test_local_negation_scope.py",
+      "sha256": "a95837cb3cb7852903f36fea24db6fbc179fb308855f682c40943c53fe3d1481",
+      "source_sha256": "a95837cb3cb7852903f36fea24db6fbc179fb308855f682c40943c53fe3d1481"
+    },
+    {
+      "source": "tests/core/test_measurement_display.py",
+      "target": "tests/core/test_measurement_display.py",
+      "sha256": "cd4f2dbb77502c3ad08c5b1af1cd754c6d1a7d727ff4131ea6df7789f65248c3",
+      "source_sha256": "cd4f2dbb77502c3ad08c5b1af1cd754c6d1a7d727ff4131ea6df7789f65248c3"
+    },
+    {
+      "source": "tests/core/test_measurement_protocol_update.py",
+      "target": "tests/core/test_measurement_protocol_update.py",
+      "sha256": "4be6d4aea0f8c7d990be5991f35213f9b6555ae5337a3992d2a7c5981c821b77",
+      "source_sha256": "c0ccec4d6b502e779273bbaca876d00170188e0a609979623325b6f087480224",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes."
+    },
+    {
+      "source": "tests/core/test_output_language.py",
+      "target": "tests/core/test_output_language.py",
+      "sha256": "b384648341908217d94c0d16e57a1dd047907f459f6c5b1df6e4dd3e143a1bfa",
+      "source_sha256": "b384648341908217d94c0d16e57a1dd047907f459f6c5b1df6e4dd3e143a1bfa"
+    },
+    {
+      "source": "tests/core/test_pediatric_blood_pressure.py",
+      "target": "tests/core/test_pediatric_blood_pressure.py",
+      "sha256": "d405decdda88313b5d5afc5cdd65142f5e62d3df7617ee61150f8d39a55d6fc0",
+      "source_sha256": "d405decdda88313b5d5afc5cdd65142f5e62d3df7617ee61150f8d39a55d6fc0"
+    },
+    {
+      "source": "tests/core/test_physician_summary.py",
+      "target": "tests/core/test_physician_summary.py",
+      "sha256": "14d84b50d357b2b08da13fee96fac0ff04cb910fcb1ad481b558c5898f900ae2",
+      "source_sha256": "14d84b50d357b2b08da13fee96fac0ff04cb910fcb1ad481b558c5898f900ae2",
+      "delivery_change": "2026-12-02: shared audience-summary and primary-evidence replay updates; manual-only delivery paths retained."
+    },
+    {
+      "source": "tests/core/test_pre_intake_review.py",
+      "target": "tests/core/test_pre_intake_review.py",
+      "sha256": "429dcd88d1cd195c3260f9d539e85a85e59b2b77c0af1ce4c30d77f33d3cd933",
+      "source_sha256": "ea69d3816129c9b2cda3052d8fc87fd80c1dd2886278b9fdad4c8b3332abe216",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes."
+    },
+    {
+      "source": "tests/core/test_profile_protocol_routing.py",
+      "target": "tests/core/test_profile_protocol_routing.py",
+      "sha256": "739fa1cf34f377e7136975ac0ee311821f45adbc3892cb967425ebdd694912f4",
+      "source_sha256": "739fa1cf34f377e7136975ac0ee311821f45adbc3892cb967425ebdd694912f4"
+    },
+    {
+      "source": "tests/core/test_structure.py",
+      "target": "tests/core/test_structure.py",
+      "sha256": "354c81fe5704b94b6fe570a1ce4459c62eecf4600ee72c4f51df28f74fe9e624",
+      "source_sha256": "cffd958a43d72106cf3cf193bb73911ff470716bcee393c930f2b9f744903194"
+    },
+    {
+      "source": "tests/core/test_summary_reply.py",
+      "target": "tests/core/test_summary_reply.py",
+      "sha256": "90fbaac692c617a509b904761566cb1ab946880207d1cdd9b50447666acf8e92",
+      "source_sha256": "90fbaac692c617a509b904761566cb1ab946880207d1cdd9b50447666acf8e92",
+      "delivery_change": "2026-12-02: retain shared patient-summary layout and timestamp-prefixed flat manual replay exports; no batch functionality added."
+    },
+    {
+      "source": "tests/core/test_summary_topic_repair.py",
+      "target": "tests/core/test_summary_topic_repair.py",
+      "sha256": "a13cafe4be213f6917e37c9a4b9146400260d6d6f4825528a9250b137f9eb390",
+      "source_sha256": "a13cafe4be213f6917e37c9a4b9146400260d6d6f4825528a9250b137f9eb390",
+      "delivery_change": "2026-12-02: consistent category-free patient summary wording; physician sections and clinical evidence unchanged."
+    },
+    {
+      "source": "tests/support/__init__.py",
+      "target": "tests/support/__init__.py",
+      "sha256": "14525ab0e5a3953b250837374258c3fe278253b22b426675e290752facd79bd4",
+      "source_sha256": "14525ab0e5a3953b250837374258c3fe278253b22b426675e290752facd79bd4"
+    },
+    {
+      "source": "tests/support/context.py",
+      "target": "tests/support/context.py",
+      "sha256": "747ac9532837c12b873422af244371b199caac20bfe17c95cc526dc250623dff",
+      "source_sha256": "747ac9532837c12b873422af244371b199caac20bfe17c95cc526dc250623dff"
+    },
+    {
+      "source": "tests/support/demo_client.py",
+      "target": "tests/support/demo_client.py",
+      "sha256": "2a83ec27b8b098e4de3a528338ce01faf3beecf8e98eafc240336a702256b871",
+      "source_sha256": "1cd1f10a3111334da1a3944944d677c1b3a3c9dfceaa908e3cf2a8a8d84cc739",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes."
+    },
+    {
+      "source": "tests/support/lab.py",
+      "target": "tests/support/lab.py",
+      "sha256": "5bd3a52b39df94882d1a597a5492b6fb9a38e471bd4e278263947d07170e078f",
+      "source_sha256": "d178b3a54f944b1efdc9ba159385e646d0a77cba9b2aca2c10a892a9c399a142",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes."
+    },
+    {
+      "source": "tests/support/model_context.example.json",
+      "target": "tests/support/model_context.example.json",
+      "sha256": "c845ae29b6bbbb118cea027ed910f0c15dae0e17c7275cee15d69a73f7fffe76",
+      "source_sha256": "c845ae29b6bbbb118cea027ed910f0c15dae0e17c7275cee15d69a73f7fffe76"
+    },
+    {
+      "source": "tests/support/show_model_context.py",
+      "target": "tests/support/show_model_context.py",
+      "sha256": "128c1ae4102af3b9c26792d376afb7a6784b00ef1e4b5f3c313d392e25a2242d",
+      "source_sha256": "9ac028c8ebf386647bad0a3f57e7000207ba55a832e656de46a6c35b7e225d32"
+    },
+    {
+      "source": "core/contracts/examples/confirmed-summary.json",
+      "target": "core/contracts/examples/confirmed-summary.json",
+      "sha256": "bb756e45744be1a5bb318437d29463d0063cf18323a21843adc1425cb4d9ed32",
+      "source_sha256": "bb756e45744be1a5bb318437d29463d0063cf18323a21843adc1425cb4d9ed32",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes."
+    },
+    {
+      "source": "core/docs/api-field-names.md",
+      "target": "core/docs/api-field-names.md",
+      "sha256": "a725810b67611ef747211c5325d82ef6c92f3508102e32625868931779a94086",
+      "source_sha256": "a725810b67611ef747211c5325d82ef6c92f3508102e32625868931779a94086"
+    },
+    {
+      "source": "core/docs/confirmed-summary.md",
+      "target": "core/docs/confirmed-summary.md",
+      "sha256": "f2e76aa786be25acc312edf03ada9f299aac93002bfe7bdaddf8e27f545239a5",
+      "source_sha256": "f2e76aa786be25acc312edf03ada9f299aac93002bfe7bdaddf8e27f545239a5",
+      "delivery_change": "2026-12-02: consistent category-free patient summary wording; physician sections and clinical evidence unchanged."
+    },
+    {
+      "source": "tests/core/test_confirmation_fields.py",
+      "target": "tests/core/test_confirmation_fields.py",
+      "sha256": "2e29ce17bec03380766621cdccf6047aeb79b58d807bac36730e75252ee0579e",
+      "source_sha256": "2e29ce17bec03380766621cdccf6047aeb79b58d807bac36730e75252ee0579e"
+    },
+    {
+      "source": "tests/core/test_confirmed_summary.py",
+      "target": "tests/core/test_confirmed_summary.py",
+      "sha256": "e082ecf044e634bee9c05700587b9890ed146271abecb9c992b3ab7e1a4cf01f",
+      "source_sha256": "e082ecf044e634bee9c05700587b9890ed146271abecb9c992b3ab7e1a4cf01f",
+      "delivery_change": "2026-12-02: synchronized deterministic compact physician display, documentation and tests from the development working tree; no clinical S/O, API schema or score changes."
+    },
+    {
+      "source": "tests/core/test_local_rule_switch.py",
+      "target": "tests/core/test_local_rule_switch.py",
+      "sha256": "e5ce3aeb089c7fc4467839e5890542ac2a1c65724a121cfe3907759bc00c7f8c",
+      "source_sha256": "e5ce3aeb089c7fc4467839e5890542ac2a1c65724a121cfe3907759bc00c7f8c"
+    },
+    {
+      "source": "tests/core/test_rf006_newness.py",
+      "target": "tests/core/test_rf006_newness.py",
+      "sha256": "851261fa501ced2bcc601393522488403395aabc2f71c44133517ee5364fac33",
+      "source_sha256": "851261fa501ced2bcc601393522488403395aabc2f71c44133517ee5364fac33"
+    },
+    {
+      "source": "tests/core/test_rf010_alternatives.py",
+      "target": "tests/core/test_rf010_alternatives.py",
+      "sha256": "39f3f1c3f85a5c40b567c05cea3d5e263715db550a95a6e29f186edba678c3ad",
+      "source_sha256": "39f3f1c3f85a5c40b567c05cea3d5e263715db550a95a6e29f186edba678c3ad",
+      "delivery_change": "Verify the highest supported alert level."
+    },
+    {
+      "source": "tests/core/test_text_safety.py",
+      "target": "tests/core/test_text_safety.py",
+      "sha256": "effb190910aa4a9d8da4b97e7b798eec4c6c2310031620557b2244b7a0d6037a",
+      "source_sha256": "46e94cf4538322e758738b0183058191975e6d54b90470e16fd663f40771d7f7",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes. Per-candidate safety validation."
+    },
+    {
+      "source": "core/contracts/examples/patient-summary-preview.json",
+      "target": "core/contracts/examples/patient-summary-preview.json",
+      "sha256": "b53ce472aef90267ee223ffcd56641a714d1a7553207617001ce816ad92e97cf",
+      "source_sha256": "b53ce472aef90267ee223ffcd56641a714d1a7553207617001ce816ad92e97cf"
+    },
+    {
+      "source": "core/contracts/examples/physician-summary-notice.json",
+      "target": "core/contracts/examples/physician-summary-notice.json",
+      "sha256": "688ef124731df44a0c091e8d419f20363ff2c872959858b8f37ccbf3ff0051d0",
+      "source_sha256": "688ef124731df44a0c091e8d419f20363ff2c872959858b8f37ccbf3ff0051d0",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes."
+    },
+    {
+      "source": "core/contracts/examples/summary-feedback.json",
+      "target": "core/contracts/examples/summary-feedback.json",
+      "sha256": "5e47e2982c4b82f1cebfe14bd92aa015db0ff8f59f57b950026ee5ee63300f1d",
+      "source_sha256": "5e47e2982c4b82f1cebfe14bd92aa015db0ff8f59f57b950026ee5ee63300f1d"
+    },
+    {
+      "source": "core/app/telemetry.py",
+      "target": "core/app/telemetry.py",
+      "sha256": "d44769c2706d5155f7d8739bce73b57f069873de61ecb2908d42c148f3cd80d3",
+      "source_sha256": "4ab107384da5f1c23c4e790e34a62e552af8deccd9e2c3bd4d675ecab23c8817",
+      "delivery_change": "Local measurement/summary/manual-only adaptations retained while merging remote runtime telemetry and RF006 fixes."
+    },
+    {
+      "source": "tests/core/test_mixed_initial_measurements.py",
+      "target": "tests/core/test_mixed_initial_measurements.py",
+      "sha256": "5972653167d45b24db3fb6e839414d64450280a4937d9603eeac8a3bc6007fa4",
+      "delivery_change": "New synchronized local regression test for mixed missing and repeat readings.",
+      "source_sha256": "5972653167d45b24db3fb6e839414d64450280a4937d9603eeac8a3bc6007fa4"
+    },
+    {
+      "source": "core/contracts/examples/mixed-measurement-task.json",
+      "target": "core/contracts/examples/mixed-measurement-task.json",
+      "delivery_change": "Synchronized mixed measurement task and partial submission example; repeat provenance is per metric.",
+      "sha256": "425ad1e3ddfc07866ebda6748fccef793816d5b28342a95600f67219c3821dbc",
+      "source_sha256": "425ad1e3ddfc07866ebda6748fccef793816d5b28342a95600f67219c3821dbc"
+    },
+    {
+      "source": "testing/batch/docs/from Ling/Backend and AI Service API Specification.docx",
+      "target": "docs/Backend and AI Service API Specification.docx",
+      "sha256": "e7fca01ee5edb2096a07b68c0cdfb277621124a0f478cd545de83b24e83d7d32",
+      "source_sha256": "e7fca01ee5edb2096a07b68c0cdfb277621124a0f478cd545de83b24e83d7d32",
+      "delivery_change": "Byte-for-byte copy of the updated English Word interface specification, OpenAPI draft.25."
+    },
+    {
+      "source": "tests/core/test_summary_audiences.py",
+      "target": "tests/core/test_summary_audiences.py",
+      "sha256": "824a3e787928a012e584a11473fdaf7a73f7c6bf97c1b13ca2c7a65b9fcf1838",
+      "source_sha256": "824a3e787928a012e584a11473fdaf7a73f7c6bf97c1b13ca2c7a65b9fcf1838",
+      "delivery_change": "2026-12-02: shared audience-summary and primary-evidence replay updates; manual-only delivery paths retained."
+    },
+    {
+      "source": "core/app/summary_replay.py",
+      "target": "core/app/summary_replay.py",
+      "sha256": "a1470f2e4110fd9cd4f370059ad163b88d3cd3d3df1e427e8e4f3fb2a985086d",
+      "source_sha256": "a1470f2e4110fd9cd4f370059ad163b88d3cd3d3df1e427e8e4f3fb2a985086d",
+      "delivery_change": "Shared primary-evidence summary-only replay; manual CLI paths adapted for delivery."
+    },
+    {
+      "source": "tests/core/test_summary_replay.py",
+      "target": "tests/core/test_summary_replay.py",
+      "sha256": "87983c6b1d06c4a52a674b1deb5d348f4a1682b181126f44f3607d4239fd9ee4",
+      "source_sha256": "87983c6b1d06c4a52a674b1deb5d348f4a1682b181126f44f3607d4239fd9ee4",
+      "delivery_change": "Shared primary-evidence summary-only replay; manual CLI paths adapted for delivery."
+    },
+    {
+      "source": "testing/manual/regenerate_summary.py",
+      "target": "demo/regenerate_summary.py",
+      "sha256": "35d76c9ea9331ada913de1eb5f62f59ac9edd28ff7107c3f82976f2001e6b5fa",
+      "source_sha256": "6b386fc1fa361f16b4e9e0a7e76ebe39ee2fb4b32f309486ff90ac9e39d70a49",
+      "delivery_change": "2026-12-02: retain shared patient-summary layout and timestamp-prefixed flat manual replay exports; no batch functionality added."
+    },
+    {
+      "source": "testing/manual/tests/test_regenerate_summary.py",
+      "target": "tests/demo/test_regenerate_summary.py",
+      "sha256": "bd99fed5258ed99fdec33515e75ef97c0b1e72ace46465172bc18234196362f0",
+      "source_sha256": "3e286e2593a737934399ddd45768deedb840c51859651201353298d9fd820cfd",
+      "delivery_change": "2026-12-02: retain shared patient-summary layout and timestamp-prefixed flat manual replay exports; no batch functionality added."
+    },
+    {
+      "source": "tests/core/test_patient_summary_layout.py",
+      "target": "tests/core/test_patient_summary_layout.py",
+      "sha256": "db582946e26a1ed4ad0b79b9fb25fc100e4d87c7ca2a231d02f8e8b371559f0b",
+      "source_sha256": "db582946e26a1ed4ad0b79b9fb25fc100e4d87c7ca2a231d02f8e8b371559f0b",
+      "delivery_change": "2026-12-02: consistent category-free patient summary wording; physician sections and clinical evidence unchanged."
+    },
+    {
+      "source": "tests/core/test_semantic_summary_groups.py",
+      "target": "tests/core/test_semantic_summary_groups.py",
+      "sha256": "668271fdc867e4270b50990e869d8996fa11c8a0adcc23256b756694c653269a",
+      "source_sha256": "668271fdc867e4270b50990e869d8996fa11c8a0adcc23256b756694c653269a",
+      "delivery_change": "2026-12-02: consistent category-free patient summary wording; physician sections and clinical evidence unchanged."
+    },
+    {
+      "source": "core/app/summary_profile.py",
+      "target": "core/app/summary_profile.py",
+      "sha256": "aedfdb8d4fe13d52a74114ddfc80514c543c3b3cc5e11fb8a7f0da3bd2192c43",
+      "source_sha256": "aedfdb8d4fe13d52a74114ddfc80514c543c3b3cc5e11fb8a7f0da3bd2192c43"
+    },
+    {
+      "source": "core/interview/summary_presentation.py",
+      "target": "core/interview/summary_presentation.py",
+      "sha256": "9b0b8d96a84a2789e006a39e65453700431172871bd7384961c710b257b5c929",
+      "source_sha256": "9b0b8d96a84a2789e006a39e65453700431172871bd7384961c710b257b5c929"
+    },
+    {
+      "source": "tests/core/test_summary_clinical_presentation.py",
+      "target": "tests/core/test_summary_clinical_presentation.py",
+      "sha256": "f65233cddb5300eff50c3a527e4c7f9da0bed6056d494c190499c595f5ebc64d",
+      "source_sha256": "f65233cddb5300eff50c3a527e4c7f9da0bed6056d494c190499c595f5ebc64d"
+    },
+    {
+      "source": "core/app/summary_review.py",
+      "target": "core/app/summary_review.py",
+      "sha256": "381152b23dcad8097523a93a47d105f43824e7be7116985f223fee98e0d1ce79",
+      "source_sha256": "381152b23dcad8097523a93a47d105f43824e7be7116985f223fee98e0d1ce79"
+    },
+    {
+      "source": "core/interview/prompts/summary_evidence_review.txt",
+      "target": "core/interview/prompts/summary_evidence_review.txt",
+      "sha256": "8a5e5218f77d3edcd0539d02b0543f7b841de64ba55f13f1b6d703325db4e2fa",
+      "source_sha256": "8a5e5218f77d3edcd0539d02b0543f7b841de64ba55f13f1b6d703325db4e2fa"
+    },
+    {
+      "source": "tests/core/test_summary_evidence_review.py",
+      "target": "tests/core/test_summary_evidence_review.py",
+      "sha256": "bfd992f2c55c6433c2f2ad1c15087b61ecd3132d9385ff5f598fc1309390b208",
+      "source_sha256": "bfd992f2c55c6433c2f2ad1c15087b61ecd3132d9385ff5f598fc1309390b208"
+    },
+    {
+      "source": "tests/core/test_dialogue_closeout.py",
+      "target": "tests/core/test_dialogue_closeout.py",
+      "sha256": "c54db26dbb46243da8082defd3ecb5bf40f6cc05b1e81c95f8870a580e92c002",
+      "source_sha256": "c54db26dbb46243da8082defd3ecb5bf40f6cc05b1e81c95f8870a580e92c002",
+      "delivery_change": "2026-12-04: generic dialogue-flow regression tests; no simulator or batch runner shipped."
+    },
+    {
+      "source": "tests/core/test_question_burden.py",
+      "target": "tests/core/test_question_burden.py",
+      "sha256": "0828ea0cc99ca2d95d25e587f03c98ec12a91b621bb70055ef1d89ffebe2477f",
+      "source_sha256": "0828ea0cc99ca2d95d25e587f03c98ec12a91b621bb70055ef1d89ffebe2477f",
+      "delivery_change": "2026-12-04: generic dialogue-flow regression tests; no simulator or batch runner shipped."
+    },
+    {
+      "source": "tests/core/test_clinician_feedback_workflow.py",
+      "target": "tests/core/test_clinician_feedback_workflow.py",
+      "sha256": "66e34ed96ab5e76a090be614625422204082e57a988b4c71db32bd7caa7d13a6",
+      "source_sha256": "66e34ed96ab5e76a090be614625422204082e57a988b4c71db32bd7caa7d13a6",
+      "delivery_change": "2026-12-04: generic dialogue-flow regression tests; no simulator or batch runner shipped."
+    },
+    {
+      "source": "tests/core/test_optional_prefaces.py",
+      "target": "tests/core/test_optional_prefaces.py",
+      "sha256": "4006ec1055aeefea378ae4eae97923e39137dea2bb30a678205876f419fc2657",
+      "source_sha256": "4006ec1055aeefea378ae4eae97923e39137dea2bb30a678205876f419fc2657",
+      "delivery_change": "2026-12-04: ordinary-intake optional-preface presentation tests; no safety rule change."
+    },
+    {
+      "source": "core/interview/prompts/physician_hpi_opening.txt",
+      "target": "core/interview/prompts/physician_hpi_opening.txt",
+      "sha256": "715dcaf01363d31240d8c7243069a9b3347c468ea4ea549610162bf469d4e5c0",
+      "source_sha256": "715dcaf01363d31240d8c7243069a9b3347c468ea4ea549610162bf469d4e5c0"
+    },
+    {
+      "source": "tests/core/test_physician_hpi_opening.py",
+      "target": "tests/core/test_physician_hpi_opening.py",
+      "sha256": "cbebca6c8e054cd4fca53f23def43921eb008450766007b9d63e4897d1269bdb",
+      "source_sha256": "cbebca6c8e054cd4fca53f23def43921eb008450766007b9d63e4897d1269bdb"
+    },
+    {
+      "source": "core/interview/prompts/patient_summary_merge.txt",
+      "target": "core/interview/prompts/patient_summary_merge.txt",
+      "sha256": "3a9b943901c293fbd2e6a3d2e71ad5c2eb790492cef8f77e3bed4afc5fd0ed77",
+      "source_sha256": "3a9b943901c293fbd2e6a3d2e71ad5c2eb790492cef8f77e3bed4afc5fd0ed77"
+    },
+    {
+      "source": "core/interview/prompts/physician_summary_merge.txt",
+      "target": "core/interview/prompts/physician_summary_merge.txt",
+      "sha256": "b8bbbeecb27f88b6cfffbd99d60b430559bf4b893ab0fd12730ba1eeac7c33d2",
+      "source_sha256": "b8bbbeecb27f88b6cfffbd99d60b430559bf4b893ab0fd12730ba1eeac7c33d2"
+    },
+    {
+      "source": "core/interview/prompts/summary_source_patch.txt",
+      "target": "core/interview/prompts/summary_source_patch.txt",
+      "sha256": "332e2fcb8b61a8e8b6aef998b193af2606d862f97ae208ffe1e7fe05c2c56253",
+      "source_sha256": "332e2fcb8b61a8e8b6aef998b193af2606d862f97ae208ffe1e7fe05c2c56253"
+    },
+    {
+      "source": "tests/core/test_summary_source_stability.py",
+      "target": "tests/core/test_summary_source_stability.py",
+      "sha256": "663484d5aebf8a36d4c1099b1049123a9cec57648a95119fb6f0d9ed90f3c14d",
+      "source_sha256": "663484d5aebf8a36d4c1099b1049123a9cec57648a95119fb6f0d9ed90f3c14d"
+    }
+  ],
+  "excluded": [
+    "all real .env files and credentials",
+    "all SQLite databases and runtime logs",
+    "all other cases and experiment results",
+    "archive/",
+    "maintenance/",
+    "testing/batch/docs/",
+    "testing/batch/cases/conversion_artifacts/",
+    "testing/batch/cases/batch_runs/",
+    "testing/batch/evaluation/",
+    "testing/batch/case_tools/",
+    "testing/batch/simulation/",
+    "testing/manual/summary_replays/",
+    "testing/batch/ (entire live tooling directory)",
+    "simulated-patient credentials, prompts and runtime",
+    "web case selector and simulation/pause/resume controls"
+  ],
+  "notes": [
+    "Manual-only delivery: production core, optional manual demo and automated tests.",
+    "No recorded case bundle, batch runner, case selector or simulated patient is shipped.",
+    "Private credentials and runtime databases are ignored; existing local files were preserved.",
+    "Source fields in copied_files refer to the development repository; target paths and release_inventory are relative to the delivery repository root.",
+    "Older verification entries are historical; directory_reorganization records checks on the current layout."
+  ],
+  "previous_source_commit": "bd9bb9b1402f36047be15499c4b54d5c561bb2ea",
+  "synchronization_notes": [
+    "Core and selected HTTP/UI/patient files refreshed from the frozen source commit.",
+    "Selected scored Case 3 result/evaluation and its readable copies were not regenerated or rescored.",
+    "Delivery-only configuration redaction, filtered test fixtures and removed scoring CLI are retained/reapplied.",
+    "2026-12-01: remove all live batch/simulated-patient components and case/process UI; retain only human-input conversation and static Case 3 evidence.",
+    "2026-12-01: manual Session setup sends pregnancy_status to the mock backend; Female dropdown and Male not_applicable default.",
+    "2026-12-01: document backend-owned startup context, patient-type mapping limitation, baseline missing/repeat/updates and current lifecycle boundaries; no runtime or contract changes.",
+    "2026-12-01: selectively align booth-setting and measurement conversation context with development based on bd9bb9b1402f36047be15499c4b54d5c561bb2ea; do not replace the delivery engine wholesale. No API schema or red-flag logic changes.",
+    "2026-12-01: only explicit refusal/inability consumes measurement follow-up budget; agreement creates/retains task and UI inputs, uncertainty and classifier failures do not count. Legacy counters archived internally, saved outcomes not rewritten. Applied to development and delivery selectively; no red-flag or external contract changes.",
+    "2026-12-01: update delivery base to bd9bb9b; unified raw-text summary-confirmations, text-only patient previews, separate physician-summary notices and urgent GET, matching OpenAPI/docs/examples/UI/mock backend. Preserve local booth/barrier and pregnancy/manual-only changes. Include isolated database-path option; adapt smoke client. Exclude batch/simulation/evaluation/private documents/filled credentials; preserve Case 3 evidence.",
+    "2026-12-01: manual reading fields may be blank; submit only entered readings, automatically choose existing not_completed outcome and factual missing-reading reason. Keep repeat references and explicit failure/refusal validation. Browser code/tests synchronized to main; no API schema or clinical-safety changes.",
+    "2026-12-01: add seven optional initial-reading inputs before Start; register manual synthetic readings on mock backend as initial_measurements, with canonical fields and original IDs/timestamp. No normal defaults, API schema/safety/clinical-count changes, live hardware capture, or service restart. Main browser feature synchronized selectively.",
+    "2026-12-01: preserve physician display line breaks with four main headings, per-category/metric bullets and nested outstanding items; related records under Patient profile. Sync core formatter/docs/API examples/tests with main. Legacy offline export reformatting remains main-only; original reports, DB, evaluations and selected Case 3 release evidence untouched.",
+    "2026-12-01: missing-reading announcement creates a task immediately; chat/results remain available without okay/consent-text classification gate. Retain task on ordinary replies/classifier failure; explicit refusal closes as declined. Keep existing inability limit, partial inputs, safety and 30 clinical-answer counting. Preserve original purpose, record operational Q/A, serialize requests and migrate old missing-question flows on next reply. No external schema changes or service restart.",
+    "2026-12-02: compact physician summaries by category; preserve all facts, negatives, uncertainty/refusal, quantities and repeats. Translate known safety tags without discarding urgency. Keep provenance and operational notices in structured data/audits; no LLM, score or DB changes. Development-only offline Markdown exporter is not shipped.",
+    "2026-12-02: patient/physician audience selection in existing summary model call plus internal revision policy; normal/repair patient projections share logic, physician routine gaps hidden and important gaps/conflicts consolidated. Full JSON facts/statuses/source refs/outstanding lists remain. Minimum-count padding removed. Only development+delivery worktrees updated; independent publishing checkout untouched.",
+    "2026-12-04: synchronized generic dialogue feedback: concise contextual care, neutral symptom description and focus, independent dimension counters, at-most-two declared question atoms, semantic bounded closeout, and actual-question provenance across safety interruptions. Safety rules/thresholds unchanged; only main and manual-only delivery worktrees updated. Independent publishing checkout untouched.",
+    "2026-12-04 follow-up: ordinary-intake optional advice/reassurance prefaces are removed without altering questions or facts; P0 safety instructions are exempt. The user deferred changes to front-safety evidence validation after an RF019 alert with insufficient compound-condition support; the affected regression is retained, not relabelled passed.",
+    "2026-12-04: Shared physician-only HPI opening instructions added to normal summary generation and evidence/display repair. Start with primary complaint and supported onset; preserve uncertainty, pain-site attribution and factual fallback. Patient presentation rules, red-flag handling and intake questions unchanged.",
+    "2026-12-04 self-reflection follow-up: Timed chief-complaint wording and HPI orientation verified in 3 same-input/prompt summary-only runs. Added source-review repair guards and a source-checked timed-chief display fallback. Whole-summary stability is NOT approved: pregnancy explanation direction and patient redundancy remain. No source database, red-flag policy or independent publication checkout changed.",
+    "2026-12-04: synchronize scoped summary source/patch/display fixes and regression tests only. Main Case 3 and Case 6 original-intake replays passed the scoped chief/onset and source checks in three fresh runs each; minor wording/compression notes are retained in the source report. No source dialogue, database, red-flag routing, credentials, batch delivery boundary or independent publish checkout changed."
+  ],
+  "delivery_mode": "manual_only",
+  "release_inventory": [
+    {
+      "path": ".gitignore",
+      "sha256": "4e20f638a1c845bf068e9377ba2638549855bd8ab4585166fc9d2f26e97823a6"
+    },
+    {
+      "path": "README.md",
+      "sha256": "83c746d8077279d1dd545b2c07b72239066ac6ea080dc574538831b4b7afa171"
+    },
+    {
+      "path": "core/.env.example",
+      "sha256": "295b34b375cc79466e97fdfbda68e85d59cb165d86c01fd88f36e2e439d0c5a1"
+    },
+    {
+      "path": "core/README.md",
+      "sha256": "acc160e0d7b0c869a46fdf5640f5bff2e85814d5d8f040ff92203227e404111d"
+    },
+    {
+      "path": "core/__init__.py",
+      "sha256": "a9307cd9be13c2cf1f4039a7b2ee037b044440130b1e0e4edefff2d194c5ab03"
+    },
+    {
+      "path": "core/app/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "core/app/backend.py",
+      "sha256": "5b070b42f2d3985cf861dd0d5f66fc80f0048d634a32335ee7d6c2f966e426d0"
+    },
+    {
+      "path": "core/app/concurrency.py",
+      "sha256": "fbe6acd3b76585a9ee68f7a09e47362117d002c07e672c2c5ce1e6a55a1cad5b"
+    },
+    {
+      "path": "core/app/config.py",
+      "sha256": "30deb6c473e51078ca0be414650157403f88573b2416957c21f99cac8a822929"
+    },
+    {
+      "path": "core/app/contract.py",
+      "sha256": "cfb7dcb9fa986417b78353337a0f9b36b2adf0dd2325e2292dd3ff693e9fede3"
+    },
+    {
+      "path": "core/app/devices.py",
+      "sha256": "ca31894bcd85bd529d74ef89fb746c8b0195ed49383117b2e8924a8be1db216f"
+    },
+    {
+      "path": "core/app/engine.py",
+      "sha256": "14ab46a686477a02bac31cda2da0020eaf41ea4a10af68a4d81f4494bf486dbb"
+    },
+    {
+      "path": "core/app/internal_differentials.py",
+      "sha256": "83261f14913ff31adc42bc1945fc31f8fc1e30b0a8c51331fa440f007160351f"
+    },
+    {
+      "path": "core/app/interview_engine.py",
+      "sha256": "922323c7e7f828de659b4e88731ed0b42d9b6ff734958c88505d6156b04de0ab"
+    },
+    {
+      "path": "core/app/main.py",
+      "sha256": "42505d0dfd50b907c7bb70cb855779e5a06d9f8e036dd89df552e4eeb84b8f1d"
+    },
+    {
+      "path": "core/app/observability.py",
+      "sha256": "fd88150cdb6bec378d88d8035fc5f6e8fea42aa3843f3366a3a402c6c4aa39c7"
+    },
+    {
+      "path": "core/app/patient_messages.py",
+      "sha256": "9ac1351b2f2dd41fe19480d75b9d2eb6f2782cd3df568d7e6f274dc219cb7b8c"
+    },
+    {
+      "path": "core/app/physician_summary.py",
+      "sha256": "a8f05c8007e3785daadb579eeb943b8fc53c19d0e76a4866f092f103b1f25a55"
+    },
+    {
+      "path": "core/app/pre_intake.py",
+      "sha256": "dbf360e204da0ed1fb8e463f1b583806c90453c81ca926424da6af694dadfc74"
+    },
+    {
+      "path": "core/app/service.py",
+      "sha256": "597138afb17897e1bcf6bfa56f203aa85d2f6778e2fed5aa08e3137dd7a1cd76"
+    },
+    {
+      "path": "core/app/storage.py",
+      "sha256": "5c17939628947f9e10838e304b29155da803071c97a37efef3a4600ebcc2734f"
+    },
+    {
+      "path": "core/app/summary_mapping.py",
+      "sha256": "3886f4eb0402ec6a8eee82a660098f685c6b5105c99440bfed9bae326f3daa0b"
+    },
+    {
+      "path": "core/app/telemetry.py",
+      "sha256": "d44769c2706d5155f7d8739bce73b57f069873de61ecb2908d42c148f3cd80d3"
+    },
+    {
+      "path": "core/app/text_safety.py",
+      "sha256": "2942836580bff95eb805c8754d0257458a442ed420e86aeb1bd9fd84f0390037"
+    },
+    {
+      "path": "core/app/worker.py",
+      "sha256": "21a7a75aa2e60b064979869ea1c646d8ca4cfbfc4ac01bdc9e67f6d26769e58d"
+    },
+    {
+      "path": "core/contracts/examples/README.md",
+      "sha256": "5c6fd518867d56f5919c01345cf2c5c4f4a56da75348e212130db87472e01f20"
+    },
+    {
+      "path": "core/contracts/examples/confirmed-summary.json",
+      "sha256": "bb756e45744be1a5bb318437d29463d0063cf18323a21843adc1425cb4d9ed32"
+    },
+    {
+      "path": "core/contracts/examples/context-new-patient.json",
+      "sha256": "e6c551826e4a42d5442fa3f77ba685d22a528acf28428b3bf3ac9c9fc2386e53"
+    },
+    {
+      "path": "core/contracts/examples/context-response.json",
+      "sha256": "0e0be6222afc6ec41b6e30fa01d12ce8bd209aadc74537adda7f132b8724af36"
+    },
+    {
+      "path": "core/contracts/examples/mixed-measurement-task.json",
+      "sha256": "425ad1e3ddfc07866ebda6748fccef793816d5b28342a95600f67219c3821dbc"
+    },
+    {
+      "path": "core/contracts/examples/patient-summary-preview.json",
+      "sha256": "b53ce472aef90267ee223ffcd56641a714d1a7553207617001ce816ad92e97cf"
+    },
+    {
+      "path": "core/contracts/examples/physician-summary-notice.json",
+      "sha256": "688ef124731df44a0c091e8d419f20363ff2c872959858b8f37ccbf3ff0051d0"
+    },
+    {
+      "path": "core/contracts/examples/summary-feedback.json",
+      "sha256": "5e47e2982c4b82f1cebfe14bd92aa015db0ff8f59f57b950026ee5ee63300f1d"
+    },
+    {
+      "path": "core/contracts/openapi.json",
+      "sha256": "6c4ca6b191328ae3a857cecccffe2562dec8a7203dc9decda23b7b848ea011a4"
+    },
+    {
+      "path": "core/docs/api-field-names.md",
+      "sha256": "a725810b67611ef747211c5325d82ef6c92f3508102e32625868931779a94086"
+    },
+    {
+      "path": "core/docs/blood-pressure-workflow.md",
+      "sha256": "efb0c312374f4f948c6f310594fb0f63ad7112609ba64f7712298bf670944490"
+    },
+    {
+      "path": "core/docs/confirmed-summary.md",
+      "sha256": "f2e76aa786be25acc312edf03ada9f299aac93002bfe7bdaddf8e27f545239a5"
+    },
+    {
+      "path": "core/docs/context-integration.md",
+      "sha256": "dd81ad0b9eeb5978c49bc69ef766face3cb31a854a548ba5e99bbba5c5c59824"
+    },
+    {
+      "path": "core/docs/device-document-review.md",
+      "sha256": "294750d2083e89376a8ea923436ce8e1fac01042d5043b4edeea20952198b552"
+    },
+    {
+      "path": "core/docs/device-measurements.md",
+      "sha256": "6af4d074523368b13c97c4b372598ca080a0cdd5d3134a4df841b9a30e9f5d7c"
+    },
+    {
+      "path": "core/docs/observability-and-context.md",
+      "sha256": "ec8aa22aa0100651971b4ba15602e467e8f8b4c14894a9a1aa5bebd5a741d578"
+    },
+    {
+      "path": "core/docs/pediatric-blood-pressure.md",
+      "sha256": "39929297350145a66f5f3209b21f25f494470e71d0b939a59c1ac2c98be5a9a0"
+    },
+    {
+      "path": "core/docs/text-safety-workflow.md",
+      "sha256": "8350aea271b719d80fbfb45121b7c28cbf5ed75f11e525fd81619972095ad4c1"
+    },
+    {
+      "path": "core/interview/UPSTREAM.json",
+      "sha256": "b6e271ac75f4ae44ff8772620fbf2b418587b36669e7e2d8533cb528169b962b"
+    },
+    {
+      "path": "core/interview/__init__.py",
+      "sha256": "3c39515119c9287852c80533010c14020885c8f5ec52a0ae2c0289ce760ecfc7"
+    },
+    {
+      "path": "core/interview/baseline_interview.py",
+      "sha256": "e99563653c7c3161bfa8cbbb39d7116a227e2483e1ff1f383a356f66c15af6df"
+    },
+    {
+      "path": "core/interview/clinical_rules/measurement_rules.json",
+      "sha256": "7170c64dc2d1f54c0d95e621c04cf05391c3f4115cf287fcfd09d33297aceb16"
+    },
+    {
+      "path": "core/interview/clinical_rules/pediatric_bp_aap2017.json",
+      "sha256": "277462c7fae1a24375c44863c7385bc381752c1aa6a95a2054d62348b7ebc8d3"
+    },
+    {
+      "path": "core/interview/clinical_rules/red_flag_rules.json",
+      "sha256": "ea7ea87285ccb6503054d20d1e306b7019b786f8475dca70e7c45dc1568c5f77"
+    },
+    {
+      "path": "core/interview/clinical_rules/text_red_flag_patterns.json",
+      "sha256": "cf738a4595f87ba358102031ba03966eaf86b5035414b5ebed7ba5bb66093689"
+    },
+    {
+      "path": "core/interview/clinical_rules/text_safety_requirements.json",
+      "sha256": "67b59926cea85d292b83b325b53e0a903de5697ace14b93a30fefff1392d10bc"
+    },
+    {
+      "path": "core/interview/clinical_safety.py",
+      "sha256": "37428bdc558252f2422937858c237cac5cb270010dd6db99828c8ec22898ab06"
+    },
+    {
+      "path": "core/interview/complaint_protocol_retriever.py",
+      "sha256": "8cc6e237403468c33af26a08916271888097c393277b33ed6f3024a18d2d5c9f"
+    },
+    {
+      "path": "core/interview/config.py",
+      "sha256": "0e9842feee32977c8afd0deb6263c4907002a81cbff00a40ecc1300dc9d85bbe"
+    },
+    {
+      "path": "core/interview/llm.py",
+      "sha256": "510f5f214696fe1a8a5b81e0341eaf5cee072abdcd6b144b9f32449ffe7cf4aa"
+    },
+    {
+      "path": "core/interview/measurement_display.py",
+      "sha256": "d9d349d668d76dda15fdc5baad1141212fa406215272e0238d418cec8a8d949f"
+    },
+    {
+      "path": "core/interview/pediatric_blood_pressure.py",
+      "sha256": "3967fb42b78ece0fd7ddaf3206d39a56db7652871f2ac9772087dfb9771cfcd4"
+    },
+    {
+      "path": "core/interview/prompts/baseline_decision_tracked.txt",
+      "sha256": "7d2d774453552dea3e9ca9d73dbae1fbaaf0a48bc827d938e9b5be678e0217c6"
+    },
+    {
+      "path": "core/interview/prompts/baseline_summary.txt",
+      "sha256": "79adbb0e3d923a8e1f0c520dad0a59d55b6bf865c405271eb2c7927afe705aec"
+    },
+    {
+      "path": "core/interview/prompts/common_complaint_attention.txt",
+      "sha256": "23d3563824e32e674de9d653fc4ea9efd6351b49d37993a4fec8cae00eab431f"
+    },
+    {
+      "path": "core/interview/prompts/internal_differential.txt",
+      "sha256": "114b1ad006a3a16b202d82376b91fcc25717952145909acb7fab7221f47e7fe6"
+    },
+    {
+      "path": "core/interview/prompts/text_safety_screen.txt",
+      "sha256": "28aa2afd5cc6bd7e973e1894e14ede0523842c5929cb75601feb62f1b3fe50bd"
+    },
+    {
+      "path": "core/interview/protocol_coverage_requirements.py",
+      "sha256": "b1cc599d6b68341268f05a05b6fa38b3f7c142ff56ad9104d13f3a569ec5bdb0"
+    },
+    {
+      "path": "core/requirements.txt",
+      "sha256": "1fadfb7f3708131d1c5c637dc4e380f359ab8e79d88ee3a7df23f8fd64bcbe00"
+    },
+    {
+      "path": "demo/README.md",
+      "sha256": "d2553257f97044870af6d0621d756bb3c405f1037acd63e25280a17ce03f5ddb"
+    },
+    {
+      "path": "demo/__init__.py",
+      "sha256": "a22b2e31749986e9c8e9a8ca7c283818323157857fc78f44c490be90cd5cb9a4"
+    },
+    {
+      "path": "demo/app.py",
+      "sha256": "e024c053491f45d519fefaa083b8556f421e92fac99e86004d15c021d23569fc"
+    },
+    {
+      "path": "demo/demo_engine.py",
+      "sha256": "7d7ede264c4e9f9a7d1871f6d38269239544d9b423e1d96973168d5865740e43"
+    },
+    {
+      "path": "demo/mock_backend.py",
+      "sha256": "62fcd6588247226afb1813f19ab0be74046d7a4060895101cb0936f6993fd613"
+    },
+    {
+      "path": "demo/run.py",
+      "sha256": "b24e8454769520e03cc008191fa70360c9043a9548e344e929d8901227768884"
+    },
+    {
+      "path": "demo/selectable_engine.py",
+      "sha256": "ee64c32670c37b4c3e06cf8b22ebf1a1100e7aebc408d638fa7f4587f5c63a45"
+    },
+    {
+      "path": "demo/web/app.js",
+      "sha256": "7ce813ee70ece852f63bfa44000b76b041c61e8c67c71e112380bef07758db32"
+    },
+    {
+      "path": "demo/web/index.html",
+      "sha256": "2c7447e3c8fb8f3fec285a4a2780092a12121ebdf4ef06c40b7e981d3ed2fb59"
+    },
+    {
+      "path": "demo/web/styles.css",
+      "sha256": "36c5f45274f8e3ee972843a0d2804d64c591b463ff87e852a669fdf0913d2e3c"
+    },
+    {
+      "path": "demo/web_routes.py",
+      "sha256": "c0760eb32d9bf94ffd7d652ccccbcbf6d8bef7822957a5b5834365d9acbc2107"
+    },
+    {
+      "path": "docs/Backend and AI Service API Specification.docx",
+      "sha256": "e7fca01ee5edb2096a07b68c0cdfb277621124a0f478cd545de83b24e83d7d32"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "fa76a0a1955c81331b4f86908017c13ef7ff3e32d586c78884ed6cec4e153a3f"
+    },
+    {
+      "path": "docs/delivery/DELIVERY_VERIFICATION.md",
+      "sha256": "65d98d782ae242b883ebbc137bb5eb51e7a02f9fd7e052ebe94be694a0e39f82"
+    },
+    {
+      "path": "docs/evaluation/README.md",
+      "sha256": "333502b414050efb22499fc992a854368452de1a59ad6cc0b7c7d4dd5bb6f37e"
+    },
+    {
+      "path": "docs/evaluation/glm_20261130_154921/scores_summary.json",
+      "sha256": "39f724e777c3504927082eff6237b2b5a879cf683fbc61e7ca5889f016c61f69"
+    },
+    {
+      "path": "docs/evaluation/glm_20261130_154921/scores_summary.md",
+      "sha256": "697f817adce51fb9db072c5929b3ccc0b58ddd391a9872905186bf7c3096c90d"
+    },
+    {
+      "path": "docs/evaluation/glm_20261130_154921/source.json",
+      "sha256": "ee74d278ce06a11bad392d7747b5947762d48399e7ecd04f0e14bf90c369e4de"
+    },
+    {
+      "path": "docs/evaluation/qwen_20261201_105858/scores_summary.json",
+      "sha256": "7d682d6ab50aacfcc94d869c384748f88d887ef96906d102d33f8523bb23bdbb"
+    },
+    {
+      "path": "docs/evaluation/qwen_20261201_105858/scores_summary.md",
+      "sha256": "37f646306d5524eef33e7c00ce9fa85b3198f6f89484e1e26f78aeb51771241d"
+    },
+    {
+      "path": "docs/evaluation/qwen_20261201_105858/source.json",
+      "sha256": "0740f568e057f69f12f8f7917f3a197df8acce1467f73d779057fed92f6a83bc"
+    },
+    {
+      "path": "model_profiles/README.md",
+      "sha256": "d09cb1bc4b1fa423aed57f00efec0004f23757cc2075137274901ed3f4bd6c7d"
+    },
+    {
+      "path": "pytest.ini",
+      "sha256": "118f4963c5b85c3b220f04228b669234905d200a6bb67b415002269551c39109"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "sha256": "b2cf40cfde63ffcd654d233d12aebeb06ea2092d1cbd22aa25c34efacfcfd804"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "5bafdd0244bb9e71d76ec187ab00c3471192f51cd9fc3f5ac2076c0df450c088"
+    },
+    {
+      "path": "tests/__init__.py",
+      "sha256": "6e991308bbc3e2a6b435af686a090aea34c7b84307bbf6c273db7e350e4cabe5"
+    },
+    {
+      "path": "tests/core/__init__.py",
+      "sha256": "5ef85e946e3c2958bf1138d95eeb28e4a66d07bc289d2178fd84497c91ebeb33"
+    },
+    {
+      "path": "tests/core/smoke_test.py",
+      "sha256": "9239647ad67eb8093814f55821383fde7d0c504ad8e03e18470701e10c2a75e4"
+    },
+    {
+      "path": "tests/core/test_api.py",
+      "sha256": "d95d29e14a27e203dd04755bbb347974f8820bb9e6047ce1c5b96b4570deb15c"
+    },
+    {
+      "path": "tests/core/test_blood_pressure_grading.py",
+      "sha256": "743c67ad60e8e2bc00b97afab0db692be98b479a142e7ee87f701342a14a6e4b"
+    },
+    {
+      "path": "tests/core/test_booth_context.py",
+      "sha256": "2e97f36b66945b3289868ad1cf034d805640528161f5a8c169522b0ddcdf9345"
+    },
+    {
+      "path": "tests/core/test_confirmation_fields.py",
+      "sha256": "2e29ce17bec03380766621cdccf6047aeb79b58d807bac36730e75252ee0579e"
+    },
+    {
+      "path": "tests/core/test_confirmed_summary.py",
+      "sha256": "e082ecf044e634bee9c05700587b9890ed146271abecb9c992b3ab7e1a4cf01f"
+    },
+    {
+      "path": "tests/core/test_context_documents.py",
+      "sha256": "040aa97e70b6a61023e116c37f2beeefe7300b7d4535bea1125621b1eddc35eb"
+    },
+    {
+      "path": "tests/core/test_coverage_atoms.py",
+      "sha256": "7b23864868f30332e5bc37b1ff0f56d76885376badebcb76a6fb12c3ba83867e"
+    },
+    {
+      "path": "tests/core/test_delivery_contents.py",
+      "sha256": "69e1b24f4d219fbc0dc10799f587d7cfcdb10e3f81b18b98125248de57ba7b6a"
+    },
+    {
+      "path": "tests/core/test_device_http.py",
+      "sha256": "dac4c0fc639ef6a6c805057b9ba4a3fed8937074347903cb70469cf5737ac39c"
+    },
+    {
+      "path": "tests/core/test_dialogue_integrity.py",
+      "sha256": "65a755f8fd17e7792831f51a446f0495b6d3e2d528e13ef58f3e80e16f9628d6"
+    },
+    {
+      "path": "tests/core/test_escalation_summary.py",
+      "sha256": "dfb68e02114f7c9368e88e2835cc86c9b94236e9c19958eb9cbdde7cfe437ee3"
+    },
+    {
+      "path": "tests/core/test_initial_context_measurements.py",
+      "sha256": "af2ba3264f159ae0bfce16585618ce977975d66478b236d1825b1d588153a2e3"
+    },
+    {
+      "path": "tests/core/test_interview_engine.py",
+      "sha256": "03c75c65736c96af6604fba090bf1b5b970004da308288b27e343a0678af8c78"
+    },
+    {
+      "path": "tests/core/test_local_negation_scope.py",
+      "sha256": "a95837cb3cb7852903f36fea24db6fbc179fb308855f682c40943c53fe3d1481"
+    },
+    {
+      "path": "tests/core/test_local_rule_switch.py",
+      "sha256": "e5ce3aeb089c7fc4467839e5890542ac2a1c65724a121cfe3907759bc00c7f8c"
+    },
+    {
+      "path": "tests/core/test_measurement_display.py",
+      "sha256": "cd4f2dbb77502c3ad08c5b1af1cd754c6d1a7d727ff4131ea6df7789f65248c3"
+    },
+    {
+      "path": "tests/core/test_measurement_protocol_update.py",
+      "sha256": "4be6d4aea0f8c7d990be5991f35213f9b6555ae5337a3992d2a7c5981c821b77"
+    },
+    {
+      "path": "tests/core/test_mixed_initial_measurements.py",
+      "sha256": "5972653167d45b24db3fb6e839414d64450280a4937d9603eeac8a3bc6007fa4"
+    },
+    {
+      "path": "tests/core/test_output_language.py",
+      "sha256": "b384648341908217d94c0d16e57a1dd047907f459f6c5b1df6e4dd3e143a1bfa"
+    },
+    {
+      "path": "tests/core/test_parallel_measurement_channels.py",
+      "sha256": "69a7de27cd200447123c1d366bbda17d3facb8d313a786f5bee683c9332cf9e1"
+    },
+    {
+      "path": "tests/core/test_partial_measurement_submission.py",
+      "sha256": "137fea8e28ce45af0c12c33da0294ba8b0db62e6b8f22e47c1d37dfb245253a8"
+    },
+    {
+      "path": "tests/core/test_pediatric_blood_pressure.py",
+      "sha256": "d405decdda88313b5d5afc5cdd65142f5e62d3df7617ee61150f8d39a55d6fc0"
+    },
+    {
+      "path": "tests/core/test_physician_summary.py",
+      "sha256": "14d84b50d357b2b08da13fee96fac0ff04cb910fcb1ad481b558c5898f900ae2"
+    },
+    {
+      "path": "tests/core/test_pre_intake_review.py",
+      "sha256": "429dcd88d1cd195c3260f9d539e85a85e59b2b77c0af1ce4c30d77f33d3cd933"
+    },
+    {
+      "path": "tests/core/test_profile_protocol_routing.py",
+      "sha256": "739fa1cf34f377e7136975ac0ee311821f45adbc3892cb967425ebdd694912f4"
+    },
+    {
+      "path": "tests/core/test_rf006_newness.py",
+      "sha256": "851261fa501ced2bcc601393522488403395aabc2f71c44133517ee5364fac33"
+    },
+    {
+      "path": "tests/core/test_rf010_alternatives.py",
+      "sha256": "39f3f1c3f85a5c40b567c05cea3d5e263715db550a95a6e29f186edba678c3ad"
+    },
+    {
+      "path": "tests/core/test_structure.py",
+      "sha256": "354c81fe5704b94b6fe570a1ce4459c62eecf4600ee72c4f51df28f74fe9e624"
+    },
+    {
+      "path": "tests/core/test_summary_audiences.py",
+      "sha256": "824a3e787928a012e584a11473fdaf7a73f7c6bf97c1b13ca2c7a65b9fcf1838"
+    },
+    {
+      "path": "tests/core/test_summary_reply.py",
+      "sha256": "90fbaac692c617a509b904761566cb1ab946880207d1cdd9b50447666acf8e92"
+    },
+    {
+      "path": "tests/core/test_summary_topic_repair.py",
+      "sha256": "a13cafe4be213f6917e37c9a4b9146400260d6d6f4825528a9250b137f9eb390"
+    },
+    {
+      "path": "tests/core/test_text_safety.py",
+      "sha256": "effb190910aa4a9d8da4b97e7b798eec4c6c2310031620557b2244b7a0d6037a"
+    },
+    {
+      "path": "tests/demo/__init__.py",
+      "sha256": "8c299061ccf1f52194683ae70cd3756a28db42a2c7bbac37f16b213b02dca6b1"
+    },
+    {
+      "path": "tests/demo/test_initial_measurements_setup.py",
+      "sha256": "51cbf9cbaf072d1d0fdcc2c545c63a7cc3c9eda4840513a76ec27148ffb653dc"
+    },
+    {
+      "path": "tests/demo/test_manual_browser.py",
+      "sha256": "ebc9820314836dbf9285b16dde25393f29ae9d095e24b2ecff6a0b21a0bc06b0"
+    },
+    {
+      "path": "tests/demo/test_measurement_agreement_browser.py",
+      "sha256": "e20b4ee0e8dd87e028f16221acc166cc2358d36b2aeb4047c2e7d9a817f73bbe"
+    },
+    {
+      "path": "tests/demo/test_selectable_internal_outputs.py",
+      "sha256": "5a79310c4e5042ddea9de88a90e06b12eb9ff1ca42d2cc3de8e08382fe3deb8e"
+    },
+    {
+      "path": "tests/demo/test_selectable_pre_intake.py",
+      "sha256": "f23d8ca4004776a92c8424ab5fd8b7474ffb5aa6de0a3e872ff2efd9e3afbf11"
+    },
+    {
+      "path": "tests/demo/test_web_ui.py",
+      "sha256": "5aa9a3f7ff371cb565445ce2854a491a793e91169fa258a21eb42d9613f7f390"
+    },
+    {
+      "path": "tests/support/__init__.py",
+      "sha256": "14525ab0e5a3953b250837374258c3fe278253b22b426675e290752facd79bd4"
+    },
+    {
+      "path": "tests/support/context.py",
+      "sha256": "747ac9532837c12b873422af244371b199caac20bfe17c95cc526dc250623dff"
+    },
+    {
+      "path": "tests/support/demo_client.py",
+      "sha256": "2a83ec27b8b098e4de3a528338ce01faf3beecf8e98eafc240336a702256b871"
+    },
+    {
+      "path": "tests/support/lab.py",
+      "sha256": "5bd3a52b39df94882d1a597a5492b6fb9a38e471bd4e278263947d07170e078f"
+    },
+    {
+      "path": "tests/support/model_context.example.json",
+      "sha256": "c845ae29b6bbbb118cea027ed910f0c15dae0e17c7275cee15d69a73f7fffe76"
+    },
+    {
+      "path": "tests/support/show_model_context.py",
+      "sha256": "128c1ae4102af3b9c26792d376afb7a6784b00ef1e4b5f3c313d392e25a2242d"
+    },
+    {
+      "path": "core/app/summary_replay.py",
+      "sha256": "a1470f2e4110fd9cd4f370059ad163b88d3cd3d3df1e427e8e4f3fb2a985086d"
+    },
+    {
+      "path": "tests/core/test_summary_replay.py",
+      "sha256": "87983c6b1d06c4a52a674b1deb5d348f4a1682b181126f44f3607d4239fd9ee4"
+    },
+    {
+      "path": "demo/regenerate_summary.py",
+      "sha256": "35d76c9ea9331ada913de1eb5f62f59ac9edd28ff7107c3f82976f2001e6b5fa"
+    },
+    {
+      "path": "tests/demo/test_regenerate_summary.py",
+      "sha256": "bd99fed5258ed99fdec33515e75ef97c0b1e72ace46465172bc18234196362f0"
+    },
+    {
+      "path": "tests/core/test_patient_summary_layout.py",
+      "sha256": "db582946e26a1ed4ad0b79b9fb25fc100e4d87c7ca2a231d02f8e8b371559f0b"
+    },
+    {
+      "path": "tests/core/test_semantic_summary_groups.py",
+      "sha256": "668271fdc867e4270b50990e869d8996fa11c8a0adcc23256b756694c653269a"
+    },
+    {
+      "path": "core/app/summary_profile.py",
+      "sha256": "aedfdb8d4fe13d52a74114ddfc80514c543c3b3cc5e11fb8a7f0da3bd2192c43"
+    },
+    {
+      "path": "core/interview/summary_presentation.py",
+      "sha256": "9b0b8d96a84a2789e006a39e65453700431172871bd7384961c710b257b5c929"
+    },
+    {
+      "path": "tests/core/test_summary_clinical_presentation.py",
+      "sha256": "f65233cddb5300eff50c3a527e4c7f9da0bed6056d494c190499c595f5ebc64d"
+    },
+    {
+      "path": "core/app/summary_review.py",
+      "sha256": "381152b23dcad8097523a93a47d105f43824e7be7116985f223fee98e0d1ce79"
+    },
+    {
+      "path": "core/interview/prompts/summary_evidence_review.txt",
+      "sha256": "8a5e5218f77d3edcd0539d02b0543f7b841de64ba55f13f1b6d703325db4e2fa"
+    },
+    {
+      "path": "tests/core/test_summary_evidence_review.py",
+      "sha256": "bfd992f2c55c6433c2f2ad1c15087b61ecd3132d9385ff5f598fc1309390b208"
+    },
+    {
+      "path": "tests/core/test_dialogue_closeout.py",
+      "sha256": "c54db26dbb46243da8082defd3ecb5bf40f6cc05b1e81c95f8870a580e92c002"
+    },
+    {
+      "path": "tests/core/test_question_burden.py",
+      "sha256": "0828ea0cc99ca2d95d25e587f03c98ec12a91b621bb70055ef1d89ffebe2477f"
+    },
+    {
+      "path": "tests/core/test_clinician_feedback_workflow.py",
+      "sha256": "66e34ed96ab5e76a090be614625422204082e57a988b4c71db32bd7caa7d13a6"
+    },
+    {
+      "path": "tests/core/test_optional_prefaces.py",
+      "sha256": "4006ec1055aeefea378ae4eae97923e39137dea2bb30a678205876f419fc2657"
+    },
+    {
+      "path": "core/interview/prompts/physician_hpi_opening.txt",
+      "sha256": "715dcaf01363d31240d8c7243069a9b3347c468ea4ea549610162bf469d4e5c0"
+    },
+    {
+      "path": "tests/core/test_physician_hpi_opening.py",
+      "sha256": "cbebca6c8e054cd4fca53f23def43921eb008450766007b9d63e4897d1269bdb"
+    },
+    {
+      "path": "core/interview/prompts/patient_summary_merge.txt",
+      "sha256": "3a9b943901c293fbd2e6a3d2e71ad5c2eb790492cef8f77e3bed4afc5fd0ed77"
+    },
+    {
+      "path": "core/interview/prompts/physician_summary_merge.txt",
+      "sha256": "b8bbbeecb27f88b6cfffbd99d60b430559bf4b893ab0fd12730ba1eeac7c33d2"
+    },
+    {
+      "path": "core/interview/prompts/summary_source_patch.txt",
+      "sha256": "332e2fcb8b61a8e8b6aef998b193af2606d862f97ae208ffe1e7fe05c2c56253"
+    },
+    {
+      "path": "tests/core/test_summary_source_stability.py",
+      "sha256": "663484d5aebf8a36d4c1099b1049123a9cec57648a95119fb6f0d9ed90f3c14d"
+    }
+  ],
+  "verification": {
+    "pytest": "Latest 445-test run: 433 passed, 2 skipped, 9 old workflow expectations and 1 stale manifest hash updated. Failed-test rerun: 9 passed; renamed startup test included in 22-test initial-context rerun. All 443 non-skipped checks passed across full run and reruns.",
+    "smoke_test": "passed: temporary real-HTTP measurement, summary revision/confirmation, physician notification and acknowledgements",
+    "browser_script": "passed: current raw-text feedback contract, manual/pregnancy controls and measurement agreement task-form rendering",
+    "actual_credentials_found": 0,
+    "core_runtime_python_files_unchanged": 24,
+    "paid_model_calls": 0,
+    "pregnancy_selector_followup": "21 manual HTTP/UI tests and 1 browser-script test passed",
+    "backend_integration_docs": "Context examples/schema fields/document links checked; 5 existing measurement flow tests passed",
+    "booth_context_followup": "Development: 4 passed. Delivery: 27 booth/pre-intake/manual-selection tests and 26 existing interview-engine tests passed. Fake models only; full-suite result predates follow-up.",
+    "measurement_barrier_followup": "Delivery: 39 barrier/booth/profile/browser checks, 50 engine/initial-context/browser checks, and 1 exhausted-budget agreement check passed. Development: 39 barrier/booth/profile checks, 1 browser check, 10 focused counter/agreement checks passed. Suites overlap. No paid calls or service restart.",
+    "main_runtime_python_matches": 29,
+    "summary_contract_sync": "57 focused API/summary/UI tests passed; 9 example payloads valid; 5 release/browser tests passed; all 424 non-skipped full-suite tests passed across full run and manifest-fix rerun; no paid calls or live-service restart.",
+    "partial_manual_measurements": "Delivery: 33 follow-up tests passed. Main: 5 follow-up tests passed. Verify blanks omitted, values retained, no zero/refusal fabrication, and interview continuation. No paid calls or restart; full suite predates UI-only follow-up.",
+    "initial_measurement_setup": "Delivery: 29 setup/browser/manual UI tests passed. Main: 7 setup/measurement browser tests passed. Cover complete, partial, empty, abnormal/repeat packages, backend-to-AI source IDs, no clinical-turn consumption, and disabled/ignored inputs when mock registration is off. No paid calls.",
+    "physician_display_followup": "Main: 15 formatter/confirmation/export tests passed. Delivery: 14 formatter/confirmation/urgent-handoff tests passed. GET and physician notice examples valid. Requested main Case 3 exported display has four headings and content identical to original delivered S/O. No paid calls or restart; earlier full-suite result predates this follow-up.",
+    "immediate_measurement_channels": "Passed: delivery 41 channel/pre-intake/browser, 22 initial-context, 24 BP checks; main 57 focused, 8 channel/BP, and 1 declined-reopen check (overlap). Latest full run and corrected expectation/manifest reruns cover all 443 non-skipped checks. Real HTTP smoke and acknowledgements passed. No new schema/routes, paid calls or service restart.",
+    "mixed_measurement_notice": "Superseded by the combined_measurement_task verification: one task, no first/next ordering.",
+    "combined_measurement_task": {
+      "contract_version": "1.0.0-draft.25",
+      "repeated_metrics": "repeat_measurement_ids maps each repeated metric to the exact original reading ID; first-time readings use null.",
+      "behavior": "One task and existing measurements endpoint; chat/refusal and partial/blank submissions remain supported. Actual repeats are assessed even in partial submissions.",
+      "main_focused_passed": 118,
+      "main_existing_api_device_engine_passed": 63,
+      "delivery_focused_passed": 111,
+      "browser_syntax": "passed in both worktrees",
+      "schema_and_example": "valid",
+      "delivery_mode": "manual_only",
+      "paid_model_calls": 0,
+      "service_restarted": false
+    },
+    "directory_reorganization": {
+      "status": "passed",
+      "production_runtime": "unchanged",
+      "demo_entrypoint": "python -m demo.run",
+      "demo_url": "/testing",
+      "automated_tests": "tests/core and tests/demo",
+      "metadata_root": "docs/delivery",
+      "case_bundle_included": false,
+      "paid_model_calls": 0,
+      "full_regression_passed": 462,
+      "full_regression_skipped": 2,
+      "skip_reason": "Internal diagnosis generation explicitly disabled for delivery.",
+      "http_smoke": "completed; summary version 2, patient confirmation and notification acknowledgements verified",
+      "entrypoint_help": "passed",
+      "browser_syntax": "passed",
+      "documentation_links": "passed",
+      "protected_files_hash_verified": 62,
+      "private_files_ignored": true
+    },
+    "english_word_interface_document": {
+      "api_contract": "1.0.0-draft.25",
+      "source_copy": "identical SHA-256",
+      "destination": "docs/Backend and AI Service API Specification.docx"
+    },
+    "compact_physician_display_20261202": {
+      "delivery_regression": "29 passed: formatter, confirmation/read-only API, urgent handoff, summary replies and measurement display.",
+      "main_export_regression": "6 offline-export tests passed; original report/clinical content unchanged, hidden reference title excluded, provenance retained.",
+      "shared_files_match": [
+        "core/app/physician_summary.py",
+        "core/docs/confirmed-summary.md",
+        "tests/core/test_confirmed_summary.py",
+        "tests/core/test_physician_summary.py"
+      ],
+      "paid_model_calls": 0,
+      "existing_database_changes": false,
+      "score_reports_changed": false,
+      "service_restarted": false
+    },
+    "audience_summary_selection_20261202": {
+      "checks": "Contextual model display roles; ordinary pure gaps hidden only from display; important/safety unknowns and conflicts retained; exact duplicate handoff suppression; short summaries accepted; known facts and case-sensitive units retained. Raw clinical JSON/provenance unchanged.",
+      "paid_model_calls": 0,
+      "production_contract_changes": false,
+      "existing_database_changes": false,
+      "independent_publish_checkout_updated": false,
+      "commit_or_push": false,
+      "test_results": {
+        "full_run": "473 passed, 2 intentional skips; 1 stale-manifest checksum failure after a source edit, corrected and retested.",
+        "final_release_boundary_and_audience_checks": "11 passed, including current manifest hashes and final safety guard.",
+        "development_pure_summary_export_checks": "50 passed",
+        "development_final_http_generation_repair_revision_flows": "3 passed"
+      }
+    },
+    "summary_only_replay_20261202": {
+      "delivery_pure_tests": "22 passed",
+      "source_state_unchanged": true,
+      "previous_summary_input": false,
+      "summary_review_corrections_default": false,
+      "publishing_checkout_updated": false,
+      "development_pure_tests": "55 passed",
+      "development_http_summary_tests": "52 passed",
+      "delivery_release_boundary_tests": "4 passed"
+    },
+    "patient_summary_layout_20261202": {
+      "development_layout_replay_batch_tests": "10 passed",
+      "development_http_confirmation_tests": "11 passed",
+      "regression_dry_run": "63 reports verified; no model calls or writes",
+      "development_only_batch_replay": true
+    },
+    "semantic_summary_groups_20261202": {
+      "delivery_tests": "80 passed",
+      "main_final_flow_tests": "35 passed",
+      "additional_model_stage": false,
+      "existing_database_updated": false,
+      "publishing_checkout_updated": false
+    },
+    "patient_heading_consistency_20261202": {
+      "main_pure_tests": "28 passed",
+      "delivery_pure_tests": "28 passed",
+      "model_calls": 0,
+      "database_updated": false
+    },
+    "case6_source_reflection_20261204": {
+      "targeted_main_tests_passed": 318,
+      "targeted_delivery_tests_passed": 291,
+      "live_case6_replicates": 3,
+      "each_extraction_attempts": 2,
+      "verdict": "acceptable_with_minor_style_variation",
+      "limits": "Assistant source review, not clinician approval, formal scoring or 21-case validation. Source database unchanged. Artifacts remain in main.",
+      "runtime_archive": "Main replay root: self_reflection_records_20261204/summary_runtime_sourced_flags.tar.gz",
+      "delivery_mode": "manual_only"
+    },
+    "case3_summary_stability_20261204": {
+      "targeted_main_tests_passed": 166,
+      "targeted_delivery_tests_passed": 166,
+      "final_live_glm_replicates": 3,
+      "source_extraction_attempts": [
+        2,
+        2,
+        1
+      ],
+      "verdict": "acceptable_with_minor_presentation_variation",
+      "scope": "Original intake excluding old summaries and C1 correction; assistant source review, not formal scoring or clinician approval.",
+      "changes": "General list-item completeness and unknown-action wording in prompts; no runtime safety change.",
+      "source_database_unchanged": true,
+      "artifacts": "Main project self_reflection_records_20261204/Case_3_Dysuria; no replay/private data added to delivery."
+    },
+    "patient_bullet_consolidation_20261204": {
+      "targeted_main_tests_passed": 192,
+      "targeted_delivery_tests_passed": 192,
+      "patient_symptoms_soft_target": 7,
+      "hard_cap_or_truncation": false,
+      "canonical_facts_and_sources_preserved": true,
+      "optional_presentation_calls_maximum": 1,
+      "model_purpose": "summary_patient_display",
+      "example_display_bullets": {
+        "case3": 3,
+        "case6": 7
+      },
+      "example_scope": "Main source-only GLM replays plus current-code display projection; not three-run stability or clinical certification.",
+      "artifacts": "Main only: grouped_patient_20261204; source databases and original exports unchanged."
+    },
+    "non_symptoms_threads_20261204": {
+      "targeted_main_tests_passed": 198,
+      "targeted_delivery_tests_passed": 198,
+      "private_display_annotation": "BaselineSummaryFact.patient_merge_key, nullable/backward-compatible",
+      "public_clinical_fact_schema_changed": false,
+      "priority": "Specific semantic relationship and complete coverage, not minimum total bullet count.",
+      "case3_example": {
+        "symptoms": 4,
+        "medical_history": 3,
+        "medications": 2,
+        "allergies": 2
+      },
+      "case6_example": {
+        "symptoms": 8,
+        "medical_history": 2,
+        "medications": 1,
+        "allergies": 1
+      },
+      "limits": "One latest source-reviewed GLM replay per case; not new three-run stability or clinician approval. Artifacts remain in main only; source databases unchanged."
+    },
+    "dialogue_feedback_20261204": {
+      "main_targeted_tests_passed": 229,
+      "delivery_targeted_tests_passed": 191,
+      "complete_test_suite_run": false,
+      "shared_runtime_files_match": [
+        "core/interview/baseline_interview.py",
+        "core/interview/prompts/baseline_decision_tracked.txt",
+        "core/app/interview_engine.py"
+      ],
+      "live_http_regressions_location": "Development checkout only: testing/batch/results/regressions/dialogue_feedback_20261204",
+      "paid_live_model_calls_in_development_checkout": true,
+      "simulator_or_batch_files_added_to_delivery": false,
+      "red_flag_conditions_or_thresholds_changed": false,
+      "published": false,
+      "delivery_boundary_tests_passed": 4,
+      "clinical_stability_status": "Not an unconditional clinical pass: a final Case 3 repeat entered L3 via existing RF019 evidence validation. User explicitly requested that red-flag rules and evidence policy remain unchanged.",
+      "safety_evidence_policy_changed": false,
+      "ordinary_intake_optional_preface_filter": true
+    },
+    "physician_hpi_opening_20261204": {
+      "status": "verified_with_preexisting_test_failure",
+      "runtime_files_shared_with_main": [
+        "core/interview/baseline_interview.py",
+        "core/app/summary_review.py",
+        "core/interview/prompts/physician_hpi_opening.txt",
+        "tests/core/test_physician_hpi_opening.py"
+      ],
+      "patient_presentation_rules_changed": false,
+      "red_flag_handling_changed": false,
+      "published": false,
+      "main_targeted_tests": {
+        "passed": 258,
+        "failed": 1
+      },
+      "delivery_targeted_tests": {
+        "passed": 258,
+        "failed": 1
+      },
+      "new_hpi_regressions_passed": 7,
+      "preexisting_failure": "test_api_correction_revision_persists_corrected_registration_and_sources fails before summary generation; reproduced with before-change runtime modules loaded from the task backup.",
+      "read_only_case3_replay": {
+        "model": "glm-5.3-flashx",
+        "fallback_used": false,
+        "database_updated": false,
+        "mapping_audit": "no_mapping_error",
+        "hpi_opening": "Burning pain with every urination, first noticed yesterday.",
+        "pain_attribution": "Dysuria about 5/10; bilateral side pain about 3/10.",
+        "artifact_in_main": "testing/manual/summary_replays/physician_hpi_opening_20261204_UHhS8w/Case_3_Dysuria/69ec1f55-bddb-43ad-845c-239ae0407acf/20261204_165310_078024/physician_summary.md"
+      }
+    },
+    "physician_hpi_opening_self_reflection_20261204": {
+      "status": "opening_rules_3_of_3_passed_whole_summary_not_approved",
+      "main_tests_passed": 236,
+      "delivery_tests_passed": 236,
+      "existing_unrelated_api_test_deselected": 1,
+      "independent_summary_runs": 3,
+      "same_input_and_stage_prompts": true,
+      "clinical_data_or_red_flag_policy_changed": false,
+      "patient_source_fidelity_prompt_changed": true,
+      "source_dialogue_and_database_unchanged": true,
+      "source_project_report": "testing/manual/summary_replays/physician_hpi_opening_20261204_UHhS8w/self_reflection.json",
+      "published": false,
+      "superseded_by": "verification.summary_source_stability_continuation_20261204"
+    },
+    "summary_source_stability_continuation_20261204": {
+      "status": "passed_for_scoped_summary_requirements_with_minor_presentation_notes",
+      "main_focused_tests_passed": 303,
+      "delivery_focused_tests_passed": 303,
+      "preexisting_api_fixture_deselected": 1,
+      "main_summary_replay_tests_passed": 4,
+      "source_database_updated": false,
+      "red_flag_handling_changed": false,
+      "main_source_project": "/mnt/data/jano-AI-interview",
+      "independent_publish_checkout_updated": false,
+      "published": false,
+      "report_in_main": "testing/manual/summary_replays/summary_stability_continuation_20261204_tTfbne/self_reflection.json",
+      "delivery_release_boundary_tests_passed": 4,
+      "fresh_case3_runs": 3,
+      "fresh_case6_runs": 3,
+      "source_verification_passed": 6,
+      "chief_and_hpi_onset_passed": 6,
+      "frozen_runtime_in_main": "testing/manual/summary_replays/summary_stability_continuation_20261204_tTfbne/frozen_summary_runtime_r12.tar.gz",
+      "minor_wording_notes_in_source_report": true,
+      "not_a_zero_omission_or_all_case_safety_claim": true
+    },
+    "delivery_publish_sync_20261204": {
+      "status": "synchronized_with_preexisting_test_failures",
+      "source_branch": "delivery/phase1-20261130",
+      "development_branch": "feature/http-consultation-engine",
+      "publish_checkout": "/mnt/data/jano-delivery-publish.hqbsgr",
+      "publish_branch": "main",
+      "publish_remote": "git@github.com:nannnncy28/jano-AI-interview-delivery.git",
+      "delivery_mode": "manual_only",
+      "core_runtime_logic_matches_development": true,
+      "intentional_core_differences": {
+        "core/.env.example": "Delivery-specific redacted environment template.",
+        "core/README.md": "Manual-delivery directory layout.",
+        "core/app/telemetry.py": "Delivery DOCS_VERSION constant only; telemetry logic matches.",
+        "core/docs/observability-and-context.md": "Delivery telemetry release documentation."
+      },
+      "summary_replay_prompt_capture_synchronized": true,
+      "credentials_databases_logs_or_case_results_copied": false,
+      "git_metadata_copied": false,
+      "committed_or_pushed": false,
+      "backup_archive": "/mnt/data/jano-delivery-publish-backup.54A0JY/before-sync-main.tar",
+      "release_files": 160,
+      "changed_or_added_release_files": 56,
+      "byte_for_byte_release_equality": true,
+      "source_manual_replay_and_boundary_tests": {
+        "passed": 8
+      },
+      "publish_full_tests": {
+        "passed": 801,
+        "failed": 3,
+        "skipped": 2,
+        "deselected": 1,
+        "duration_seconds": 510.23,
+        "excluded_test": "test_api_correction_revision_persists_corrected_registration_and_sources"
+      },
+      "preexisting_failures_reproduced_in_delivery": [
+        "test_physician_text_retains_fact_status_and_excludes_history_only_facts",
+        "test_real_engine_l4_summary_retains_escalated_phase",
+        "test_delivery_generates_no_hidden_diagnosis_during_or_after_consultation"
+      ],
+      "final_boundary_tests": {
+        "delivery_passed": 4,
+        "publish_passed": 4
+      },
+      "no_business_logic_changed_to_hide_failures": true,
+      "development_head": "736dbdd",
+      "source_delivery_head": "e50a34b",
+      "publish_head_before_sync": "73bdd5c",
+      "source_is_current_worktree_not_committed_snapshot": true
+    }
+  },
+  "telemetry_update": {
+    "base_delivery_commit": "73babad015d1318fc3b276f8c31adafd3f7f9527",
+    "api_version": "1.0.0-draft.22.phase1.1",
+    "docs_version": "2026-12-01-phase1-r1",
+    "files": [
+      "DELIVERY_MANIFEST.json",
+      "DELIVERY_VERIFICATION.md",
+      "README.md",
+      "core/.env.example",
+      "core/README.md",
+      "core/app/config.py",
+      "core/app/interview_engine.py",
+      "core/app/main.py",
+      "core/app/observability.py",
+      "core/app/service.py",
+      "core/app/telemetry.py",
+      "core/contracts/openapi.json",
+      "core/docs/observability-and-context.md",
+      "core/interview/baseline_interview.py",
+      "testing/manual/tests/test_selectable_pre_intake.py",
+      "testing/manual/tests/test_web_ui.py",
+      "tests/core/test_api.py",
+      "tests/core/test_device_http.py",
+      "tests/core/test_escalation_summary.py",
+      "tests/core/test_interview_engine.py",
+      "tests/core/test_physician_summary.py",
+      "tests/core/test_summary_reply.py",
+      "tests/core/test_text_safety.py"
+    ],
+    "scope": "Runtime telemetry on Phase I POST responses and existing summary-previews notifications.",
+    "verification": {
+      "pytest": "403 passed, 2 skipped",
+      "loopback_smoke": "passed",
+      "paid_model_calls": 0
+    }
+  },
+  "remote_merge": {
+    "development_remote_commit": "2b06d60b355315ed8f0422f9dd77cd11da48e7f4",
+    "delivery_remote_commit": "29eead63ddd37cb09cbd9855c1897635e93e642e",
+    "local_merge_commit": "4ea4f13e82d852cf35635fe6b4e15a0038329736",
+    "contract_version": "1.0.0-draft.25",
+    "delivery_mode": "manual_only",
+    "main_local_backup_stash": "bdcb8ddf7120dfd8fc6174bce8955e40d1be833a",
+    "delivery_local_backup_stash": "c5a7f0b41edd6691e76295efba260186a7841fbb",
+    "credentials_or_live_state_changed": false,
+    "pushed": false,
+    "verification": {
+      "delivery_initial": {
+        "passed": 440,
+        "skipped": 2,
+        "failed": 1
+      },
+      "delivery_focused_rerun": {
+        "passed": 10,
+        "failed": 0
+      },
+      "development_initial": {
+        "passed": 619,
+        "skipped": 6,
+        "failed": 10
+      },
+      "development_focused_reruns": {
+        "concurrency_passed": 7,
+        "opening_passed": 4,
+        "legacy_helper_passed": 3
+      },
+      "unresolved_test_failures": 0,
+      "full_suites_not_repeated_after_test_fixture_updates": true,
+      "paid_model_calls": 0
+    }
+  },
+  "static_score_reports": [
+    {
+      "directory": "docs/evaluation/glm_20261130_154921",
+      "source_batch": "batch_20261130_154921",
+      "interview_model": "glm-5.3-flashx",
+      "scored_cases": 21,
+      "evaluation_version": "2.5.1",
+      "scope": "Static aggregate score copies only; no additional case profiles, transcripts or evaluation code.",
+      "attribution_version": "coverage-attribution-3",
+      "attribution_review": {
+        "mean_patient_loss_pp": 0.6,
+        "patient_share_of_total_deduction_pct": 2.4,
+        "clinical_scores_coverage_gates_and_engineering_preserved": true
+      }
+    },
+    {
+      "directory": "docs/evaluation/qwen_20261201_105858",
+      "source_batch": "batch_20261201_105858",
+      "interview_model": "qwen3.8-flash",
+      "scored_cases": 21,
+      "evaluation_version": "2.5.1",
+      "scope": "Static aggregate score copies only; no additional case profiles, transcripts or evaluation code."
+    }
+  ],
+  "historical_recorded_example": {
+    "included": false,
+    "selected_case": "Case_3_Dysuria",
+    "consultation_id": "f3a0f102-a0ca-4611-b33f-195c4b26b89c",
+    "recorded_score": 87.6,
+    "evaluation_version": "2.5.1",
+    "note": "Previously recorded bundle, intentionally removed before directory reorganization; not restored."
+  },
+  "directory_reorganization": {
+    "date": "2026-12-01",
+    "path_mapping": {
+      "testing/manual/tests/": "tests/demo/",
+      "testing/manual/": "demo/",
+      "DELIVERY_MANIFEST.json": "docs/delivery/DELIVERY_MANIFEST.json",
+      "DELIVERY_VERIFICATION.md": "docs/delivery/DELIVERY_VERIFICATION.md"
+    },
+    "removed_manifest_targets": [
+      "testing/__init__.py",
+      "examples/case3/case.json",
+      "testing/manual/requirements.txt",
+      "tests/core/requirements.txt",
+      "examples/case3/result.json",
+      "examples/case3/evaluation.json",
+      "examples/case3/physician_summary.md",
+      "examples/case3/physician_summary.json",
+      "examples/case3/coverage_attribution.json"
+    ],
+    "private_env_and_databases": "preserved; not in release inventory",
+    "changes_not_committed": true
+  }
+}

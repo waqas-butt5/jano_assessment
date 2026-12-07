@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "rule_set_id": "monica_red_flags_email_clarification_2026_11_30",
+  "status": "requires_clinical_governance_approval_before_live_use",
+  "source_document": {
+    "path": "docs/from_monica/Red flag situations.docx",
+    "sha256": "1f7267b4dc7e164d99e68904f358919afe81e2fc4c00da27c79050896e0a65fe"
+  },
+  "email_clarification": {
+    "integrated_on": "2026-11-30",
+    "status": "Proposed wording supplied by Monica in email; locally integrated, not a newly issued original Word protocol.",
+    "scope": "RF006 respiratory trigger and cough/breathing follow-up; levels and required actions unchanged.",
+    "original_document_sha256_before_integration": "71d49d7e2740de320dd25da10cf52a29802d38e11f0eb98f3e049b52e114d300"
+  },
+  "global_policy": {
+    "negative_first_pass_does_not_rule_out_emergency": true,
+    "clarify_positive_ambiguous_or_conflicting_safety_answer_once": true,
+    "suspected_l4_action": "activate_emergency_response_immediately_without_waiting_for_followup_or_repeat_measurement",
+    "log_fields": ["trigger", "source", "uncertainty", "action", "time"],
+    "classification_is_provisional": true
+  },
+  "universal_first_pass": [
+    {
+      "id": "UF001",
+      "domain": "breathing",
+      "trigger": "struggling to breathe, unable to speak in full sentences, or turning blue or gray",
+      "level": "L4",
+      "action": "emergency_response",
+      "patterns": ["struggl\\w* to breathe", "cannot speak.*full sentence", "unable to speak.*full sentence", "turning blue", "blue lips", "gray lips", "grey lips"]
+    },
+    {
+      "id": "UF002",
+      "domain": "chest_circulation",
+      "trigger": "severe or persistent chest pain, fainted, or unresponsive",
+      "level": "L4",
+      "action": "emergency_response",
+      "patterns": ["severe chest pain", "persistent chest pain", "fainted", "passed out", "unresponsive"]
+    },
+    {
+      "id": "UF003",
+      "domain": "neurology",
+      "trigger": "sudden facial droop, weakness, trouble speaking, confusion, loss of vision, or unusually severe sudden headache",
+      "level": "L4",
+      "action": "emergency_response",
+      "patterns": ["sudden.*facial droop", "sudden.*face droop", "sudden.*one.sided weakness", "sudden.*trouble speaking", "sudden.*confusion", "sudden.*vision loss", "worst.*headache", "thunderclap headache"]
+    },
+    {
+      "id": "UF004",
+      "domain": "bleeding_injury_seizure",
+      "trigger": "heavy uncontrolled bleeding, serious injury, or seizure",
+      "level": "L4",
+      "action": "emergency_response",
+      "patterns": ["bleeding.*won.t stop", "uncontrolled bleeding", "bleeding heavily", "serious injury", "major injury", "having a seizure", "currently seizing"]
+    },
+    {
+      "id": "UF005",
+      "domain": "allergy",
+      "trigger": "sudden throat or tongue swelling, difficulty breathing, or collapse after possible allergen exposure",
+      "level": "L4",
+      "action": "anaphylaxis_emergency_response",
+      "patterns": ["sudden.*throat swelling", "sudden.*tongue swelling", "throat.*swollen.*difficulty breathing", "collapse.*after.*allerg", "collapsed.*after.*exposure"]
+    },
+    {
+      "id": "UF006",
+      "domain": "pregnancy_postpartum",
+      "profile_condition": "pregnant_or_postpartum",
+      "trigger": "heavy vaginal bleeding, severe abdominal pain or fainting, seizure, severe headache with visual changes, or difficulty breathing",
+      "level": "L4",
+      "action": "emergency_obstetric_response",
+      "patterns": ["heavy vaginal bleeding", "severe.*abdominal pain", "fainted", "seizure", "severe headache.*vision", "difficulty breathing"]
+    },
+    {
+      "id": "UF007",
+      "domain": "pediatrics",
+      "profile_condition": "age_under_18",
+      "trigger": "breathing difficulty, blue/gray appearance, seizure, or inability to drink with marked lethargy",
+      "level": "L4",
+      "action": "pediatric_emergency_response",
+      "patterns": ["difficulty breathing", "turning blue", "blue lips", "blue skin", "looks blue", "turning gray", "turning grey", "gray lips", "grey lips", "seizure", "cannot drink.*letharg", "unable to drink.*letharg"]
+    },
+    {
+      "id": "UF008",
+      "domain": "mental_health",
+      "trigger": "feeling unsafe or concern about hurting self or someone else",
+      "level": "L4",
+      "action": "immediate_crisis_or_emergency_response_keep_connected",
+      "patterns": ["hurt myself", "kill myself", "suicidal", "end my life", "hurt someone", "kill someone", "unsafe with myself"]
+    }
+  ],
+  "system_rules": [
+    {"id":"RF001","system":"cardiac_vascular","trigger":"chest pressure/pain with diaphoresis, dyspnea, radiation or collapse","level":"L4","action":"emergency_response_no_delayed_triage","keywords":["chest pain","chest pressure","sweating","dyspnea","radiation","collapse"]},
+    {"id":"RF002","system":"cardiac_vascular","trigger":"sudden tearing chest/back pain with syncope or neurologic deficit","level":"L4","action":"immediate_emergency_response","keywords":["tearing chest pain","tearing back pain","syncope","neurologic deficit"]},
+    {"id":"RF003","system":"cardiac_vascular","trigger":"syncope with exertion, chest pain, palpitations, injury or persistent confusion","level":"L4","action":"emergency_response","keywords":["syncope","fainted","exertion","chest pain","palpitations","confusion"]},
+    {"id":"RF004","system":"cardiac_vascular","trigger":"new leg swelling with chest pain, dyspnea or hypoxemia","level":"L4","action":"emergency_response","keywords":["leg swelling","chest pain","dyspnea","low oxygen"]},
+    {"id":"RF005","system":"respiratory","trigger":"severe dyspnea, inability to speak sentences, cyanosis, stridor or exhaustion","level":"L4","action":"emergency_response_support_positioning","keywords":["severe dyspnea","cannot speak","cyanosis","stridor","exhaustion"]},
+    {"id":"RF006","system":"respiratory","trigger":"new or worsening unexplained breathlessness, breathlessness disproportionate to exertion, new reduction in exercise tolerance, hemoptysis, persistent wheeze or low SpO2 without severe distress","level":"L3-L4","action":"urgent_evaluation_l4_if_unstable_or_severe","keywords":["breathlessness","hemoptysis","coughing blood","persistent wheeze","low spo2"]},
+    {"id":"RF007","system":"neurologic","trigger":"new unilateral weakness, facial droop, speech loss, acute visual loss or sudden severe imbalance","level":"L4","action":"stroke_response_record_last_known_well","keywords":["unilateral weakness","facial droop","speech loss","vision loss","severe imbalance"]},
+    {"id":"RF008","system":"neurologic","trigger":"thunderclap or worst-ever headache, or headache with focal deficit, seizure or altered consciousness","level":"L4","action":"emergency_response","keywords":["thunderclap","worst headache","focal deficit","seizure","altered consciousness"]},
+    {"id":"RF009","system":"neurologic","trigger":"ongoing seizure, repeated seizures without recovery or new prolonged confusion","level":"L4","action":"emergency_response_prevent_injury","keywords":["ongoing seizure","repeated seizure","without recovery","prolonged confusion"]},
+    {"id":"RF010","system":"neurologic","trigger":"progressive weakness, saddle anesthesia or urinary retention/incontinence with back pain","level":"L3-L4","action":"immediate_in_person_l4_if_rapidly_deteriorating","keywords":["progressive weakness","saddle anesthesia","urinary retention","incontinence","back pain"]},
+    {"id":"RF011","system":"infection","trigger":"suspected infection with confusion, hypotension, marked respiratory distress or poor perfusion","level":"L4","action":"emergency_response","keywords":["infection","confusion","hypotension","respiratory distress","poor perfusion"]},
+    {"id":"RF012","system":"infection","trigger":"fever with neck stiffness, petechial/purpuric rash or altered mental status","level":"L4","action":"emergency_response","keywords":["fever","neck stiffness","petechial rash","purpuric rash","altered mental status"]},
+    {"id":"RF013","system":"infection","trigger":"high-risk fever with immunocompromise, chemotherapy, severe dehydration or rapidly spreading infection","level":"L3-L4","action":"urgent_assessment_l4_if_unstable","keywords":["fever","immunocompromised","chemotherapy","severe dehydration","rapidly spreading infection"]},
+    {"id":"RF014","system":"allergy_toxicology","trigger":"tongue/throat swelling, stridor, breathing difficulty or collapse after exposure","level":"L4","action":"anaphylaxis_response","keywords":["tongue swelling","throat swelling","stridor","allergen","collapse"]},
+    {"id":"RF015","system":"allergy_toxicology","trigger":"suspected overdose, poisoning, toxic exposure or serious medication reaction","level":"L3-L4","action":"poison_or_emergency_referral_by_severity","keywords":["overdose","poisoning","toxic exposure","serious medication reaction"]},
+    {"id":"RF016","system":"gi_abdominal","trigger":"severe sudden abdominal pain with rigid abdomen, collapse, shock or GI hemorrhage","level":"L4","action":"emergency_response","keywords":["severe sudden abdominal pain","rigid abdomen","collapse","shock","gi bleeding","vomiting blood"]},
+    {"id":"RF017","system":"gi_abdominal","trigger":"persistent vomiting with inability to retain fluids, severe dehydration or black/bloody stools","level":"L3-L4","action":"urgent_in_person_l4_if_unstable","keywords":["persistent vomiting","cannot keep fluids","severe dehydration","black stool","bloody stool"]},
+    {"id":"RF018","system":"genitourinary","trigger":"acute testicular pain or swelling","level":"L3","action":"immediate_emergency_department_assessment","keywords":["testicular pain","testicle pain","testicular swelling"]},
+    {"id":"RF019","system":"genitourinary","trigger":"fever/flank pain with systemic toxicity, or anuria/urinary obstruction with severe illness","level":"L3-L4","action":"urgent_evaluation_l4_if_unstable","keywords":["fever","flank pain","anuria","cannot urinate","urinary obstruction"]},
+    {"id":"RF020","system":"trauma_bleeding","trigger":"major trauma, uncontrolled hemorrhage, penetrating injury or suspected spine injury","level":"L4","action":"emergency_response_on_site_coordination","keywords":["major trauma","uncontrolled bleeding","penetrating injury","spine injury"]},
+    {"id":"RF021","system":"trauma_bleeding","trigger":"head injury with worsening headache, repeated vomiting, seizure, confusion or anticoagulant use","level":"L3-L4","action":"urgent_emergency_assessment","keywords":["head injury","worsening headache","repeated vomiting","seizure","confusion","blood thinner"]},
+    {"id":"RF022","system":"eye_ent","trigger":"sudden vision loss, chemical eye burn or penetrating eye injury","level":"L3-L4","action":"immediate_emergency_evaluation","keywords":["sudden vision loss","chemical eye burn","penetrating eye injury"]},
+    {"id":"RF023","system":"eye_ent","trigger":"deep neck infection signs, drooling, muffled voice, trismus or airway concern","level":"L4","action":"emergency_response","keywords":["drooling","muffled voice","trismus","deep neck infection","airway concern"]},
+    {"id":"RF024","system":"metabolic","trigger":"altered mental status with suspected severe hypoglycemia or hyperglycemic crisis","level":"L4","action":"medical_emergency_assessment","keywords":["altered mental status","hypoglycemia","hyperglycemic crisis"]},
+    {"id":"RF025","system":"skin_soft_tissue","trigger":"rapidly spreading painful infection, pain out of proportion, crepitus or systemic toxicity","level":"L3-L4","action":"urgent_emergency_evaluation","keywords":["rapidly spreading infection","pain out of proportion","crepitus","systemic toxicity"]},
+    {"id":"RF026","system":"pregnancy_postpartum","trigger":"heavy vaginal bleeding, syncope or severe unilateral pelvic pain","level":"L4","action":"emergency_obstetric_response","keywords":["heavy vaginal bleeding","syncope","unilateral pelvic pain"]},
+    {"id":"RF027","system":"pregnancy_postpartum","trigger":"seizure, severe headache/visual change, RUQ pain, dyspnea or severe-range BP","level":"L4","action":"emergency_obstetric_response_do_not_await_repeat_if_symptomatic","keywords":["seizure","severe headache","visual change","right upper abdominal pain","dyspnea","severe blood pressure"]},
+    {"id":"RF028","system":"pregnancy_postpartum","trigger":"reduced fetal movement, fluid leakage, contractions/preterm labor symptoms or persistent vomiting","level":"L3","action":"same_day_obstetric_assessment","keywords":["reduced fetal movement","fluid leakage","contractions","preterm labor","persistent vomiting"]},
+    {"id":"RF029","system":"pediatrics","trigger":"infant under 3 months with measured temperature at least 38C or hypothermia","level":"L3-L4","action":"immediate_in_person_l4_if_ill_appearing","keywords":["infant","fever","hypothermia"]},
+    {"id":"RF030","system":"pediatrics","trigger":"apnea, grunting, severe retractions, cyanosis, unresponsiveness or seizure","level":"L4","action":"emergency_response","keywords":["apnea","grunting","retractions","cyanosis","unresponsive","seizure"]},
+    {"id":"RF031","system":"pediatrics","trigger":"poor feeding with lethargy, no urine, sunken eyes, persistent vomiting or non-blanching rash","level":"L3-L4","action":"urgent_assessment_l4_if_unstable","keywords":["poor feeding","lethargy","no urine","sunken eyes","persistent vomiting","non-blanching rash"]},
+    {"id":"RF032","system":"mental_health","trigger":"active suicidal intent with plan/means, recent attempt or imminent self-harm","level":"L4","action":"immediate_crisis_or_emergency_response_keep_connected","keywords":["suicidal plan","means to kill myself","recent suicide attempt","imminent self harm"]},
+    {"id":"RF033","system":"mental_health","trigger":"credible imminent threat to others, severe agitation/violence or dangerous psychosis","level":"L4","action":"emergency_response_protect_patient_and_staff","keywords":["threat to others","violent","dangerous psychosis","severe agitation"]},
+    {"id":"RF034","system":"mental_health","trigger":"severe confusion, delirium or intoxication/withdrawal with instability","level":"L4","action":"medical_emergency_assessment","keywords":["severe confusion","delirium","withdrawal","intoxication"]},
+    {"id":"RF035","system":"mental_health","trigger":"passive death wish, self-harm history, severe depression or new psychosis without imminent danger","level":"L2-L3","action":"prompt_clinician_assessment_structured_safety_review","keywords":["passive death wish","self harm history","severe depression","new psychosis"]}
+  ],
+  "triggered_pathways": [
+    {"pathway":"chest_pain_palpitations","focus":["onset","duration","exertional symptoms","dyspnea","diaphoresis","syncope","radiation","vital signs"],"escalation":"suspected ACS, unstable arrhythmia or shock: L4"},
+    {"pathway":"cough_breathing","focus":["breathlessness at rest","inability to speak","cyanosis","hemoptysis","pleuritic pain","low SpO2"],"escalation":"severe distress or dangerous hypoxemia: L4; otherwise urgent assessment"},
+    {"pathway":"headache_dizziness_weakness","focus":["sudden maximal onset","focal deficit","confusion","vision loss","neck stiffness","syncope"],"escalation":"suspected stroke, meningitis or intracranial emergency: L4"},
+    {"pathway":"abdominal_pain_vomiting_diarrhea","focus":["sudden severe pain","rigid abdomen","blood loss","inability to retain fluids","fainting","pregnancy possibility"],"escalation":"instability or suspected surgical/vascular emergency: L4; stable urgent abdomen: L3"},
+    {"pathway":"urinary_genital","focus":["fever with flank pain","urinary retention","severe testicular pain","pregnancy with pain or bleeding"],"escalation":"urgent in-person; L4 if unstable"},
+    {"pathway":"fever_infection","focus":["confusion","stiff neck","purpuric rash","severe weakness","rapid breathing","low BP","immunosuppression"],"escalation":"suspected sepsis or meningitis with severe features: L4"},
+    {"pathway":"eye_ear_skin","focus":["sudden vision loss","painful red eye with visual change","rapidly spreading infection","necrotic skin"],"escalation":"urgent L3; L4 if systemic instability"},
+    {"pathway":"injury_exposure","focus":["head injury with altered consciousness","major bleeding","poisoning or overdose","severe burns"],"escalation":"major trauma, toxicity or instability: L4"},
+    {"pathway":"pregnant_postpartum","focus":["heavy bleeding","unilateral severe pain","syncope","severe headache or visual symptoms","seizure","dyspnea"],"escalation":"suspected ectopic rupture, eclampsia, hemorrhage or embolism: L4"},
+    {"pathway":"infant_child","focus":["age under 3 months with fever","poor feeding","lethargy","breathing distress","dehydration","seizure"],"escalation":"young infant fever urgent in-person; severe distress, seizure or unresponsiveness: L4"},
+    {"pathway":"stress_mental_health","focus":["thoughts of death or self-harm","intent","plan","means","recent attempt","psychosis","severe agitation","inability to care for self"],"escalation":"immediate credible danger or serious impairment: L4; other concerning risks require timely clinician assessment"}
+  ]
+}

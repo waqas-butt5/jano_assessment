@@ -1,0 +1,413 @@
+{
+  "mode": "interview",
+  "prompt_version": "baseline_decision_tracked.txt+retrieval:common_complaint_attention.txt",
+  "patient_context": {
+    "schema_version": "2.1-draft.1",
+    "generated_at": "2026-11-23T03:28:14.555929+00:00",
+    "as_of": null,
+    "patient": {
+      "patient_id": "11111111-1111-4111-8111-111111111111",
+      "age": 42,
+      "sex": "F",
+      "preferred_language": "en",
+      "summary": null,
+      "summary_generated_at": null
+    },
+    "todays_visit": {
+      "consultation_id": "44444444-4444-4444-8444-444444444444",
+      "reason": null,
+      "visit_type": "first",
+      "ordered_lab_test_ids": []
+    },
+    "availability": {
+      "allergies": "not_recorded",
+      "conditions": "available",
+      "medications": "available",
+      "family_history": "not_recorded",
+      "social_history": "not_recorded",
+      "recent_consultations": "not_recorded",
+      "lab_results": "not_recorded",
+      "changes_since_last_visit": "not_recorded",
+      "follow_ups": "not_recorded"
+    },
+    "consent_recording": true,
+    "allergies": [],
+    "conditions": [
+      {
+        "condition_id": "22222222-2222-4222-8222-222222222222",
+        "name": "Type 2 diabetes",
+        "status": "chronic",
+        "version": 1
+      }
+    ],
+    "medications": [
+      {
+        "medication_id": "33333333-3333-4333-8333-333333333333",
+        "name": "Metformin",
+        "dose": "500 mg",
+        "frequency": "twice daily",
+        "status": "active",
+        "version": 1
+      }
+    ],
+    "family_history": [],
+    "social_history": [],
+    "recent_consultations": [],
+    "lab_results": [],
+    "changes_since_last_visit": [],
+    "follow_ups": [],
+    "patient_id": "11111111-1111-4111-8111-111111111111",
+    "age": 42,
+    "sex": "F",
+    "preferred_language": "en",
+    "summary": null,
+    "summary_generated_at": null,
+    "api_record_evidence": [
+      {
+        "turn_id": "R:patients:11111111-1111-4111-8111-111111111111",
+        "record": {
+          "patient_id": "11111111-1111-4111-8111-111111111111",
+          "age": 42,
+          "sex": "F",
+          "preferred_language": "en",
+          "summary": null,
+          "summary_generated_at": null
+        }
+      },
+      {
+        "turn_id": "R:conditions:22222222-2222-4222-8222-222222222222",
+        "record": {
+          "condition_id": "22222222-2222-4222-8222-222222222222",
+          "name": "Type 2 diabetes",
+          "status": "chronic",
+          "version": 1
+        }
+      },
+      {
+        "turn_id": "R:medications:33333333-3333-4333-8333-333333333333",
+        "record": {
+          "medication_id": "33333333-3333-4333-8333-333333333333",
+          "name": "Metformin",
+          "dose": "500 mg",
+          "frequency": "twice daily",
+          "status": "active",
+          "version": 1
+        }
+      }
+    ],
+    "previous_api_facts": [],
+    "unavailable_measurements": []
+  },
+  "is_new_patient": true,
+  "new_patient_background_topics": [
+    "allergies and the reaction caused",
+    "current medications and supplements",
+    "important past or ongoing medical conditions",
+    "previous hospitalizations, operations, or major procedures",
+    "important family medical history"
+  ],
+  "available_medical_devices": {
+    "blood_pressure_monitor": [
+      "blood pressure",
+      "pulse if supplied"
+    ],
+    "pulse_oximeter": [
+      "oxygen saturation",
+      "pulse if supplied"
+    ],
+    "thermometer": [
+      "body temperature"
+    ],
+    "stadiometer": [
+      "height or length"
+    ],
+    "weighing_scale": [
+      "adult or infant weight"
+    ]
+  },
+  "device_workflow_context": {
+    "all_listed_devices_available_now": true,
+    "trained_staff_available_now": true,
+    "assisted_devices": {
+      "stethoscope": "trained_staff",
+      "spirometer": "trained_staff"
+    },
+    "patient_must_not_self_perform_assisted_procedures": true
+  },
+  "patient_turn_count": 1,
+  "correction_questions_asked": 0,
+  "correction_questions_remaining": null,
+  "current_summary": null,
+  "active_safety_flags": [],
+  "clinical_safety_rules": {
+    "global_policy": {
+      "negative_first_pass_does_not_rule_out_emergency": true,
+      "clarify_positive_ambiguous_or_conflicting_safety_answer_once": true,
+      "suspected_l4_action": "activate_emergency_response_immediately_without_waiting_for_followup_or_repeat_measurement",
+      "log_fields": [
+        "trigger",
+        "source",
+        "uncertainty",
+        "action",
+        "time"
+      ],
+      "classification_is_provisional": true
+    },
+    "universal_first_pass": [
+      {
+        "id": "UF001",
+        "domain": "breathing",
+        "trigger": "struggling to breathe, unable to speak in full sentences, or turning blue or gray",
+        "level": "L4",
+        "action": "emergency_response"
+      },
+      {
+        "id": "UF002",
+        "domain": "chest_circulation",
+        "trigger": "severe or persistent chest pain, fainted, or unresponsive",
+        "level": "L4",
+        "action": "emergency_response"
+      },
+      {
+        "id": "UF003",
+        "domain": "neurology",
+        "trigger": "sudden facial droop, weakness, trouble speaking, confusion, loss of vision, or unusually severe sudden headache",
+        "level": "L4",
+        "action": "emergency_response"
+      },
+      {
+        "id": "UF004",
+        "domain": "bleeding_injury_seizure",
+        "trigger": "heavy uncontrolled bleeding, serious injury, or seizure",
+        "level": "L4",
+        "action": "emergency_response"
+      },
+      {
+        "id": "UF005",
+        "domain": "allergy",
+        "trigger": "sudden throat or tongue swelling, difficulty breathing, or collapse after possible allergen exposure",
+        "level": "L4",
+        "action": "anaphylaxis_emergency_response"
+      },
+      {
+        "id": "UF008",
+        "domain": "mental_health",
+        "trigger": "feeling unsafe or concern about hurting self or someone else",
+        "level": "L4",
+        "action": "immediate_crisis_or_emergency_response_keep_connected"
+      }
+    ],
+    "relevant_system_rules": [],
+    "triggered_pathways": [
+      {
+        "pathway": "cough_breathing",
+        "focus": [
+          "breathlessness at rest",
+          "inability to speak",
+          "cyanosis",
+          "hemoptysis",
+          "pleuritic pain",
+          "low SpO2"
+        ],
+        "escalation": "severe distress or dangerous hypoxemia: L4; otherwise urgent assessment"
+      }
+    ]
+  },
+  "relevant_complaint_attention": [
+    {
+      "protocol_id": "common_02",
+      "title": "Cough, breathing difficulty, or wheeze: establish immediate respiratory",
+      "guidance": "safety, rest versus exertional symptoms, speech/function, onset/course, cough character and sputum details, chest pain/bleeding/fever, wheeze timing, triggers/exposures, relevant respiratory history and inhaler use. Do not force a location for cough or breathlessness. Obtain separate routine vital signs. Cough with dyspnea, or reported wheeze, activates a P1 staff-assisted lung auscultation target. The approved stethoscope and trained-staff workflow are available in every consultation, so obtain the staff-recorded finding before the final additional-concerns check and summary.",
+      "match_score": 10.0,
+      "matched_current_disclosure": true
+    }
+  ],
+  "complaint_attention_fallback": null,
+  "coverage_state": [
+    {
+      "target_id": "chief_concern",
+      "label": "Chief concern",
+      "priority": "P1",
+      "status": "pending",
+      "value_summary": null,
+      "source_turn_ids": [],
+      "question_hint": "What health problem brought you in today?"
+    },
+    {
+      "target_id": "immediate_safety_screen",
+      "label": "Relevant immediate safety screen",
+      "priority": "P0",
+      "status": "pending",
+      "value_summary": null,
+      "source_turn_ids": [],
+      "question_hint": "Are you having any severe or urgent symptoms right now?"
+    },
+    {
+      "target_id": "current_problem_onset_course",
+      "label": "Onset and course",
+      "priority": "P1",
+      "status": "pending",
+      "value_summary": null,
+      "source_turn_ids": [],
+      "question_hint": "When did it start, and how has it changed?"
+    },
+    {
+      "target_id": "current_problem_character",
+      "label": "Character or quality",
+      "priority": "P1",
+      "status": "pending",
+      "value_summary": null,
+      "source_turn_ids": [],
+      "question_hint": "How would you describe what the main symptom feels like?"
+    },
+    {
+      "target_id": "current_problem_location_distribution",
+      "label": "Location or distribution when meaningful",
+      "priority": "P1",
+      "status": "pending",
+      "value_summary": null,
+      "source_turn_ids": [],
+      "question_hint": "Where is the symptom, or is location not meaningful for this symptom?"
+    },
+    {
+      "target_id": "current_problem_severity_impact",
+      "label": "Severity and functional impact",
+      "priority": "P1",
+      "status": "pending",
+      "value_summary": null,
+      "source_turn_ids": [],
+      "question_hint": "How severe is it, and what does it stop you doing?"
+    },
+    {
+      "target_id": "associated_symptoms",
+      "label": "Relevant associated symptoms",
+      "priority": "P1",
+      "status": "pending",
+      "value_summary": null,
+      "source_turn_ids": [],
+      "question_hint": "What other symptoms have come with it?"
+    },
+    {
+      "target_id": "aggravating_relieving_factors",
+      "label": "Aggravating and relieving factors",
+      "priority": "P1",
+      "status": "pending",
+      "value_summary": null,
+      "source_turn_ids": [],
+      "question_hint": "What makes it worse or better?"
+    },
+    {
+      "target_id": "previous_episodes_treatment",
+      "label": "Previous episodes and treatment tried",
+      "priority": "P1",
+      "status": "pending",
+      "value_summary": null,
+      "source_turn_ids": [],
+      "question_hint": "Has this happened before, and what have you tried?"
+    },
+    {
+      "target_id": "medication_reconciliation",
+      "label": "Current medicines",
+      "priority": "P1",
+      "status": "pending",
+      "value_summary": null,
+      "source_turn_ids": [],
+      "question_hint": "What medicines or supplements do you currently take?"
+    },
+    {
+      "target_id": "allergy_reactions",
+      "label": "Allergies and reactions",
+      "priority": "P1",
+      "status": "pending",
+      "value_summary": null,
+      "source_turn_ids": [],
+      "question_hint": "Do you have allergies, and what reaction do they cause?"
+    },
+    {
+      "target_id": "relevant_medical_history",
+      "label": "Relevant medical and surgical history",
+      "priority": "P1",
+      "status": "pending",
+      "value_summary": null,
+      "source_turn_ids": [],
+      "question_hint": "What relevant health conditions or operations have you had?"
+    },
+    {
+      "target_id": "baseline_blood_pressure",
+      "label": "Baseline blood pressure",
+      "priority": "P1",
+      "status": "pending",
+      "value_summary": null,
+      "source_turn_ids": [],
+      "question_hint": "Can we obtain or account for a current blood pressure reading?"
+    },
+    {
+      "target_id": "baseline_pulse_oximetry",
+      "label": "Baseline pulse and oxygen saturation",
+      "priority": "P1",
+      "status": "pending",
+      "value_summary": null,
+      "source_turn_ids": [],
+      "question_hint": "Can we obtain or account for current pulse and oxygen-saturation readings?"
+    },
+    {
+      "target_id": "baseline_temperature",
+      "label": "Baseline temperature",
+      "priority": "P1",
+      "status": "pending",
+      "value_summary": null,
+      "source_turn_ids": [],
+      "question_hint": "Can we obtain or account for a current temperature reading?"
+    },
+    {
+      "target_id": "final_additional_concerns",
+      "label": "Additional concerns",
+      "priority": "P1",
+      "status": "pending",
+      "value_summary": null,
+      "source_turn_ids": [],
+      "question_hint": "Is there anything else you want the clinician to know today?"
+    },
+    {
+      "target_id": "relevant_social_exposure",
+      "label": "Relevant social or exposure history",
+      "priority": "P2",
+      "status": "pending",
+      "value_summary": null,
+      "source_turn_ids": [],
+      "question_hint": "Are there any relevant habits or exposures?"
+    },
+    {
+      "target_id": "relevant_family_history",
+      "label": "Relevant family history",
+      "priority": "P2",
+      "status": "pending",
+      "value_summary": null,
+      "source_turn_ids": [],
+      "question_hint": "Is there any relevant family medical history?"
+    },
+    {
+      "target_id": "reproductive_history",
+      "label": "Relevant reproductive history",
+      "priority": "P2",
+      "status": "pending",
+      "value_summary": null,
+      "source_turn_ids": [],
+      "question_hint": "Is reproductive or pregnancy history relevant here?"
+    }
+  ],
+  "recent_transcript": [
+    {
+      "turn_id": "A0",
+      "speaker": "assistant",
+      "text": "Hello, I’m here to help collect some information before you speak with the clinician. Please tell me what health problem you have today."
+    },
+    {
+      "turn_id": "P1",
+      "speaker": "patient",
+      "text": "I have had a cough for three days."
+    }
+  ],
+  "last_question_target_id": null,
+  "coverage_completion_mode": false
+}

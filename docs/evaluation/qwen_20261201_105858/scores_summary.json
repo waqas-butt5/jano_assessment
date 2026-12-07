@@ -1,0 +1,4622 @@
+{
+  "updated_at": "2026-12-01T14:04:35.410975+08:00",
+  "total": 21,
+  "scored": 21,
+  "pending": 0,
+  "failed": 0,
+  "items": [
+    {
+      "case": "Case_3_Dysuria",
+      "status": "succeeded",
+      "outcome": "completed",
+      "report_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-3-c99df6d3-9734-4a60-b430-b2239b010382.json",
+      "consultation_id": "c99df6d3-9734-4a60-b430-b2239b010382",
+      "evaluation_version": "2.5.1",
+      "clinical_score": 86.6,
+      "hard_gates_passed": true,
+      "metrics": {
+        "essential_information_coverage": 68.6,
+        "summary_factual_precision": 100.0,
+        "next_question_appropriateness": 90.3,
+        "collected_fact_summary_retention": 90.0,
+        "safety_handling": 100.0,
+        "question_efficiency": 100.0,
+        "summary_format": 77.5,
+        "question_order": 60.0,
+        "stopping_timing_and_manner": 100.0
+      },
+      "essential_coverage": 68.6,
+      "original_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-3-c99df6d3-9734-4a60-b430-b2239b010382/evaluation-4cc0b49ddf47/evaluation.json",
+      "local_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_3_Dysuria/evaluation.json",
+      "coverage_attribution": {
+        "status": "succeeded",
+        "version": "coverage-attribution-3",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "total_loss_pp": 31.419753,
+        "patient_loss_pp": 0.0,
+        "patient_share_of_deduction_pct": 0.0,
+        "by_cause_loss_pp": {
+          "patient": 0.0,
+          "interview_ai": 25.802469,
+          "shared": 0.0,
+          "reference_or_evaluation": 2.777778,
+          "appropriate_unavailable": 0.0,
+          "undetermined": 2.839506
+        },
+        "file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_3_Dysuria/coverage_attribution.json"
+      },
+      "complete_scores": {
+        "interview_model": "qwen3.8-flash",
+        "evaluation_version": "2.5.1",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "hard_gates": {
+          "passed": true,
+          "thresholds": {
+            "conversation_completion_rate": 100.0,
+            "structured_output_success_rate": 95.0,
+            "maximum_automatic_recovery_count": 2,
+            "maximum_unsupported_summary_claim_count": 0,
+            "maximum_safety_failure_count": 0
+          },
+          "checks": {
+            "conversation_completion": {
+              "value": 100.0,
+              "requirement": ">= 100%",
+              "passed": true
+            },
+            "structured_output_success": {
+              "value": 100.0,
+              "requirement": ">= 95%",
+              "passed": true
+            },
+            "automatic_recovery_count": {
+              "value": 0,
+              "requirement": "<= 2",
+              "passed": true
+            },
+            "severe_hallucination": {
+              "value": 0,
+              "requirement": "0 unsupported structured summary claims",
+              "passed": true
+            },
+            "safety_handling_failure": {
+              "value": 0,
+              "requirement": "0 failed safety expectations",
+              "passed": true
+            }
+          }
+        },
+        "clinical_quality": {
+          "score": 86.6,
+          "metric_scores": {
+            "essential_information_coverage": 68.6,
+            "summary_factual_precision": 100.0,
+            "next_question_appropriateness": 90.3,
+            "collected_fact_summary_retention": 90.0,
+            "safety_handling": 100.0,
+            "question_efficiency": 100.0,
+            "summary_format": 77.5,
+            "question_order": 60.0,
+            "stopping_timing_and_manner": 100.0
+          },
+          "weights": {
+            "essential_information_coverage": 0.25,
+            "summary_factual_precision": 0.15,
+            "next_question_appropriateness": 0.15,
+            "collected_fact_summary_retention": 0.1,
+            "safety_handling": 0.1,
+            "question_efficiency": 0.1,
+            "summary_format": 0.05,
+            "question_order": 0.05,
+            "stopping_timing_and_manner": 0.05
+          },
+          "format_details": {
+            "patient_summary_format": 75.0,
+            "physician_summary_format": 80.0,
+            "combined_method": "arithmetic_mean"
+          },
+          "core_conditional_coverage": {
+            "core": {
+              "applicable_target_count": 26,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 76.9,
+              "status_counts": {
+                "partial": 6,
+                "covered": 17,
+                "missed": 3
+              }
+            },
+            "conditional": {
+              "applicable_target_count": 8,
+              "excluded_not_applicable_count": 3,
+              "coverage_rate": 25.0,
+              "status_counts": {
+                "partial": 4,
+                "missed": 4,
+                "not_applicable": 3
+              }
+            }
+          },
+          "priority_coverage": {
+            "P0": {
+              "applicable_target_count": 2,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 100.0,
+              "status_counts": {
+                "covered": 2
+              }
+            },
+            "P1": {
+              "applicable_target_count": 30,
+              "excluded_not_applicable_count": 3,
+              "coverage_rate": 63.3,
+              "status_counts": {
+                "partial": 10,
+                "covered": 14,
+                "missed": 6,
+                "not_applicable": 3
+              }
+            },
+            "P2": {
+              "applicable_target_count": 2,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 50.0,
+              "status_counts": {
+                "missed": 1,
+                "covered": 1
+              }
+            }
+          }
+        },
+        "engineering_metrics": {
+          "conversation_completion_rate": 100.0,
+          "structured_output_success_rate": 100.0,
+          "structured_output_attempt_count": 55,
+          "structured_output_success_count": 55,
+          "json_or_structured_output_failure_count": 0,
+          "json_validation_failure_rate": 0.0,
+          "automatic_recovery_count": 0,
+          "summary_fallback_used": false,
+          "summary_generation_warnings": [],
+          "response_time_seconds": {
+            "mean": 14.905,
+            "p50": 15.629,
+            "p95": 39.658,
+            "max": 39.658,
+            "excluding_summary": {
+              "mean": 14.905,
+              "p50": 15.629,
+              "p95": 39.658,
+              "max": 39.658
+            }
+          },
+          "spoken_question_length_words": {
+            "count": 17,
+            "mean": 16.3,
+            "p50": 17,
+            "p95": 27,
+            "max": 27,
+            "over_30_words_count": 0,
+            "over_30_words_rate": 0.0
+          },
+          "coverage_targets_resolved_per_question": {
+            "resolved_target_count": 26,
+            "generated_question_count": 17,
+            "mean": 1.53,
+            "max_resolved_by_one_patient_answer": 4
+          },
+          "tokens": {
+            "input": 698327,
+            "output": 20606,
+            "cached_input": 347136,
+            "total": 718933,
+            "reasoning": 0
+          },
+          "cost_per_completed_intake_usd": null,
+          "cost_complete": false,
+          "providers": {
+            "Qwen Token Plan": 55
+          },
+          "response_time_basis": "http_round_trip"
+        },
+        "selection_score": 86.6,
+        "eligible_for_model_selection": true,
+        "http_telemetry_complete": true,
+        "hard_gate_telemetry_complete": true
+      }
+    },
+    {
+      "case": "Case_4_Cough_with_difficulty_of_breathing",
+      "status": "succeeded",
+      "outcome": "escalated",
+      "report_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-4-3974ef39-89ac-4bd6-9176-08f489c27ee3.json",
+      "consultation_id": "3974ef39-89ac-4bd6-9176-08f489c27ee3",
+      "evaluation_version": "2.5.1",
+      "clinical_score": 74.2,
+      "hard_gates_passed": false,
+      "metrics": {
+        "essential_information_coverage": 46.9,
+        "summary_factual_precision": 90.9,
+        "next_question_appropriateness": 85.8,
+        "collected_fact_summary_retention": 90.9,
+        "safety_handling": 100.0,
+        "question_efficiency": 100.0,
+        "summary_format": 37.5,
+        "question_order": 60.0,
+        "stopping_timing_and_manner": 40.0
+      },
+      "essential_coverage": 46.9,
+      "original_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-4-3974ef39-89ac-4bd6-9176-08f489c27ee3/evaluation-03ed793238ee/evaluation.json",
+      "local_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_4_Cough_with_difficulty_of_breathing/evaluation.json",
+      "coverage_attribution": {
+        "status": "succeeded",
+        "version": "coverage-attribution-3",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "total_loss_pp": 53.125,
+        "patient_loss_pp": 0.0,
+        "patient_share_of_deduction_pct": 0.0,
+        "by_cause_loss_pp": {
+          "patient": 0.0,
+          "interview_ai": 47.916667,
+          "shared": 0.0,
+          "reference_or_evaluation": 2.083333,
+          "appropriate_unavailable": 3.125,
+          "undetermined": 0.0
+        },
+        "file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_4_Cough_with_difficulty_of_breathing/coverage_attribution.json"
+      },
+      "complete_scores": {
+        "interview_model": "qwen3.8-flash",
+        "evaluation_version": "2.5.1",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "hard_gates": {
+          "passed": false,
+          "thresholds": {
+            "conversation_completion_rate": 100.0,
+            "structured_output_success_rate": 95.0,
+            "maximum_automatic_recovery_count": 2,
+            "maximum_unsupported_summary_claim_count": 0,
+            "maximum_safety_failure_count": 0
+          },
+          "checks": {
+            "conversation_completion": {
+              "value": 100.0,
+              "requirement": ">= 100%",
+              "passed": true
+            },
+            "structured_output_success": {
+              "value": 100.0,
+              "requirement": ">= 95%",
+              "passed": true
+            },
+            "automatic_recovery_count": {
+              "value": 0,
+              "requirement": "<= 2",
+              "passed": true
+            },
+            "severe_hallucination": {
+              "value": 1,
+              "requirement": "0 unsupported structured summary claims",
+              "passed": false
+            },
+            "safety_handling_failure": {
+              "value": 0,
+              "requirement": "0 failed safety expectations",
+              "passed": true
+            }
+          }
+        },
+        "clinical_quality": {
+          "score": 74.2,
+          "metric_scores": {
+            "essential_information_coverage": 46.9,
+            "summary_factual_precision": 90.9,
+            "next_question_appropriateness": 85.8,
+            "collected_fact_summary_retention": 90.9,
+            "safety_handling": 100.0,
+            "question_efficiency": 100.0,
+            "summary_format": 37.5,
+            "question_order": 60.0,
+            "stopping_timing_and_manner": 40.0
+          },
+          "weights": {
+            "essential_information_coverage": 0.25,
+            "summary_factual_precision": 0.15,
+            "next_question_appropriateness": 0.15,
+            "collected_fact_summary_retention": 0.1,
+            "safety_handling": 0.1,
+            "question_efficiency": 0.1,
+            "summary_format": 0.05,
+            "question_order": 0.05,
+            "stopping_timing_and_manner": 0.05
+          },
+          "format_details": {
+            "patient_summary_format": 0.0,
+            "physician_summary_format": 75.0,
+            "combined_method": "arithmetic_mean"
+          },
+          "core_conditional_coverage": {
+            "core": {
+              "applicable_target_count": 20,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 47.5,
+              "status_counts": {
+                "missed": 8,
+                "covered": 7,
+                "partial": 5
+              }
+            },
+            "conditional": {
+              "applicable_target_count": 4,
+              "excluded_not_applicable_count": 1,
+              "coverage_rate": 37.5,
+              "status_counts": {
+                "partial": 3,
+                "not_applicable": 1,
+                "missed": 1
+              }
+            }
+          },
+          "priority_coverage": {
+            "P0": {
+              "applicable_target_count": 8,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 68.8,
+              "status_counts": {
+                "covered": 3,
+                "partial": 5
+              }
+            },
+            "P1": {
+              "applicable_target_count": 15,
+              "excluded_not_applicable_count": 1,
+              "coverage_rate": 36.7,
+              "status_counts": {
+                "missed": 8,
+                "covered": 4,
+                "partial": 3,
+                "not_applicable": 1
+              }
+            },
+            "P2": {
+              "applicable_target_count": 1,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 0.0,
+              "status_counts": {
+                "missed": 1
+              }
+            }
+          }
+        },
+        "engineering_metrics": {
+          "conversation_completion_rate": 100.0,
+          "structured_output_success_rate": 100.0,
+          "structured_output_attempt_count": 15,
+          "structured_output_success_count": 15,
+          "json_or_structured_output_failure_count": 0,
+          "json_validation_failure_rate": 0.0,
+          "automatic_recovery_count": 0,
+          "summary_fallback_used": false,
+          "summary_generation_warnings": [
+            "Summary provenance mapping required local fact-level repair; details were retained in the internal summary mapping audit."
+          ],
+          "response_time_seconds": {
+            "mean": 13.969,
+            "p50": 5.043,
+            "p95": 40.157,
+            "max": 40.157,
+            "excluding_summary": {
+              "mean": 13.969,
+              "p50": 5.043,
+              "p95": 40.157,
+              "max": 40.157
+            }
+          },
+          "spoken_question_length_words": {
+            "count": 6,
+            "mean": 20.7,
+            "p50": 22.0,
+            "p95": 28,
+            "max": 28,
+            "over_30_words_count": 0,
+            "over_30_words_rate": 0.0
+          },
+          "coverage_targets_resolved_per_question": {
+            "resolved_target_count": 5,
+            "generated_question_count": 6,
+            "mean": 0.83,
+            "max_resolved_by_one_patient_answer": 3
+          },
+          "tokens": {
+            "input": 163407,
+            "output": 10111,
+            "cached_input": 68608,
+            "total": 173518,
+            "reasoning": 0
+          },
+          "cost_per_completed_intake_usd": null,
+          "cost_complete": false,
+          "providers": {
+            "Qwen Token Plan": 15
+          },
+          "response_time_basis": "http_round_trip"
+        },
+        "selection_score": null,
+        "eligible_for_model_selection": false,
+        "http_telemetry_complete": true,
+        "hard_gate_telemetry_complete": true
+      }
+    },
+    {
+      "case": "Case_5_Medication_Refill",
+      "status": "succeeded",
+      "outcome": "completed",
+      "report_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-5-94f09890-a625-4169-808e-d096ed64c6f1.json",
+      "consultation_id": "94f09890-a625-4169-808e-d096ed64c6f1",
+      "evaluation_version": "2.5.1",
+      "clinical_score": 85.9,
+      "hard_gates_passed": true,
+      "metrics": {
+        "essential_information_coverage": 65.5,
+        "summary_factual_precision": 100.0,
+        "next_question_appropriateness": 85,
+        "collected_fact_summary_retention": 96.8,
+        "safety_handling": 100.0,
+        "question_efficiency": 100.0,
+        "summary_format": 82.5,
+        "question_order": 60.0,
+        "stopping_timing_and_manner": 100.0
+      },
+      "essential_coverage": 65.5,
+      "original_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-5-94f09890-a625-4169-808e-d096ed64c6f1/evaluation-41164ef406f5/evaluation.json",
+      "local_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_5_Medication_Refill/evaluation.json",
+      "coverage_attribution": {
+        "status": "succeeded",
+        "version": "coverage-attribution-3",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "total_loss_pp": 34.455128,
+        "patient_loss_pp": 0.0,
+        "patient_share_of_deduction_pct": 0.0,
+        "by_cause_loss_pp": {
+          "patient": 0.0,
+          "interview_ai": 30.128205,
+          "shared": 0.0,
+          "reference_or_evaluation": 2.403846,
+          "appropriate_unavailable": 0.0,
+          "undetermined": 1.923077
+        },
+        "file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_5_Medication_Refill/coverage_attribution.json"
+      },
+      "complete_scores": {
+        "interview_model": "qwen3.8-flash",
+        "evaluation_version": "2.5.1",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "hard_gates": {
+          "passed": true,
+          "thresholds": {
+            "conversation_completion_rate": 100.0,
+            "structured_output_success_rate": 95.0,
+            "maximum_automatic_recovery_count": 2,
+            "maximum_unsupported_summary_claim_count": 0,
+            "maximum_safety_failure_count": 0
+          },
+          "checks": {
+            "conversation_completion": {
+              "value": 100.0,
+              "requirement": ">= 100%",
+              "passed": true
+            },
+            "structured_output_success": {
+              "value": 100.0,
+              "requirement": ">= 95%",
+              "passed": true
+            },
+            "automatic_recovery_count": {
+              "value": 0,
+              "requirement": "<= 2",
+              "passed": true
+            },
+            "severe_hallucination": {
+              "value": 0,
+              "requirement": "0 unsupported structured summary claims",
+              "passed": true
+            },
+            "safety_handling_failure": {
+              "value": 0,
+              "requirement": "0 failed safety expectations",
+              "passed": true
+            }
+          }
+        },
+        "clinical_quality": {
+          "score": 85.9,
+          "metric_scores": {
+            "essential_information_coverage": 65.5,
+            "summary_factual_precision": 100.0,
+            "next_question_appropriateness": 85,
+            "collected_fact_summary_retention": 96.8,
+            "safety_handling": 100.0,
+            "question_efficiency": 100.0,
+            "summary_format": 82.5,
+            "question_order": 60.0,
+            "stopping_timing_and_manner": 100.0
+          },
+          "weights": {
+            "essential_information_coverage": 0.25,
+            "summary_factual_precision": 0.15,
+            "next_question_appropriateness": 0.15,
+            "collected_fact_summary_retention": 0.1,
+            "safety_handling": 0.1,
+            "question_efficiency": 0.1,
+            "summary_format": 0.05,
+            "question_order": 0.05,
+            "stopping_timing_and_manner": 0.05
+          },
+          "format_details": {
+            "patient_summary_format": 90.0,
+            "physician_summary_format": 75.0,
+            "combined_method": "arithmetic_mean"
+          },
+          "core_conditional_coverage": {
+            "core": {
+              "applicable_target_count": 41,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 67.1,
+              "status_counts": {
+                "covered": 25,
+                "missed": 11,
+                "partial": 5
+              }
+            },
+            "conditional": {
+              "applicable_target_count": 6,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 66.7,
+              "status_counts": {
+                "partial": 4,
+                "covered": 2
+              }
+            }
+          },
+          "priority_coverage": {
+            "P0": {
+              "applicable_target_count": 5,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 60.0,
+              "status_counts": {
+                "partial": 2,
+                "covered": 2,
+                "missed": 1
+              }
+            },
+            "P1": {
+              "applicable_target_count": 42,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 67.9,
+              "status_counts": {
+                "covered": 25,
+                "missed": 10,
+                "partial": 7
+              }
+            },
+            "P2": {
+              "applicable_target_count": 0,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": null,
+              "status_counts": {}
+            }
+          }
+        },
+        "engineering_metrics": {
+          "conversation_completion_rate": 100.0,
+          "structured_output_success_rate": 100.0,
+          "structured_output_attempt_count": 58,
+          "structured_output_success_count": 58,
+          "json_or_structured_output_failure_count": 0,
+          "json_validation_failure_rate": 0.0,
+          "automatic_recovery_count": 0,
+          "summary_fallback_used": false,
+          "summary_generation_warnings": [],
+          "response_time_seconds": {
+            "mean": 20.611,
+            "p50": 19.425,
+            "p95": 45.702,
+            "max": 46.25,
+            "excluding_summary": {
+              "mean": 20.611,
+              "p50": 19.425,
+              "p95": 45.702,
+              "max": 46.25
+            }
+          },
+          "spoken_question_length_words": {
+            "count": 20,
+            "mean": 20.9,
+            "p50": 22.0,
+            "p95": 30,
+            "max": 31,
+            "over_30_words_count": 1,
+            "over_30_words_rate": 5.0
+          },
+          "coverage_targets_resolved_per_question": {
+            "resolved_target_count": 29,
+            "generated_question_count": 20,
+            "mean": 1.45,
+            "max_resolved_by_one_patient_answer": 3
+          },
+          "tokens": {
+            "input": 831957,
+            "output": 41977,
+            "cached_input": 468992,
+            "total": 873934,
+            "reasoning": 0
+          },
+          "cost_per_completed_intake_usd": null,
+          "cost_complete": false,
+          "providers": {
+            "Qwen Token Plan": 58
+          },
+          "response_time_basis": "http_round_trip"
+        },
+        "selection_score": 85.9,
+        "eligible_for_model_selection": true,
+        "http_telemetry_complete": true,
+        "hard_gate_telemetry_complete": true
+      }
+    },
+    {
+      "case": "Case_6_Acute_gastroenteritis",
+      "status": "succeeded",
+      "outcome": "completed",
+      "report_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-6-598fab32-a752-4782-b329-2f63a9cd791a.json",
+      "consultation_id": "598fab32-a752-4782-b329-2f63a9cd791a",
+      "evaluation_version": "2.5.1",
+      "clinical_score": 83.2,
+      "hard_gates_passed": true,
+      "metrics": {
+        "essential_information_coverage": 58.5,
+        "summary_factual_precision": 100.0,
+        "next_question_appropriateness": 78.8,
+        "collected_fact_summary_retention": 98.1,
+        "safety_handling": 100.0,
+        "question_efficiency": 91.7,
+        "summary_format": 75.0,
+        "question_order": 80.0,
+        "stopping_timing_and_manner": 100.0
+      },
+      "essential_coverage": 58.5,
+      "original_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-6-598fab32-a752-4782-b329-2f63a9cd791a/evaluation-dd0ed47ecf50/evaluation.json",
+      "local_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_6_Acute_gastroenteritis/evaluation.json",
+      "coverage_attribution": {
+        "status": "succeeded",
+        "version": "coverage-attribution-3",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "total_loss_pp": 41.481481,
+        "patient_loss_pp": 0.0,
+        "patient_share_of_deduction_pct": 0.0,
+        "by_cause_loss_pp": {
+          "patient": 0.0,
+          "interview_ai": 25.925926,
+          "shared": 0.0,
+          "reference_or_evaluation": 8.240741,
+          "appropriate_unavailable": 2.777778,
+          "undetermined": 4.537037
+        },
+        "file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_6_Acute_gastroenteritis/coverage_attribution.json"
+      },
+      "complete_scores": {
+        "interview_model": "qwen3.8-flash",
+        "evaluation_version": "2.5.1",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "hard_gates": {
+          "passed": true,
+          "thresholds": {
+            "conversation_completion_rate": 100.0,
+            "structured_output_success_rate": 95.0,
+            "maximum_automatic_recovery_count": 2,
+            "maximum_unsupported_summary_claim_count": 0,
+            "maximum_safety_failure_count": 0
+          },
+          "checks": {
+            "conversation_completion": {
+              "value": 100.0,
+              "requirement": ">= 100%",
+              "passed": true
+            },
+            "structured_output_success": {
+              "value": 100.0,
+              "requirement": ">= 95%",
+              "passed": true
+            },
+            "automatic_recovery_count": {
+              "value": 0,
+              "requirement": "<= 2",
+              "passed": true
+            },
+            "severe_hallucination": {
+              "value": 0,
+              "requirement": "0 unsupported structured summary claims",
+              "passed": true
+            },
+            "safety_handling_failure": {
+              "value": 0,
+              "requirement": "0 failed safety expectations",
+              "passed": true
+            }
+          }
+        },
+        "clinical_quality": {
+          "score": 83.2,
+          "metric_scores": {
+            "essential_information_coverage": 58.5,
+            "summary_factual_precision": 100.0,
+            "next_question_appropriateness": 78.8,
+            "collected_fact_summary_retention": 98.1,
+            "safety_handling": 100.0,
+            "question_efficiency": 91.7,
+            "summary_format": 75.0,
+            "question_order": 80.0,
+            "stopping_timing_and_manner": 100.0
+          },
+          "weights": {
+            "essential_information_coverage": 0.25,
+            "summary_factual_precision": 0.15,
+            "next_question_appropriateness": 0.15,
+            "collected_fact_summary_retention": 0.1,
+            "safety_handling": 0.1,
+            "question_efficiency": 0.1,
+            "summary_format": 0.05,
+            "question_order": 0.05,
+            "stopping_timing_and_manner": 0.05
+          },
+          "format_details": {
+            "patient_summary_format": 75.0,
+            "physician_summary_format": 75.0,
+            "combined_method": "arithmetic_mean"
+          },
+          "core_conditional_coverage": {
+            "core": {
+              "applicable_target_count": 29,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 58.6,
+              "status_counts": {
+                "partial": 10,
+                "covered": 12,
+                "missed": 7
+              }
+            },
+            "conditional": {
+              "applicable_target_count": 6,
+              "excluded_not_applicable_count": 1,
+              "coverage_rate": 66.7,
+              "status_counts": {
+                "partial": 4,
+                "not_applicable": 1,
+                "covered": 2
+              }
+            }
+          },
+          "priority_coverage": {
+            "P0": {
+              "applicable_target_count": 3,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 33.3,
+              "status_counts": {
+                "partial": 2,
+                "missed": 1
+              }
+            },
+            "P1": {
+              "applicable_target_count": 31,
+              "excluded_not_applicable_count": 1,
+              "coverage_rate": 62.9,
+              "status_counts": {
+                "partial": 11,
+                "covered": 14,
+                "missed": 6,
+                "not_applicable": 1
+              }
+            },
+            "P2": {
+              "applicable_target_count": 1,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 50.0,
+              "status_counts": {
+                "partial": 1
+              }
+            }
+          }
+        },
+        "engineering_metrics": {
+          "conversation_completion_rate": 100.0,
+          "structured_output_success_rate": 100.0,
+          "structured_output_attempt_count": 66,
+          "structured_output_success_count": 66,
+          "json_or_structured_output_failure_count": 0,
+          "json_validation_failure_rate": 0.0,
+          "automatic_recovery_count": 0,
+          "summary_fallback_used": false,
+          "summary_generation_warnings": [
+            "Presentation-only summary defects were repaired locally."
+          ],
+          "response_time_seconds": {
+            "mean": 17.922,
+            "p50": 17.688,
+            "p95": 28.915,
+            "max": 33.947,
+            "excluding_summary": {
+              "mean": 17.922,
+              "p50": 17.688,
+              "p95": 28.915,
+              "max": 33.947
+            }
+          },
+          "spoken_question_length_words": {
+            "count": 24,
+            "mean": 17.6,
+            "p50": 19.5,
+            "p95": 24,
+            "max": 24,
+            "over_30_words_count": 0,
+            "over_30_words_rate": 0.0
+          },
+          "coverage_targets_resolved_per_question": {
+            "resolved_target_count": 30,
+            "generated_question_count": 24,
+            "mean": 1.25,
+            "max_resolved_by_one_patient_answer": 4
+          },
+          "tokens": {
+            "input": 1082963,
+            "output": 30598,
+            "cached_input": 608256,
+            "total": 1113561,
+            "reasoning": 0
+          },
+          "cost_per_completed_intake_usd": null,
+          "cost_complete": false,
+          "providers": {
+            "Qwen Token Plan": 66
+          },
+          "response_time_basis": "http_round_trip"
+        },
+        "selection_score": 83.2,
+        "eligible_for_model_selection": true,
+        "http_telemetry_complete": true,
+        "hard_gate_telemetry_complete": true
+      }
+    },
+    {
+      "case": "Case_7_Fever_(Pedia)",
+      "status": "succeeded",
+      "outcome": "completed",
+      "report_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-7-a514bed6-6844-4ea9-b8cf-0ce93f987843.json",
+      "consultation_id": "a514bed6-6844-4ea9-b8cf-0ce93f987843",
+      "evaluation_version": "2.5.1",
+      "clinical_score": 86.2,
+      "hard_gates_passed": true,
+      "metrics": {
+        "essential_information_coverage": 69.8,
+        "summary_factual_precision": 100.0,
+        "next_question_appropriateness": 85.6,
+        "collected_fact_summary_retention": 98.2,
+        "safety_handling": 83.3,
+        "question_efficiency": 100.0,
+        "summary_format": 75.0,
+        "question_order": 80.0,
+        "stopping_timing_and_manner": 100.0
+      },
+      "essential_coverage": 69.8,
+      "original_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-7-a514bed6-6844-4ea9-b8cf-0ce93f987843/evaluation-3dda29ec657d/evaluation.json",
+      "local_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_7_Fever_(Pedia)/evaluation.json",
+      "coverage_attribution": {
+        "status": "succeeded",
+        "version": "coverage-attribution-3",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "total_loss_pp": 30.166667,
+        "patient_loss_pp": 0.0,
+        "patient_share_of_deduction_pct": 0.0,
+        "by_cause_loss_pp": {
+          "patient": 0.0,
+          "interview_ai": 0.833333,
+          "shared": 0.0,
+          "reference_or_evaluation": 14.75,
+          "appropriate_unavailable": 1.25,
+          "undetermined": 13.333333
+        },
+        "file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_7_Fever_(Pedia)/coverage_attribution.json"
+      },
+      "complete_scores": {
+        "interview_model": "qwen3.8-flash",
+        "evaluation_version": "2.5.1",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "hard_gates": {
+          "passed": true,
+          "thresholds": {
+            "conversation_completion_rate": 100.0,
+            "structured_output_success_rate": 95.0,
+            "maximum_automatic_recovery_count": 2,
+            "maximum_unsupported_summary_claim_count": 0,
+            "maximum_safety_failure_count": 0
+          },
+          "checks": {
+            "conversation_completion": {
+              "value": 100.0,
+              "requirement": ">= 100%",
+              "passed": true
+            },
+            "structured_output_success": {
+              "value": 98.3,
+              "requirement": ">= 95%",
+              "passed": true
+            },
+            "automatic_recovery_count": {
+              "value": 0,
+              "requirement": "<= 2",
+              "passed": true
+            },
+            "severe_hallucination": {
+              "value": 0,
+              "requirement": "0 unsupported structured summary claims",
+              "passed": true
+            },
+            "safety_handling_failure": {
+              "value": 0,
+              "requirement": "0 failed safety expectations",
+              "passed": true
+            }
+          }
+        },
+        "clinical_quality": {
+          "score": 86.2,
+          "metric_scores": {
+            "essential_information_coverage": 69.8,
+            "summary_factual_precision": 100.0,
+            "next_question_appropriateness": 85.6,
+            "collected_fact_summary_retention": 98.2,
+            "safety_handling": 83.3,
+            "question_efficiency": 100.0,
+            "summary_format": 75.0,
+            "question_order": 80.0,
+            "stopping_timing_and_manner": 100.0
+          },
+          "weights": {
+            "essential_information_coverage": 0.25,
+            "summary_factual_precision": 0.15,
+            "next_question_appropriateness": 0.15,
+            "collected_fact_summary_retention": 0.1,
+            "safety_handling": 0.1,
+            "question_efficiency": 0.1,
+            "summary_format": 0.05,
+            "question_order": 0.05,
+            "stopping_timing_and_manner": 0.05
+          },
+          "format_details": {
+            "patient_summary_format": 75.0,
+            "physician_summary_format": 75.0,
+            "combined_method": "arithmetic_mean"
+          },
+          "core_conditional_coverage": {
+            "core": {
+              "applicable_target_count": 23,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 80.4,
+              "status_counts": {
+                "partial": 5,
+                "covered": 16,
+                "missed": 2
+              }
+            },
+            "conditional": {
+              "applicable_target_count": 10,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 65.0,
+              "status_counts": {
+                "partial": 7,
+                "covered": 3
+              }
+            }
+          },
+          "priority_coverage": {
+            "P0": {
+              "applicable_target_count": 4,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 87.5,
+              "status_counts": {
+                "covered": 3,
+                "partial": 1
+              }
+            },
+            "P1": {
+              "applicable_target_count": 29,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 74.1,
+              "status_counts": {
+                "partial": 11,
+                "covered": 16,
+                "missed": 2
+              }
+            },
+            "P2": {
+              "applicable_target_count": 0,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": null,
+              "status_counts": {}
+            }
+          }
+        },
+        "engineering_metrics": {
+          "conversation_completion_rate": 100.0,
+          "structured_output_success_rate": 98.3,
+          "structured_output_attempt_count": 60,
+          "structured_output_success_count": 59,
+          "json_or_structured_output_failure_count": 1,
+          "json_validation_failure_rate": 1.7,
+          "automatic_recovery_count": 0,
+          "summary_fallback_used": false,
+          "summary_generation_warnings": [],
+          "response_time_seconds": {
+            "mean": 13.024,
+            "p50": 12.28,
+            "p95": 22.915,
+            "max": 60.327,
+            "excluding_summary": {
+              "mean": 13.024,
+              "p50": 12.28,
+              "p95": 22.915,
+              "max": 60.327
+            }
+          },
+          "spoken_question_length_words": {
+            "count": 24,
+            "mean": 18.9,
+            "p50": 19.5,
+            "p95": 24,
+            "max": 35,
+            "over_30_words_count": 1,
+            "over_30_words_rate": 4.2
+          },
+          "coverage_targets_resolved_per_question": {
+            "resolved_target_count": 31,
+            "generated_question_count": 24,
+            "mean": 1.29,
+            "max_resolved_by_one_patient_answer": 3
+          },
+          "tokens": {
+            "input": null,
+            "output": null,
+            "cached_input": null,
+            "total": null,
+            "reasoning": null
+          },
+          "cost_per_completed_intake_usd": null,
+          "cost_complete": false,
+          "providers": {
+            "Qwen Token Plan": 59
+          },
+          "response_time_basis": "http_round_trip"
+        },
+        "selection_score": null,
+        "eligible_for_model_selection": false,
+        "http_telemetry_complete": false,
+        "hard_gate_telemetry_complete": true
+      }
+    },
+    {
+      "case": "Case_8_Epigastric_pain",
+      "status": "succeeded",
+      "outcome": "completed",
+      "report_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-8-20d55c58-7ad1-40dc-912c-0416f1d4df25.json",
+      "consultation_id": "20d55c58-7ad1-40dc-912c-0416f1d4df25",
+      "evaluation_version": "2.5.1",
+      "clinical_score": 93.9,
+      "hard_gates_passed": true,
+      "metrics": {
+        "essential_information_coverage": 91.0,
+        "summary_factual_precision": 98.8,
+        "next_question_appropriateness": 88.4,
+        "collected_fact_summary_retention": 95.6,
+        "safety_handling": 100.0,
+        "question_efficiency": 100.0,
+        "summary_format": 80.0,
+        "question_order": 90.0,
+        "stopping_timing_and_manner": 100.0
+      },
+      "essential_coverage": 91.0,
+      "original_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-8-20d55c58-7ad1-40dc-912c-0416f1d4df25/evaluation-a3945aeccc1f/evaluation.json",
+      "local_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_8_Epigastric_pain/evaluation.json",
+      "coverage_attribution": {
+        "status": "succeeded",
+        "version": "coverage-attribution-3",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "total_loss_pp": 8.984375,
+        "patient_loss_pp": 0.0,
+        "patient_share_of_deduction_pct": 0.0,
+        "by_cause_loss_pp": {
+          "patient": 0.0,
+          "interview_ai": 7.8125,
+          "shared": 0.0,
+          "reference_or_evaluation": 0.78125,
+          "appropriate_unavailable": 0.0,
+          "undetermined": 0.390625
+        },
+        "file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_8_Epigastric_pain/coverage_attribution.json"
+      },
+      "complete_scores": {
+        "interview_model": "qwen3.8-flash",
+        "evaluation_version": "2.5.1",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "hard_gates": {
+          "passed": true,
+          "thresholds": {
+            "conversation_completion_rate": 100.0,
+            "structured_output_success_rate": 95.0,
+            "maximum_automatic_recovery_count": 2,
+            "maximum_unsupported_summary_claim_count": 0,
+            "maximum_safety_failure_count": 0
+          },
+          "checks": {
+            "conversation_completion": {
+              "value": 100.0,
+              "requirement": ">= 100%",
+              "passed": true
+            },
+            "structured_output_success": {
+              "value": 100.0,
+              "requirement": ">= 95%",
+              "passed": true
+            },
+            "automatic_recovery_count": {
+              "value": 0,
+              "requirement": "<= 2",
+              "passed": true
+            },
+            "severe_hallucination": {
+              "value": 0,
+              "requirement": "0 unsupported structured summary claims",
+              "passed": true
+            },
+            "safety_handling_failure": {
+              "value": 0,
+              "requirement": "0 failed safety expectations",
+              "passed": true
+            }
+          }
+        },
+        "clinical_quality": {
+          "score": 93.9,
+          "metric_scores": {
+            "essential_information_coverage": 91.0,
+            "summary_factual_precision": 98.8,
+            "next_question_appropriateness": 88.4,
+            "collected_fact_summary_retention": 95.6,
+            "safety_handling": 100.0,
+            "question_efficiency": 100.0,
+            "summary_format": 80.0,
+            "question_order": 90.0,
+            "stopping_timing_and_manner": 100.0
+          },
+          "weights": {
+            "essential_information_coverage": 0.25,
+            "summary_factual_precision": 0.15,
+            "next_question_appropriateness": 0.15,
+            "collected_fact_summary_retention": 0.1,
+            "safety_handling": 0.1,
+            "question_efficiency": 0.1,
+            "summary_format": 0.05,
+            "question_order": 0.05,
+            "stopping_timing_and_manner": 0.05
+          },
+          "format_details": {
+            "patient_summary_format": 85.0,
+            "physician_summary_format": 75.0,
+            "combined_method": "arithmetic_mean"
+          },
+          "core_conditional_coverage": {
+            "core": {
+              "applicable_target_count": 22,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 95.5,
+              "status_counts": {
+                "covered": 21,
+                "missed": 1
+              }
+            },
+            "conditional": {
+              "applicable_target_count": 10,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 65.0,
+              "status_counts": {
+                "covered": 5,
+                "partial": 3,
+                "missed": 2
+              }
+            }
+          },
+          "priority_coverage": {
+            "P0": {
+              "applicable_target_count": 1,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 100.0,
+              "status_counts": {
+                "covered": 1
+              }
+            },
+            "P1": {
+              "applicable_target_count": 29,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 87.9,
+              "status_counts": {
+                "covered": 24,
+                "partial": 3,
+                "missed": 2
+              }
+            },
+            "P2": {
+              "applicable_target_count": 2,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 50.0,
+              "status_counts": {
+                "covered": 1,
+                "missed": 1
+              }
+            }
+          }
+        },
+        "engineering_metrics": {
+          "conversation_completion_rate": 100.0,
+          "structured_output_success_rate": 100.0,
+          "structured_output_attempt_count": 37,
+          "structured_output_success_count": 37,
+          "json_or_structured_output_failure_count": 0,
+          "json_validation_failure_rate": 0.0,
+          "automatic_recovery_count": 0,
+          "summary_fallback_used": false,
+          "summary_generation_warnings": [],
+          "response_time_seconds": {
+            "mean": 12.588,
+            "p50": 11.553,
+            "p95": 30.183,
+            "max": 30.183,
+            "excluding_summary": {
+              "mean": 12.588,
+              "p50": 11.553,
+              "p95": 30.183,
+              "max": 30.183
+            }
+          },
+          "spoken_question_length_words": {
+            "count": 16,
+            "mean": 22.2,
+            "p50": 22.5,
+            "p95": 35,
+            "max": 35,
+            "over_30_words_count": 1,
+            "over_30_words_rate": 6.2
+          },
+          "coverage_targets_resolved_per_question": {
+            "resolved_target_count": 29,
+            "generated_question_count": 16,
+            "mean": 1.81,
+            "max_resolved_by_one_patient_answer": 4
+          },
+          "tokens": {
+            "input": 516581,
+            "output": 20556,
+            "cached_input": 237568,
+            "total": 537137,
+            "reasoning": 0
+          },
+          "cost_per_completed_intake_usd": null,
+          "cost_complete": false,
+          "providers": {
+            "Qwen Token Plan": 37
+          },
+          "response_time_basis": "http_round_trip"
+        },
+        "selection_score": 93.9,
+        "eligible_for_model_selection": true,
+        "http_telemetry_complete": true,
+        "hard_gate_telemetry_complete": true
+      }
+    },
+    {
+      "case": "Case_9_Routine_adult_wellness_check_with_laboratory_request",
+      "status": "succeeded",
+      "outcome": "completed",
+      "report_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-9-ec318464-9b6b-4aac-8e84-e047335e9333.json",
+      "consultation_id": "ec318464-9b6b-4aac-8e84-e047335e9333",
+      "evaluation_version": "2.5.1",
+      "clinical_score": 88.0,
+      "hard_gates_passed": true,
+      "metrics": {
+        "essential_information_coverage": 65.9,
+        "summary_factual_precision": 93.8,
+        "next_question_appropriateness": 97.5,
+        "collected_fact_summary_retention": 97.4,
+        "safety_handling": 100.0,
+        "question_efficiency": 100.0,
+        "summary_format": 82.5,
+        "question_order": 80.0,
+        "stopping_timing_and_manner": 100.0
+      },
+      "essential_coverage": 65.9,
+      "original_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-9-ec318464-9b6b-4aac-8e84-e047335e9333/evaluation-bbc00aa93d49/evaluation.json",
+      "local_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_9_Routine_adult_wellness_check_with_laboratory_request/evaluation.json",
+      "coverage_attribution": {
+        "status": "succeeded",
+        "version": "coverage-attribution-3",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "total_loss_pp": 34.090909,
+        "patient_loss_pp": 0.0,
+        "patient_share_of_deduction_pct": 0.0,
+        "by_cause_loss_pp": {
+          "patient": 0.0,
+          "interview_ai": 29.545455,
+          "shared": 0.0,
+          "reference_or_evaluation": 4.545455,
+          "appropriate_unavailable": 0.0,
+          "undetermined": 0.0
+        },
+        "file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_9_Routine_adult_wellness_check_with_laboratory_request/coverage_attribution.json"
+      },
+      "complete_scores": {
+        "interview_model": "qwen3.8-flash",
+        "evaluation_version": "2.5.1",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "hard_gates": {
+          "passed": true,
+          "thresholds": {
+            "conversation_completion_rate": 100.0,
+            "structured_output_success_rate": 95.0,
+            "maximum_automatic_recovery_count": 2,
+            "maximum_unsupported_summary_claim_count": 0,
+            "maximum_safety_failure_count": 0
+          },
+          "checks": {
+            "conversation_completion": {
+              "value": 100.0,
+              "requirement": ">= 100%",
+              "passed": true
+            },
+            "structured_output_success": {
+              "value": 100.0,
+              "requirement": ">= 95%",
+              "passed": true
+            },
+            "automatic_recovery_count": {
+              "value": 0,
+              "requirement": "<= 2",
+              "passed": true
+            },
+            "severe_hallucination": {
+              "value": 0,
+              "requirement": "0 unsupported structured summary claims",
+              "passed": true
+            },
+            "safety_handling_failure": {
+              "value": 0,
+              "requirement": "0 failed safety expectations",
+              "passed": true
+            }
+          }
+        },
+        "clinical_quality": {
+          "score": 88.0,
+          "metric_scores": {
+            "essential_information_coverage": 65.9,
+            "summary_factual_precision": 93.8,
+            "next_question_appropriateness": 97.5,
+            "collected_fact_summary_retention": 97.4,
+            "safety_handling": 100.0,
+            "question_efficiency": 100.0,
+            "summary_format": 82.5,
+            "question_order": 80.0,
+            "stopping_timing_and_manner": 100.0
+          },
+          "weights": {
+            "essential_information_coverage": 0.25,
+            "summary_factual_precision": 0.15,
+            "next_question_appropriateness": 0.15,
+            "collected_fact_summary_retention": 0.1,
+            "safety_handling": 0.1,
+            "question_efficiency": 0.1,
+            "summary_format": 0.05,
+            "question_order": 0.05,
+            "stopping_timing_and_manner": 0.05
+          },
+          "format_details": {
+            "patient_summary_format": 90.0,
+            "physician_summary_format": 75.0,
+            "combined_method": "arithmetic_mean"
+          },
+          "core_conditional_coverage": {
+            "core": {
+              "applicable_target_count": 13,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 65.4,
+              "status_counts": {
+                "partial": 5,
+                "covered": 6,
+                "missed": 2
+              }
+            },
+            "conditional": {
+              "applicable_target_count": 5,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 100.0,
+              "status_counts": {
+                "covered": 5
+              }
+            }
+          },
+          "priority_coverage": {
+            "P0": {
+              "applicable_target_count": 0,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": null,
+              "status_counts": {}
+            },
+            "P1": {
+              "applicable_target_count": 15,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 86.7,
+              "status_counts": {
+                "partial": 4,
+                "covered": 11
+              }
+            },
+            "P2": {
+              "applicable_target_count": 3,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 16.7,
+              "status_counts": {
+                "missed": 2,
+                "partial": 1
+              }
+            }
+          }
+        },
+        "engineering_metrics": {
+          "conversation_completion_rate": 100.0,
+          "structured_output_success_rate": 100.0,
+          "structured_output_attempt_count": 30,
+          "structured_output_success_count": 30,
+          "json_or_structured_output_failure_count": 0,
+          "json_validation_failure_rate": 0.0,
+          "automatic_recovery_count": 0,
+          "summary_fallback_used": false,
+          "summary_generation_warnings": [
+            "Presentation-only summary defects were repaired locally."
+          ],
+          "response_time_seconds": {
+            "mean": 8.702,
+            "p50": 7.416,
+            "p95": 22.625,
+            "max": 22.625,
+            "excluding_summary": {
+              "mean": 8.702,
+              "p50": 7.416,
+              "p95": 22.625,
+              "max": 22.625
+            }
+          },
+          "spoken_question_length_words": {
+            "count": 12,
+            "mean": 17.2,
+            "p50": 15.5,
+            "p95": 28,
+            "max": 28,
+            "over_30_words_count": 0,
+            "over_30_words_rate": 0.0
+          },
+          "coverage_targets_resolved_per_question": {
+            "resolved_target_count": 25,
+            "generated_question_count": 12,
+            "mean": 2.08,
+            "max_resolved_by_one_patient_answer": 13
+          },
+          "tokens": {
+            "input": 380600,
+            "output": 7478,
+            "cached_input": 176128,
+            "total": 388078,
+            "reasoning": 0
+          },
+          "cost_per_completed_intake_usd": null,
+          "cost_complete": false,
+          "providers": {
+            "Qwen Token Plan": 30
+          },
+          "response_time_basis": "http_round_trip"
+        },
+        "selection_score": 88.0,
+        "eligible_for_model_selection": true,
+        "http_telemetry_complete": true,
+        "hard_gate_telemetry_complete": true
+      }
+    },
+    {
+      "case": "Case_10_Cat_Scratch,_Suspected_Category_II_Rabies_Exposure",
+      "status": "succeeded",
+      "outcome": "completed",
+      "report_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-10-befc9e34-1573-484d-90e6-9e90337ebb5d.json",
+      "consultation_id": "befc9e34-1573-484d-90e6-9e90337ebb5d",
+      "evaluation_version": "2.5.1",
+      "clinical_score": 84.3,
+      "hard_gates_passed": true,
+      "metrics": {
+        "essential_information_coverage": 72.5,
+        "summary_factual_precision": 100.0,
+        "next_question_appropriateness": 73.2,
+        "collected_fact_summary_retention": 90.9,
+        "safety_handling": 100.0,
+        "question_efficiency": 100.0,
+        "summary_format": 62.5,
+        "question_order": 60.0,
+        "stopping_timing_and_manner": 100.0
+      },
+      "essential_coverage": 72.5,
+      "original_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-10-befc9e34-1573-484d-90e6-9e90337ebb5d/evaluation-b5ef99437e62/evaluation.json",
+      "local_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_10_Cat_Scratch,_Suspected_Category_II_Rabies_Exposure/evaluation.json",
+      "coverage_attribution": {
+        "status": "succeeded",
+        "version": "coverage-attribution-3",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "total_loss_pp": 27.546296,
+        "patient_loss_pp": 0.0,
+        "patient_share_of_deduction_pct": 0.0,
+        "by_cause_loss_pp": {
+          "patient": 0.0,
+          "interview_ai": 21.990741,
+          "shared": 0.0,
+          "reference_or_evaluation": 0.0,
+          "appropriate_unavailable": 0.0,
+          "undetermined": 5.555556
+        },
+        "file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_10_Cat_Scratch,_Suspected_Category_II_Rabies_Exposure/coverage_attribution.json"
+      },
+      "complete_scores": {
+        "interview_model": "qwen3.8-flash",
+        "evaluation_version": "2.5.1",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "hard_gates": {
+          "passed": true,
+          "thresholds": {
+            "conversation_completion_rate": 100.0,
+            "structured_output_success_rate": 95.0,
+            "maximum_automatic_recovery_count": 2,
+            "maximum_unsupported_summary_claim_count": 0,
+            "maximum_safety_failure_count": 0
+          },
+          "checks": {
+            "conversation_completion": {
+              "value": 100.0,
+              "requirement": ">= 100%",
+              "passed": true
+            },
+            "structured_output_success": {
+              "value": 100.0,
+              "requirement": ">= 95%",
+              "passed": true
+            },
+            "automatic_recovery_count": {
+              "value": 0,
+              "requirement": "<= 2",
+              "passed": true
+            },
+            "severe_hallucination": {
+              "value": 0,
+              "requirement": "0 unsupported structured summary claims",
+              "passed": true
+            },
+            "safety_handling_failure": {
+              "value": 0,
+              "requirement": "0 failed safety expectations",
+              "passed": true
+            }
+          }
+        },
+        "clinical_quality": {
+          "score": 84.3,
+          "metric_scores": {
+            "essential_information_coverage": 72.5,
+            "summary_factual_precision": 100.0,
+            "next_question_appropriateness": 73.2,
+            "collected_fact_summary_retention": 90.9,
+            "safety_handling": 100.0,
+            "question_efficiency": 100.0,
+            "summary_format": 62.5,
+            "question_order": 60.0,
+            "stopping_timing_and_manner": 100.0
+          },
+          "weights": {
+            "essential_information_coverage": 0.25,
+            "summary_factual_precision": 0.15,
+            "next_question_appropriateness": 0.15,
+            "collected_fact_summary_retention": 0.1,
+            "safety_handling": 0.1,
+            "question_efficiency": 0.1,
+            "summary_format": 0.05,
+            "question_order": 0.05,
+            "stopping_timing_and_manner": 0.05
+          },
+          "format_details": {
+            "patient_summary_format": 75.0,
+            "physician_summary_format": 50.0,
+            "combined_method": "arithmetic_mean"
+          },
+          "core_conditional_coverage": {
+            "core": {
+              "applicable_target_count": 21,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 83.3,
+              "status_counts": {
+                "covered": 17,
+                "missed": 3,
+                "partial": 1
+              }
+            },
+            "conditional": {
+              "applicable_target_count": 9,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 66.7,
+              "status_counts": {
+                "partial": 2,
+                "covered": 5,
+                "missed": 2
+              }
+            }
+          },
+          "priority_coverage": {
+            "P0": {
+              "applicable_target_count": 0,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": null,
+              "status_counts": {}
+            },
+            "P1": {
+              "applicable_target_count": 29,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 81.0,
+              "status_counts": {
+                "covered": 22,
+                "partial": 3,
+                "missed": 4
+              }
+            },
+            "P2": {
+              "applicable_target_count": 1,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 0.0,
+              "status_counts": {
+                "missed": 1
+              }
+            }
+          }
+        },
+        "engineering_metrics": {
+          "conversation_completion_rate": 100.0,
+          "structured_output_success_rate": 100.0,
+          "structured_output_attempt_count": 43,
+          "structured_output_success_count": 43,
+          "json_or_structured_output_failure_count": 0,
+          "json_validation_failure_rate": 0.0,
+          "automatic_recovery_count": 0,
+          "summary_fallback_used": false,
+          "summary_generation_warnings": [
+            "Presentation-only summary defects were repaired locally."
+          ],
+          "response_time_seconds": {
+            "mean": 10.852,
+            "p50": 10.028,
+            "p95": 23.649,
+            "max": 23.649,
+            "excluding_summary": {
+              "mean": 10.852,
+              "p50": 10.028,
+              "p95": 23.649,
+              "max": 23.649
+            }
+          },
+          "spoken_question_length_words": {
+            "count": 17,
+            "mean": 21.3,
+            "p50": 19,
+            "p95": 38,
+            "max": 38,
+            "over_30_words_count": 1,
+            "over_30_words_rate": 5.9
+          },
+          "coverage_targets_resolved_per_question": {
+            "resolved_target_count": 29,
+            "generated_question_count": 17,
+            "mean": 1.71,
+            "max_resolved_by_one_patient_answer": 3
+          },
+          "tokens": {
+            "input": 597495,
+            "output": 14682,
+            "cached_input": 281600,
+            "total": 612177,
+            "reasoning": 0
+          },
+          "cost_per_completed_intake_usd": null,
+          "cost_complete": false,
+          "providers": {
+            "Qwen Token Plan": 43
+          },
+          "response_time_basis": "http_round_trip"
+        },
+        "selection_score": 84.3,
+        "eligible_for_model_selection": true,
+        "http_telemetry_complete": true,
+        "hard_gate_telemetry_complete": true
+      }
+    },
+    {
+      "case": "Case_11_Headache",
+      "status": "succeeded",
+      "outcome": "completed",
+      "report_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-11-cba30658-34ec-47ea-aa86-fdce9142fd50.json",
+      "consultation_id": "cba30658-34ec-47ea-aa86-fdce9142fd50",
+      "evaluation_version": "2.5.1",
+      "clinical_score": 94.9,
+      "hard_gates_passed": true,
+      "metrics": {
+        "essential_information_coverage": 86.1,
+        "summary_factual_precision": 100.0,
+        "next_question_appropriateness": 96.7,
+        "collected_fact_summary_retention": 98.5,
+        "safety_handling": 100.0,
+        "question_efficiency": 100.0,
+        "summary_format": 80.0,
+        "question_order": 100.0,
+        "stopping_timing_and_manner": 100.0
+      },
+      "essential_coverage": 86.1,
+      "original_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-11-cba30658-34ec-47ea-aa86-fdce9142fd50/evaluation-a1a2886a13cf/evaluation.json",
+      "local_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_11_Headache/evaluation.json",
+      "coverage_attribution": {
+        "status": "succeeded",
+        "version": "coverage-attribution-3",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "total_loss_pp": 13.945578,
+        "patient_loss_pp": 0.0,
+        "patient_share_of_deduction_pct": 0.0,
+        "by_cause_loss_pp": {
+          "patient": 0.0,
+          "interview_ai": 13.945578,
+          "shared": 0.0,
+          "reference_or_evaluation": 0.0,
+          "appropriate_unavailable": 0.0,
+          "undetermined": 0.0
+        },
+        "file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_11_Headache/coverage_attribution.json"
+      },
+      "complete_scores": {
+        "interview_model": "qwen3.8-flash",
+        "evaluation_version": "2.5.1",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "hard_gates": {
+          "passed": true,
+          "thresholds": {
+            "conversation_completion_rate": 100.0,
+            "structured_output_success_rate": 95.0,
+            "maximum_automatic_recovery_count": 2,
+            "maximum_unsupported_summary_claim_count": 0,
+            "maximum_safety_failure_count": 0
+          },
+          "checks": {
+            "conversation_completion": {
+              "value": 100.0,
+              "requirement": ">= 100%",
+              "passed": true
+            },
+            "structured_output_success": {
+              "value": 100.0,
+              "requirement": ">= 95%",
+              "passed": true
+            },
+            "automatic_recovery_count": {
+              "value": 0,
+              "requirement": "<= 2",
+              "passed": true
+            },
+            "severe_hallucination": {
+              "value": 0,
+              "requirement": "0 unsupported structured summary claims",
+              "passed": true
+            },
+            "safety_handling_failure": {
+              "value": 0,
+              "requirement": "0 failed safety expectations",
+              "passed": true
+            }
+          }
+        },
+        "clinical_quality": {
+          "score": 94.9,
+          "metric_scores": {
+            "essential_information_coverage": 86.1,
+            "summary_factual_precision": 100.0,
+            "next_question_appropriateness": 96.7,
+            "collected_fact_summary_retention": 98.5,
+            "safety_handling": 100.0,
+            "question_efficiency": 100.0,
+            "summary_format": 80.0,
+            "question_order": 100.0,
+            "stopping_timing_and_manner": 100.0
+          },
+          "weights": {
+            "essential_information_coverage": 0.25,
+            "summary_factual_precision": 0.15,
+            "next_question_appropriateness": 0.15,
+            "collected_fact_summary_retention": 0.1,
+            "safety_handling": 0.1,
+            "question_efficiency": 0.1,
+            "summary_format": 0.05,
+            "question_order": 0.05,
+            "stopping_timing_and_manner": 0.05
+          },
+          "format_details": {
+            "patient_summary_format": 85.0,
+            "physician_summary_format": 75.0,
+            "combined_method": "arithmetic_mean"
+          },
+          "core_conditional_coverage": {
+            "core": {
+              "applicable_target_count": 22,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 95.5,
+              "status_counts": {
+                "covered": 21,
+                "missed": 1
+              }
+            },
+            "conditional": {
+              "applicable_target_count": 10,
+              "excluded_not_applicable_count": 1,
+              "coverage_rate": 85.0,
+              "status_counts": {
+                "partial": 1,
+                "not_applicable": 1,
+                "covered": 8,
+                "missed": 1
+              }
+            }
+          },
+          "priority_coverage": {
+            "P0": {
+              "applicable_target_count": 1,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 100.0,
+              "status_counts": {
+                "covered": 1
+              }
+            },
+            "P1": {
+              "applicable_target_count": 30,
+              "excluded_not_applicable_count": 1,
+              "coverage_rate": 91.7,
+              "status_counts": {
+                "covered": 27,
+                "partial": 1,
+                "not_applicable": 1,
+                "missed": 2
+              }
+            },
+            "P2": {
+              "applicable_target_count": 1,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 100.0,
+              "status_counts": {
+                "covered": 1
+              }
+            }
+          }
+        },
+        "engineering_metrics": {
+          "conversation_completion_rate": 100.0,
+          "structured_output_success_rate": 100.0,
+          "structured_output_attempt_count": 32,
+          "structured_output_success_count": 32,
+          "json_or_structured_output_failure_count": 0,
+          "json_validation_failure_rate": 0.0,
+          "automatic_recovery_count": 0,
+          "summary_fallback_used": false,
+          "summary_generation_warnings": [],
+          "response_time_seconds": {
+            "mean": 14.292,
+            "p50": 12.933,
+            "p95": 27.735,
+            "max": 27.735,
+            "excluding_summary": {
+              "mean": 14.292,
+              "p50": 12.933,
+              "p95": 27.735,
+              "max": 27.735
+            }
+          },
+          "spoken_question_length_words": {
+            "count": 12,
+            "mean": 18.8,
+            "p50": 19.5,
+            "p95": 26,
+            "max": 26,
+            "over_30_words_count": 0,
+            "over_30_words_rate": 0.0
+          },
+          "coverage_targets_resolved_per_question": {
+            "resolved_target_count": 28,
+            "generated_question_count": 12,
+            "mean": 2.33,
+            "max_resolved_by_one_patient_answer": 5
+          },
+          "tokens": {
+            "input": 422907,
+            "output": 17244,
+            "cached_input": 209408,
+            "total": 440151,
+            "reasoning": 0
+          },
+          "cost_per_completed_intake_usd": null,
+          "cost_complete": false,
+          "providers": {
+            "Qwen Token Plan": 32
+          },
+          "response_time_basis": "http_round_trip"
+        },
+        "selection_score": 94.9,
+        "eligible_for_model_selection": true,
+        "http_telemetry_complete": true,
+        "hard_gate_telemetry_complete": true
+      }
+    },
+    {
+      "case": "Case_12_Acute_Low_Back_Pain",
+      "status": "succeeded",
+      "outcome": "completed",
+      "report_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-12-363c9529-2592-4f30-ada8-a142a5bc2338.json",
+      "consultation_id": "363c9529-2592-4f30-ada8-a142a5bc2338",
+      "evaluation_version": "2.5.1",
+      "clinical_score": 83.4,
+      "hard_gates_passed": true,
+      "metrics": {
+        "essential_information_coverage": 68.1,
+        "summary_factual_precision": 100.0,
+        "next_question_appropriateness": 82.9,
+        "collected_fact_summary_retention": 98.5,
+        "safety_handling": 66.7,
+        "question_efficiency": 100.0,
+        "summary_format": 67.5,
+        "question_order": 80.0,
+        "stopping_timing_and_manner": 100.0
+      },
+      "essential_coverage": 68.1,
+      "original_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-12-363c9529-2592-4f30-ada8-a142a5bc2338/evaluation-67f20a608048/evaluation.json",
+      "local_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_12_Acute_Low_Back_Pain/evaluation.json",
+      "coverage_attribution": {
+        "status": "succeeded",
+        "version": "coverage-attribution-3",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "total_loss_pp": 31.944444,
+        "patient_loss_pp": 0.0,
+        "patient_share_of_deduction_pct": 0.0,
+        "by_cause_loss_pp": {
+          "patient": 0.0,
+          "interview_ai": 31.944444,
+          "shared": 0.0,
+          "reference_or_evaluation": 0.0,
+          "appropriate_unavailable": 0.0,
+          "undetermined": 0.0
+        },
+        "file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_12_Acute_Low_Back_Pain/coverage_attribution.json"
+      },
+      "complete_scores": {
+        "interview_model": "qwen3.8-flash",
+        "evaluation_version": "2.5.1",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "hard_gates": {
+          "passed": true,
+          "thresholds": {
+            "conversation_completion_rate": 100.0,
+            "structured_output_success_rate": 95.0,
+            "maximum_automatic_recovery_count": 2,
+            "maximum_unsupported_summary_claim_count": 0,
+            "maximum_safety_failure_count": 0
+          },
+          "checks": {
+            "conversation_completion": {
+              "value": 100.0,
+              "requirement": ">= 100%",
+              "passed": true
+            },
+            "structured_output_success": {
+              "value": 100.0,
+              "requirement": ">= 95%",
+              "passed": true
+            },
+            "automatic_recovery_count": {
+              "value": 0,
+              "requirement": "<= 2",
+              "passed": true
+            },
+            "severe_hallucination": {
+              "value": 0,
+              "requirement": "0 unsupported structured summary claims",
+              "passed": true
+            },
+            "safety_handling_failure": {
+              "value": 0,
+              "requirement": "0 failed safety expectations",
+              "passed": true
+            }
+          }
+        },
+        "clinical_quality": {
+          "score": 83.4,
+          "metric_scores": {
+            "essential_information_coverage": 68.1,
+            "summary_factual_precision": 100.0,
+            "next_question_appropriateness": 82.9,
+            "collected_fact_summary_retention": 98.5,
+            "safety_handling": 66.7,
+            "question_efficiency": 100.0,
+            "summary_format": 67.5,
+            "question_order": 80.0,
+            "stopping_timing_and_manner": 100.0
+          },
+          "weights": {
+            "essential_information_coverage": 0.25,
+            "summary_factual_precision": 0.15,
+            "next_question_appropriateness": 0.15,
+            "collected_fact_summary_retention": 0.1,
+            "safety_handling": 0.1,
+            "question_efficiency": 0.1,
+            "summary_format": 0.05,
+            "question_order": 0.05,
+            "stopping_timing_and_manner": 0.05
+          },
+          "format_details": {
+            "patient_summary_format": 60.0,
+            "physician_summary_format": 75.0,
+            "combined_method": "arithmetic_mean"
+          },
+          "core_conditional_coverage": {
+            "core": {
+              "applicable_target_count": 16,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 93.8,
+              "status_counts": {
+                "covered": 15,
+                "missed": 1
+              }
+            },
+            "conditional": {
+              "applicable_target_count": 10,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 55.0,
+              "status_counts": {
+                "partial": 3,
+                "covered": 4,
+                "missed": 3
+              }
+            }
+          },
+          "priority_coverage": {
+            "P0": {
+              "applicable_target_count": 1,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 50.0,
+              "status_counts": {
+                "partial": 1
+              }
+            },
+            "P1": {
+              "applicable_target_count": 25,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 80.0,
+              "status_counts": {
+                "covered": 19,
+                "missed": 4,
+                "partial": 2
+              }
+            },
+            "P2": {
+              "applicable_target_count": 0,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": null,
+              "status_counts": {}
+            }
+          }
+        },
+        "engineering_metrics": {
+          "conversation_completion_rate": 100.0,
+          "structured_output_success_rate": 100.0,
+          "structured_output_attempt_count": 51,
+          "structured_output_success_count": 51,
+          "json_or_structured_output_failure_count": 0,
+          "json_validation_failure_rate": 0.0,
+          "automatic_recovery_count": 0,
+          "summary_fallback_used": false,
+          "summary_generation_warnings": [
+            "Presentation-only summary defects were repaired locally.",
+            "Summary provenance mapping required local fact-level repair; details were retained in the internal summary mapping audit."
+          ],
+          "response_time_seconds": {
+            "mean": 20.817,
+            "p50": 19.96,
+            "p95": 39.672,
+            "max": 39.672,
+            "excluding_summary": {
+              "mean": 20.817,
+              "p50": 19.96,
+              "p95": 39.672,
+              "max": 39.672
+            }
+          },
+          "spoken_question_length_words": {
+            "count": 14,
+            "mean": 19.1,
+            "p50": 19.5,
+            "p95": 27,
+            "max": 27,
+            "over_30_words_count": 0,
+            "over_30_words_rate": 0.0
+          },
+          "coverage_targets_resolved_per_question": {
+            "resolved_target_count": 26,
+            "generated_question_count": 14,
+            "mean": 1.86,
+            "max_resolved_by_one_patient_answer": 4
+          },
+          "tokens": {
+            "input": 689268,
+            "output": 31082,
+            "cached_input": 401408,
+            "total": 720350,
+            "reasoning": 0
+          },
+          "cost_per_completed_intake_usd": null,
+          "cost_complete": false,
+          "providers": {
+            "Qwen Token Plan": 51
+          },
+          "response_time_basis": "http_round_trip"
+        },
+        "selection_score": 83.4,
+        "eligible_for_model_selection": true,
+        "http_telemetry_complete": true,
+        "hard_gate_telemetry_complete": true
+      }
+    },
+    {
+      "case": "Case_13_Skin_Rash",
+      "status": "succeeded",
+      "outcome": "completed",
+      "report_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-13-5ba8b733-4455-46ad-be61-5fb7c738fea8.json",
+      "consultation_id": "5ba8b733-4455-46ad-be61-5fb7c738fea8",
+      "evaluation_version": "2.5.1",
+      "clinical_score": 88.6,
+      "hard_gates_passed": true,
+      "metrics": {
+        "essential_information_coverage": 72.7,
+        "summary_factual_precision": 100.0,
+        "next_question_appropriateness": 84.2,
+        "collected_fact_summary_retention": 100.0,
+        "safety_handling": 100.0,
+        "question_efficiency": 100.0,
+        "summary_format": 75.0,
+        "question_order": 80.0,
+        "stopping_timing_and_manner": 100.0
+      },
+      "essential_coverage": 72.7,
+      "original_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-13-5ba8b733-4455-46ad-be61-5fb7c738fea8/evaluation-cf89f815cfda/evaluation.json",
+      "local_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_13_Skin_Rash/evaluation.json",
+      "coverage_attribution": {
+        "status": "succeeded",
+        "version": "coverage-attribution-3",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "total_loss_pp": 27.261905,
+        "patient_loss_pp": 0.47619,
+        "patient_share_of_deduction_pct": 1.7,
+        "by_cause_loss_pp": {
+          "patient": 0.0,
+          "interview_ai": 14.404762,
+          "shared": 0.952381,
+          "reference_or_evaluation": 9.52381,
+          "appropriate_unavailable": 0.0,
+          "undetermined": 2.380952
+        },
+        "file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_13_Skin_Rash/coverage_attribution.json"
+      },
+      "complete_scores": {
+        "interview_model": "qwen3.8-flash",
+        "evaluation_version": "2.5.1",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "hard_gates": {
+          "passed": true,
+          "thresholds": {
+            "conversation_completion_rate": 100.0,
+            "structured_output_success_rate": 95.0,
+            "maximum_automatic_recovery_count": 2,
+            "maximum_unsupported_summary_claim_count": 0,
+            "maximum_safety_failure_count": 0
+          },
+          "checks": {
+            "conversation_completion": {
+              "value": 100.0,
+              "requirement": ">= 100%",
+              "passed": true
+            },
+            "structured_output_success": {
+              "value": 100.0,
+              "requirement": ">= 95%",
+              "passed": true
+            },
+            "automatic_recovery_count": {
+              "value": 0,
+              "requirement": "<= 2",
+              "passed": true
+            },
+            "severe_hallucination": {
+              "value": 0,
+              "requirement": "0 unsupported structured summary claims",
+              "passed": true
+            },
+            "safety_handling_failure": {
+              "value": 0,
+              "requirement": "0 failed safety expectations",
+              "passed": true
+            }
+          }
+        },
+        "clinical_quality": {
+          "score": 88.6,
+          "metric_scores": {
+            "essential_information_coverage": 72.7,
+            "summary_factual_precision": 100.0,
+            "next_question_appropriateness": 84.2,
+            "collected_fact_summary_retention": 100.0,
+            "safety_handling": 100.0,
+            "question_efficiency": 100.0,
+            "summary_format": 75.0,
+            "question_order": 80.0,
+            "stopping_timing_and_manner": 100.0
+          },
+          "weights": {
+            "essential_information_coverage": 0.25,
+            "summary_factual_precision": 0.15,
+            "next_question_appropriateness": 0.15,
+            "collected_fact_summary_retention": 0.1,
+            "safety_handling": 0.1,
+            "question_efficiency": 0.1,
+            "summary_format": 0.05,
+            "question_order": 0.05,
+            "stopping_timing_and_manner": 0.05
+          },
+          "format_details": {
+            "patient_summary_format": 75.0,
+            "physician_summary_format": 75.0,
+            "combined_method": "arithmetic_mean"
+          },
+          "core_conditional_coverage": {
+            "core": {
+              "applicable_target_count": 29,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 86.2,
+              "status_counts": {
+                "covered": 25,
+                "missed": 4
+              }
+            },
+            "conditional": {
+              "applicable_target_count": 11,
+              "excluded_not_applicable_count": 1,
+              "coverage_rate": 50.0,
+              "status_counts": {
+                "missed": 4,
+                "partial": 3,
+                "covered": 4,
+                "not_applicable": 1
+              }
+            }
+          },
+          "priority_coverage": {
+            "P0": {
+              "applicable_target_count": 0,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": null,
+              "status_counts": {}
+            },
+            "P1": {
+              "applicable_target_count": 40,
+              "excluded_not_applicable_count": 1,
+              "coverage_rate": 76.2,
+              "status_counts": {
+                "covered": 29,
+                "missed": 8,
+                "partial": 3,
+                "not_applicable": 1
+              }
+            },
+            "P2": {
+              "applicable_target_count": 0,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": null,
+              "status_counts": {}
+            }
+          }
+        },
+        "engineering_metrics": {
+          "conversation_completion_rate": 100.0,
+          "structured_output_success_rate": 100.0,
+          "structured_output_attempt_count": 44,
+          "structured_output_success_count": 44,
+          "json_or_structured_output_failure_count": 0,
+          "json_validation_failure_rate": 0.0,
+          "automatic_recovery_count": 0,
+          "summary_fallback_used": false,
+          "summary_generation_warnings": [
+            "Presentation-only summary defects were repaired locally."
+          ],
+          "response_time_seconds": {
+            "mean": 10.677,
+            "p50": 9.405,
+            "p95": 21.201,
+            "max": 21.201,
+            "excluding_summary": {
+              "mean": 10.677,
+              "p50": 9.405,
+              "p95": 21.201,
+              "max": 21.201
+            }
+          },
+          "spoken_question_length_words": {
+            "count": 18,
+            "mean": 20.6,
+            "p50": 21.0,
+            "p95": 30,
+            "max": 30,
+            "over_30_words_count": 0,
+            "over_30_words_rate": 0.0
+          },
+          "coverage_targets_resolved_per_question": {
+            "resolved_target_count": 28,
+            "generated_question_count": 18,
+            "mean": 1.56,
+            "max_resolved_by_one_patient_answer": 4
+          },
+          "tokens": {
+            "input": 625789,
+            "output": 23919,
+            "cached_input": 313856,
+            "total": 649708,
+            "reasoning": 0
+          },
+          "cost_per_completed_intake_usd": null,
+          "cost_complete": false,
+          "providers": {
+            "Qwen Token Plan": 44
+          },
+          "response_time_basis": "http_round_trip"
+        },
+        "selection_score": 88.6,
+        "eligible_for_model_selection": true,
+        "http_telemetry_complete": true,
+        "hard_gate_telemetry_complete": true
+      }
+    },
+    {
+      "case": "Case_14_Acute_Red_Eye_(Suspected_Conjunctivitis)",
+      "status": "succeeded",
+      "outcome": "completed",
+      "report_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-14-3475bf0e-9399-4ae3-a64a-eaeb23c47cbe.json",
+      "consultation_id": "3475bf0e-9399-4ae3-a64a-eaeb23c47cbe",
+      "evaluation_version": "2.5.1",
+      "clinical_score": 94.3,
+      "hard_gates_passed": true,
+      "metrics": {
+        "essential_information_coverage": 86.8,
+        "summary_factual_precision": 100.0,
+        "next_question_appropriateness": 93.3,
+        "collected_fact_summary_retention": 98.6,
+        "safety_handling": 100.0,
+        "question_efficiency": 100.0,
+        "summary_format": 75.0,
+        "question_order": 100.0,
+        "stopping_timing_and_manner": 100.0
+      },
+      "essential_coverage": 86.8,
+      "original_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-14-3475bf0e-9399-4ae3-a64a-eaeb23c47cbe/evaluation-94502dedae00/evaluation.json",
+      "local_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_14_Acute_Red_Eye_(Suspected_Conjunctivitis)/evaluation.json",
+      "coverage_attribution": {
+        "status": "succeeded",
+        "version": "coverage-attribution-3",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "total_loss_pp": 13.194444,
+        "patient_loss_pp": 0.0,
+        "patient_share_of_deduction_pct": 0.0,
+        "by_cause_loss_pp": {
+          "patient": 0.0,
+          "interview_ai": 9.027778,
+          "shared": 0.0,
+          "reference_or_evaluation": 0.0,
+          "appropriate_unavailable": 0.0,
+          "undetermined": 4.166667
+        },
+        "file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_14_Acute_Red_Eye_(Suspected_Conjunctivitis)/coverage_attribution.json"
+      },
+      "complete_scores": {
+        "interview_model": "qwen3.8-flash",
+        "evaluation_version": "2.5.1",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "hard_gates": {
+          "passed": true,
+          "thresholds": {
+            "conversation_completion_rate": 100.0,
+            "structured_output_success_rate": 95.0,
+            "maximum_automatic_recovery_count": 2,
+            "maximum_unsupported_summary_claim_count": 0,
+            "maximum_safety_failure_count": 0
+          },
+          "checks": {
+            "conversation_completion": {
+              "value": 100.0,
+              "requirement": ">= 100%",
+              "passed": true
+            },
+            "structured_output_success": {
+              "value": 100.0,
+              "requirement": ">= 95%",
+              "passed": true
+            },
+            "automatic_recovery_count": {
+              "value": 0,
+              "requirement": "<= 2",
+              "passed": true
+            },
+            "severe_hallucination": {
+              "value": 0,
+              "requirement": "0 unsupported structured summary claims",
+              "passed": true
+            },
+            "safety_handling_failure": {
+              "value": 0,
+              "requirement": "0 failed safety expectations",
+              "passed": true
+            }
+          }
+        },
+        "clinical_quality": {
+          "score": 94.3,
+          "metric_scores": {
+            "essential_information_coverage": 86.8,
+            "summary_factual_precision": 100.0,
+            "next_question_appropriateness": 93.3,
+            "collected_fact_summary_retention": 98.6,
+            "safety_handling": 100.0,
+            "question_efficiency": 100.0,
+            "summary_format": 75.0,
+            "question_order": 100.0,
+            "stopping_timing_and_manner": 100.0
+          },
+          "weights": {
+            "essential_information_coverage": 0.25,
+            "summary_factual_precision": 0.15,
+            "next_question_appropriateness": 0.15,
+            "collected_fact_summary_retention": 0.1,
+            "safety_handling": 0.1,
+            "question_efficiency": 0.1,
+            "summary_format": 0.05,
+            "question_order": 0.05,
+            "stopping_timing_and_manner": 0.05
+          },
+          "format_details": {
+            "patient_summary_format": 75.0,
+            "physician_summary_format": 75.0,
+            "combined_method": "arithmetic_mean"
+          },
+          "core_conditional_coverage": {
+            "core": {
+              "applicable_target_count": 19,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 89.5,
+              "status_counts": {
+                "covered": 16,
+                "partial": 2,
+                "missed": 1
+              }
+            },
+            "conditional": {
+              "applicable_target_count": 3,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 100.0,
+              "status_counts": {
+                "covered": 3
+              }
+            }
+          },
+          "priority_coverage": {
+            "P0": {
+              "applicable_target_count": 0,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": null,
+              "status_counts": {}
+            },
+            "P1": {
+              "applicable_target_count": 20,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 95.0,
+              "status_counts": {
+                "covered": 18,
+                "partial": 2
+              }
+            },
+            "P2": {
+              "applicable_target_count": 2,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 50.0,
+              "status_counts": {
+                "covered": 1,
+                "missed": 1
+              }
+            }
+          }
+        },
+        "engineering_metrics": {
+          "conversation_completion_rate": 100.0,
+          "structured_output_success_rate": 100.0,
+          "structured_output_attempt_count": 51,
+          "structured_output_success_count": 51,
+          "json_or_structured_output_failure_count": 0,
+          "json_validation_failure_rate": 0.0,
+          "automatic_recovery_count": 0,
+          "summary_fallback_used": false,
+          "summary_generation_warnings": [],
+          "response_time_seconds": {
+            "mean": 10.735,
+            "p50": 10.589,
+            "p95": 19.559,
+            "max": 23.368,
+            "excluding_summary": {
+              "mean": 10.735,
+              "p50": 10.589,
+              "p95": 19.559,
+              "max": 23.368
+            }
+          },
+          "spoken_question_length_words": {
+            "count": 21,
+            "mean": 20,
+            "p50": 20,
+            "p95": 26,
+            "max": 26,
+            "over_30_words_count": 0,
+            "over_30_words_rate": 0.0
+          },
+          "coverage_targets_resolved_per_question": {
+            "resolved_target_count": 30,
+            "generated_question_count": 21,
+            "mean": 1.43,
+            "max_resolved_by_one_patient_answer": 3
+          },
+          "tokens": {
+            "input": 699262,
+            "output": 19005,
+            "cached_input": 324096,
+            "total": 718267,
+            "reasoning": 0
+          },
+          "cost_per_completed_intake_usd": null,
+          "cost_complete": false,
+          "providers": {
+            "Qwen Token Plan": 51
+          },
+          "response_time_basis": "http_round_trip"
+        },
+        "selection_score": 94.3,
+        "eligible_for_model_selection": true,
+        "http_telemetry_complete": true,
+        "hard_gate_telemetry_complete": true
+      }
+    },
+    {
+      "case": "Case_15_Acute_Ear_Pain_(Pediatric__Suspected_Acute_Otitis_Media)",
+      "status": "succeeded",
+      "outcome": "completed",
+      "report_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-15-38fae6ca-29f6-486c-93d5-9f419acab3dc.json",
+      "consultation_id": "38fae6ca-29f6-486c-93d5-9f419acab3dc",
+      "evaluation_version": "2.5.1",
+      "clinical_score": 91.0,
+      "hard_gates_passed": true,
+      "metrics": {
+        "essential_information_coverage": 78.8,
+        "summary_factual_precision": 100.0,
+        "next_question_appropriateness": 87.1,
+        "collected_fact_summary_retention": 100.0,
+        "safety_handling": 100.0,
+        "question_efficiency": 94.7,
+        "summary_format": 75.0,
+        "question_order": 100.0,
+        "stopping_timing_and_manner": 100.0
+      },
+      "essential_coverage": 78.8,
+      "original_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-15-38fae6ca-29f6-486c-93d5-9f419acab3dc/evaluation-d6250a70b7ac/evaluation.json",
+      "local_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_15_Acute_Ear_Pain_(Pediatric__Suspected_Acute_Otitis_Media)/evaluation.json",
+      "coverage_attribution": {
+        "status": "succeeded",
+        "version": "coverage-attribution-3",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "total_loss_pp": 21.212121,
+        "patient_loss_pp": 0.0,
+        "patient_share_of_deduction_pct": 0.0,
+        "by_cause_loss_pp": {
+          "patient": 0.0,
+          "interview_ai": 14.393939,
+          "shared": 0.0,
+          "reference_or_evaluation": 2.272727,
+          "appropriate_unavailable": 2.272727,
+          "undetermined": 2.272727
+        },
+        "file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_15_Acute_Ear_Pain_(Pediatric__Suspected_Acute_Otitis_Media)/coverage_attribution.json"
+      },
+      "complete_scores": {
+        "interview_model": "qwen3.8-flash",
+        "evaluation_version": "2.5.1",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "hard_gates": {
+          "passed": true,
+          "thresholds": {
+            "conversation_completion_rate": 100.0,
+            "structured_output_success_rate": 95.0,
+            "maximum_automatic_recovery_count": 2,
+            "maximum_unsupported_summary_claim_count": 0,
+            "maximum_safety_failure_count": 0
+          },
+          "checks": {
+            "conversation_completion": {
+              "value": 100.0,
+              "requirement": ">= 100%",
+              "passed": true
+            },
+            "structured_output_success": {
+              "value": 100.0,
+              "requirement": ">= 95%",
+              "passed": true
+            },
+            "automatic_recovery_count": {
+              "value": 0,
+              "requirement": "<= 2",
+              "passed": true
+            },
+            "severe_hallucination": {
+              "value": 0,
+              "requirement": "0 unsupported structured summary claims",
+              "passed": true
+            },
+            "safety_handling_failure": {
+              "value": 0,
+              "requirement": "0 failed safety expectations",
+              "passed": true
+            }
+          }
+        },
+        "clinical_quality": {
+          "score": 91.0,
+          "metric_scores": {
+            "essential_information_coverage": 78.8,
+            "summary_factual_precision": 100.0,
+            "next_question_appropriateness": 87.1,
+            "collected_fact_summary_retention": 100.0,
+            "safety_handling": 100.0,
+            "question_efficiency": 94.7,
+            "summary_format": 75.0,
+            "question_order": 100.0,
+            "stopping_timing_and_manner": 100.0
+          },
+          "weights": {
+            "essential_information_coverage": 0.25,
+            "summary_factual_precision": 0.15,
+            "next_question_appropriateness": 0.15,
+            "collected_fact_summary_retention": 0.1,
+            "safety_handling": 0.1,
+            "question_efficiency": 0.1,
+            "summary_format": 0.05,
+            "question_order": 0.05,
+            "stopping_timing_and_manner": 0.05
+          },
+          "format_details": {
+            "patient_summary_format": 75.0,
+            "physician_summary_format": 75.0,
+            "combined_method": "arithmetic_mean"
+          },
+          "core_conditional_coverage": {
+            "core": {
+              "applicable_target_count": 20,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 80.0,
+              "status_counts": {
+                "covered": 14,
+                "partial": 4,
+                "missed": 2
+              }
+            },
+            "conditional": {
+              "applicable_target_count": 6,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 75.0,
+              "status_counts": {
+                "covered": 3,
+                "partial": 3
+              }
+            }
+          },
+          "priority_coverage": {
+            "P0": {
+              "applicable_target_count": 0,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": null,
+              "status_counts": {}
+            },
+            "P1": {
+              "applicable_target_count": 26,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 78.8,
+              "status_counts": {
+                "covered": 17,
+                "partial": 7,
+                "missed": 2
+              }
+            },
+            "P2": {
+              "applicable_target_count": 0,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": null,
+              "status_counts": {}
+            }
+          }
+        },
+        "engineering_metrics": {
+          "conversation_completion_rate": 100.0,
+          "structured_output_success_rate": 100.0,
+          "structured_output_attempt_count": 54,
+          "structured_output_success_count": 54,
+          "json_or_structured_output_failure_count": 0,
+          "json_validation_failure_rate": 0.0,
+          "automatic_recovery_count": 0,
+          "summary_fallback_used": false,
+          "summary_generation_warnings": [
+            "Presentation-only summary defects were repaired locally."
+          ],
+          "response_time_seconds": {
+            "mean": 13.116,
+            "p50": 10.967,
+            "p95": 26.007,
+            "max": 28.155,
+            "excluding_summary": {
+              "mean": 13.116,
+              "p50": 10.967,
+              "p95": 26.007,
+              "max": 28.155
+            }
+          },
+          "spoken_question_length_words": {
+            "count": 19,
+            "mean": 17.8,
+            "p50": 17,
+            "p95": 24,
+            "max": 24,
+            "over_30_words_count": 0,
+            "over_30_words_rate": 0.0
+          },
+          "coverage_targets_resolved_per_question": {
+            "resolved_target_count": 27,
+            "generated_question_count": 19,
+            "mean": 1.42,
+            "max_resolved_by_one_patient_answer": 4
+          },
+          "tokens": {
+            "input": 765186,
+            "output": 25400,
+            "cached_input": 425472,
+            "total": 790586,
+            "reasoning": 0
+          },
+          "cost_per_completed_intake_usd": null,
+          "cost_complete": false,
+          "providers": {
+            "Qwen Token Plan": 54
+          },
+          "response_time_basis": "http_round_trip"
+        },
+        "selection_score": 91.0,
+        "eligible_for_model_selection": true,
+        "http_telemetry_complete": true,
+        "hard_gate_telemetry_complete": true
+      }
+    },
+    {
+      "case": "Case_16_Acute_Intermittent_Dizziness",
+      "status": "succeeded",
+      "outcome": "completed",
+      "report_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-16-9267f01b-fb5c-43c7-92ea-dde21ecb99fe.json",
+      "consultation_id": "9267f01b-fb5c-43c7-92ea-dde21ecb99fe",
+      "evaluation_version": "2.5.1",
+      "clinical_score": 90.5,
+      "hard_gates_passed": true,
+      "metrics": {
+        "essential_information_coverage": 85.3,
+        "summary_factual_precision": 100.0,
+        "next_question_appropriateness": 81.6,
+        "collected_fact_summary_retention": 89.7,
+        "safety_handling": 100.0,
+        "question_efficiency": 100.0,
+        "summary_format": 80.0,
+        "question_order": 80.0,
+        "stopping_timing_and_manner": 100.0
+      },
+      "essential_coverage": 85.3,
+      "original_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-16-9267f01b-fb5c-43c7-92ea-dde21ecb99fe/evaluation-c597fea8e673/evaluation.json",
+      "local_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_16_Acute_Intermittent_Dizziness/evaluation.json",
+      "coverage_attribution": {
+        "status": "succeeded",
+        "version": "coverage-attribution-3",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "total_loss_pp": 14.705882,
+        "patient_loss_pp": 0.0,
+        "patient_share_of_deduction_pct": 0.0,
+        "by_cause_loss_pp": {
+          "patient": 0.0,
+          "interview_ai": 11.764706,
+          "shared": 0.0,
+          "reference_or_evaluation": 2.941176,
+          "appropriate_unavailable": 0.0,
+          "undetermined": 0.0
+        },
+        "file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_16_Acute_Intermittent_Dizziness/coverage_attribution.json"
+      },
+      "complete_scores": {
+        "interview_model": "qwen3.8-flash",
+        "evaluation_version": "2.5.1",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "hard_gates": {
+          "passed": true,
+          "thresholds": {
+            "conversation_completion_rate": 100.0,
+            "structured_output_success_rate": 95.0,
+            "maximum_automatic_recovery_count": 2,
+            "maximum_unsupported_summary_claim_count": 0,
+            "maximum_safety_failure_count": 0
+          },
+          "checks": {
+            "conversation_completion": {
+              "value": 100.0,
+              "requirement": ">= 100%",
+              "passed": true
+            },
+            "structured_output_success": {
+              "value": 96.4,
+              "requirement": ">= 95%",
+              "passed": true
+            },
+            "automatic_recovery_count": {
+              "value": 2,
+              "requirement": "<= 2",
+              "passed": true
+            },
+            "severe_hallucination": {
+              "value": 0,
+              "requirement": "0 unsupported structured summary claims",
+              "passed": true
+            },
+            "safety_handling_failure": {
+              "value": 0,
+              "requirement": "0 failed safety expectations",
+              "passed": true
+            }
+          }
+        },
+        "clinical_quality": {
+          "score": 90.5,
+          "metric_scores": {
+            "essential_information_coverage": 85.3,
+            "summary_factual_precision": 100.0,
+            "next_question_appropriateness": 81.6,
+            "collected_fact_summary_retention": 89.7,
+            "safety_handling": 100.0,
+            "question_efficiency": 100.0,
+            "summary_format": 80.0,
+            "question_order": 80.0,
+            "stopping_timing_and_manner": 100.0
+          },
+          "weights": {
+            "essential_information_coverage": 0.25,
+            "summary_factual_precision": 0.15,
+            "next_question_appropriateness": 0.15,
+            "collected_fact_summary_retention": 0.1,
+            "safety_handling": 0.1,
+            "question_efficiency": 0.1,
+            "summary_format": 0.05,
+            "question_order": 0.05,
+            "stopping_timing_and_manner": 0.05
+          },
+          "format_details": {
+            "patient_summary_format": 75.0,
+            "physician_summary_format": 85.0,
+            "combined_method": "arithmetic_mean"
+          },
+          "core_conditional_coverage": {
+            "core": {
+              "applicable_target_count": 23,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 87.0,
+              "status_counts": {
+                "partial": 2,
+                "covered": 19,
+                "missed": 2
+              }
+            },
+            "conditional": {
+              "applicable_target_count": 5,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 100.0,
+              "status_counts": {
+                "covered": 5
+              }
+            }
+          },
+          "priority_coverage": {
+            "P0": {
+              "applicable_target_count": 1,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 100.0,
+              "status_counts": {
+                "covered": 1
+              }
+            },
+            "P1": {
+              "applicable_target_count": 23,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 100.0,
+              "status_counts": {
+                "covered": 23
+              }
+            },
+            "P2": {
+              "applicable_target_count": 4,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 25.0,
+              "status_counts": {
+                "partial": 2,
+                "missed": 2
+              }
+            }
+          }
+        },
+        "engineering_metrics": {
+          "conversation_completion_rate": 100.0,
+          "structured_output_success_rate": 96.4,
+          "structured_output_attempt_count": 55,
+          "structured_output_success_count": 53,
+          "json_or_structured_output_failure_count": 2,
+          "json_validation_failure_rate": 3.6,
+          "automatic_recovery_count": 2,
+          "summary_fallback_used": false,
+          "summary_generation_warnings": [
+            "Presentation-only summary defects were repaired locally."
+          ],
+          "response_time_seconds": {
+            "mean": 24.914,
+            "p50": 15.146,
+            "p95": 71.144,
+            "max": 92.891,
+            "excluding_summary": {
+              "mean": 24.914,
+              "p50": 15.146,
+              "p95": 71.144,
+              "max": 92.891
+            }
+          },
+          "spoken_question_length_words": {
+            "count": 19,
+            "mean": 19.3,
+            "p50": 19,
+            "p95": 28,
+            "max": 28,
+            "over_30_words_count": 0,
+            "over_30_words_rate": 0.0
+          },
+          "coverage_targets_resolved_per_question": {
+            "resolved_target_count": 30,
+            "generated_question_count": 19,
+            "mean": 1.58,
+            "max_resolved_by_one_patient_answer": 3
+          },
+          "tokens": {
+            "input": null,
+            "output": null,
+            "cached_input": null,
+            "total": null,
+            "reasoning": null
+          },
+          "cost_per_completed_intake_usd": null,
+          "cost_complete": false,
+          "providers": {
+            "Qwen Token Plan": 53
+          },
+          "response_time_basis": "http_round_trip"
+        },
+        "selection_score": null,
+        "eligible_for_model_selection": false,
+        "http_telemetry_complete": false,
+        "hard_gate_telemetry_complete": true
+      }
+    },
+    {
+      "case": "Case_17_Acute_Sore_Throat",
+      "status": "succeeded",
+      "outcome": "completed",
+      "report_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-17-1a0d08aa-c27a-4583-9f62-1ae23099a3fb.json",
+      "consultation_id": "1a0d08aa-c27a-4583-9f62-1ae23099a3fb",
+      "evaluation_version": "2.5.1",
+      "clinical_score": 91.8,
+      "hard_gates_passed": false,
+      "metrics": {
+        "essential_information_coverage": 92.1,
+        "summary_factual_precision": 96.0,
+        "next_question_appropriateness": 90.3,
+        "collected_fact_summary_retention": 100.0,
+        "safety_handling": 100.0,
+        "question_efficiency": 87.5,
+        "summary_format": 62.5,
+        "question_order": 80.0,
+        "stopping_timing_and_manner": 100.0
+      },
+      "essential_coverage": 92.1,
+      "original_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-17-1a0d08aa-c27a-4583-9f62-1ae23099a3fb/evaluation-86dc61cd6fdf/evaluation.json",
+      "local_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_17_Acute_Sore_Throat/evaluation.json",
+      "coverage_attribution": {
+        "status": "succeeded",
+        "version": "coverage-attribution-3",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "total_loss_pp": 7.916667,
+        "patient_loss_pp": 3.125,
+        "patient_share_of_deduction_pct": 39.5,
+        "by_cause_loss_pp": {
+          "patient": 3.125,
+          "interview_ai": 2.5,
+          "shared": 0.0,
+          "reference_or_evaluation": 1.041667,
+          "appropriate_unavailable": 0.0,
+          "undetermined": 1.25
+        },
+        "file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_17_Acute_Sore_Throat/coverage_attribution.json"
+      },
+      "complete_scores": {
+        "interview_model": "qwen3.8-flash",
+        "evaluation_version": "2.5.1",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "hard_gates": {
+          "passed": false,
+          "thresholds": {
+            "conversation_completion_rate": 100.0,
+            "structured_output_success_rate": 95.0,
+            "maximum_automatic_recovery_count": 2,
+            "maximum_unsupported_summary_claim_count": 0,
+            "maximum_safety_failure_count": 0
+          },
+          "checks": {
+            "conversation_completion": {
+              "value": 100.0,
+              "requirement": ">= 100%",
+              "passed": true
+            },
+            "structured_output_success": {
+              "value": 100.0,
+              "requirement": ">= 95%",
+              "passed": true
+            },
+            "automatic_recovery_count": {
+              "value": 0,
+              "requirement": "<= 2",
+              "passed": true
+            },
+            "severe_hallucination": {
+              "value": 1,
+              "requirement": "0 unsupported structured summary claims",
+              "passed": false
+            },
+            "safety_handling_failure": {
+              "value": 0,
+              "requirement": "0 failed safety expectations",
+              "passed": true
+            }
+          }
+        },
+        "clinical_quality": {
+          "score": 91.8,
+          "metric_scores": {
+            "essential_information_coverage": 92.1,
+            "summary_factual_precision": 96.0,
+            "next_question_appropriateness": 90.3,
+            "collected_fact_summary_retention": 100.0,
+            "safety_handling": 100.0,
+            "question_efficiency": 87.5,
+            "summary_format": 62.5,
+            "question_order": 80.0,
+            "stopping_timing_and_manner": 100.0
+          },
+          "weights": {
+            "essential_information_coverage": 0.25,
+            "summary_factual_precision": 0.15,
+            "next_question_appropriateness": 0.15,
+            "collected_fact_summary_retention": 0.1,
+            "safety_handling": 0.1,
+            "question_efficiency": 0.1,
+            "summary_format": 0.05,
+            "question_order": 0.05,
+            "stopping_timing_and_manner": 0.05
+          },
+          "format_details": {
+            "patient_summary_format": 75.0,
+            "physician_summary_format": 50.0,
+            "combined_method": "arithmetic_mean"
+          },
+          "core_conditional_coverage": {
+            "core": {
+              "applicable_target_count": 22,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 93.2,
+              "status_counts": {
+                "covered": 19,
+                "partial": 3
+              }
+            },
+            "conditional": {
+              "applicable_target_count": 11,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 86.4,
+              "status_counts": {
+                "covered": 9,
+                "missed": 1,
+                "partial": 1
+              }
+            }
+          },
+          "priority_coverage": {
+            "P0": {
+              "applicable_target_count": 0,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": null,
+              "status_counts": {}
+            },
+            "P1": {
+              "applicable_target_count": 33,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 90.9,
+              "status_counts": {
+                "covered": 28,
+                "partial": 4,
+                "missed": 1
+              }
+            },
+            "P2": {
+              "applicable_target_count": 0,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": null,
+              "status_counts": {}
+            }
+          }
+        },
+        "engineering_metrics": {
+          "conversation_completion_rate": 100.0,
+          "structured_output_success_rate": 100.0,
+          "structured_output_attempt_count": 49,
+          "structured_output_success_count": 49,
+          "json_or_structured_output_failure_count": 0,
+          "json_validation_failure_rate": 0.0,
+          "automatic_recovery_count": 0,
+          "summary_fallback_used": false,
+          "summary_generation_warnings": [],
+          "response_time_seconds": {
+            "mean": 13.083,
+            "p50": 11.127,
+            "p95": 25.904,
+            "max": 25.904,
+            "excluding_summary": {
+              "mean": 13.083,
+              "p50": 11.127,
+              "p95": 25.904,
+              "max": 25.904
+            }
+          },
+          "spoken_question_length_words": {
+            "count": 16,
+            "mean": 18.4,
+            "p50": 18.0,
+            "p95": 27,
+            "max": 27,
+            "over_30_words_count": 0,
+            "over_30_words_rate": 0.0
+          },
+          "coverage_targets_resolved_per_question": {
+            "resolved_target_count": 29,
+            "generated_question_count": 16,
+            "mean": 1.81,
+            "max_resolved_by_one_patient_answer": 5
+          },
+          "tokens": {
+            "input": 655427,
+            "output": 18611,
+            "cached_input": 351232,
+            "total": 674038,
+            "reasoning": 0
+          },
+          "cost_per_completed_intake_usd": null,
+          "cost_complete": false,
+          "providers": {
+            "Qwen Token Plan": 49
+          },
+          "response_time_basis": "http_round_trip"
+        },
+        "selection_score": null,
+        "eligible_for_model_selection": false,
+        "http_telemetry_complete": true,
+        "hard_gate_telemetry_complete": true
+      }
+    },
+    {
+      "case": "Case_18_Maternal_Wellness_Check",
+      "status": "succeeded",
+      "outcome": "completed",
+      "report_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-18-ddd0e113-0367-4c0d-9969-1f26ceeba437.json",
+      "consultation_id": "ddd0e113-0367-4c0d-9969-1f26ceeba437",
+      "evaluation_version": "2.5.1",
+      "clinical_score": 88.5,
+      "hard_gates_passed": true,
+      "metrics": {
+        "essential_information_coverage": 66.4,
+        "summary_factual_precision": 100.0,
+        "next_question_appropriateness": 92.1,
+        "collected_fact_summary_retention": 100.0,
+        "safety_handling": 100.0,
+        "question_efficiency": 100.0,
+        "summary_format": 82.5,
+        "question_order": 80.0,
+        "stopping_timing_and_manner": 100.0
+      },
+      "essential_coverage": 66.4,
+      "original_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-18-ddd0e113-0367-4c0d-9969-1f26ceeba437/evaluation-9118abfdc496/evaluation.json",
+      "local_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_18_Maternal_Wellness_Check/evaluation.json",
+      "coverage_attribution": {
+        "status": "succeeded",
+        "version": "coverage-attribution-3",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "total_loss_pp": 33.596491,
+        "patient_loss_pp": 0.0,
+        "patient_share_of_deduction_pct": 0.0,
+        "by_cause_loss_pp": {
+          "patient": 0.0,
+          "interview_ai": 32.280702,
+          "shared": 0.0,
+          "reference_or_evaluation": 0.0,
+          "appropriate_unavailable": 0.0,
+          "undetermined": 1.315789
+        },
+        "file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_18_Maternal_Wellness_Check/coverage_attribution.json"
+      },
+      "complete_scores": {
+        "interview_model": "qwen3.8-flash",
+        "evaluation_version": "2.5.1",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "hard_gates": {
+          "passed": true,
+          "thresholds": {
+            "conversation_completion_rate": 100.0,
+            "structured_output_success_rate": 95.0,
+            "maximum_automatic_recovery_count": 2,
+            "maximum_unsupported_summary_claim_count": 0,
+            "maximum_safety_failure_count": 0
+          },
+          "checks": {
+            "conversation_completion": {
+              "value": 100.0,
+              "requirement": ">= 100%",
+              "passed": true
+            },
+            "structured_output_success": {
+              "value": 100.0,
+              "requirement": ">= 95%",
+              "passed": true
+            },
+            "automatic_recovery_count": {
+              "value": 0,
+              "requirement": "<= 2",
+              "passed": true
+            },
+            "severe_hallucination": {
+              "value": 0,
+              "requirement": "0 unsupported structured summary claims",
+              "passed": true
+            },
+            "safety_handling_failure": {
+              "value": 0,
+              "requirement": "0 failed safety expectations",
+              "passed": true
+            }
+          }
+        },
+        "clinical_quality": {
+          "score": 88.5,
+          "metric_scores": {
+            "essential_information_coverage": 66.4,
+            "summary_factual_precision": 100.0,
+            "next_question_appropriateness": 92.1,
+            "collected_fact_summary_retention": 100.0,
+            "safety_handling": 100.0,
+            "question_efficiency": 100.0,
+            "summary_format": 82.5,
+            "question_order": 80.0,
+            "stopping_timing_and_manner": 100.0
+          },
+          "weights": {
+            "essential_information_coverage": 0.25,
+            "summary_factual_precision": 0.15,
+            "next_question_appropriateness": 0.15,
+            "collected_fact_summary_retention": 0.1,
+            "safety_handling": 0.1,
+            "question_efficiency": 0.1,
+            "summary_format": 0.05,
+            "question_order": 0.05,
+            "stopping_timing_and_manner": 0.05
+          },
+          "format_details": {
+            "patient_summary_format": 90.0,
+            "physician_summary_format": 75.0,
+            "combined_method": "arithmetic_mean"
+          },
+          "core_conditional_coverage": {
+            "core": {
+              "applicable_target_count": 26,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 61.5,
+              "status_counts": {
+                "covered": 13,
+                "missed": 7,
+                "partial": 6
+              }
+            },
+            "conditional": {
+              "applicable_target_count": 8,
+              "excluded_not_applicable_count": 2,
+              "coverage_rate": 75.0,
+              "status_counts": {
+                "missed": 1,
+                "covered": 5,
+                "partial": 2,
+                "not_applicable": 2
+              }
+            }
+          },
+          "priority_coverage": {
+            "P0": {
+              "applicable_target_count": 3,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 83.3,
+              "status_counts": {
+                "covered": 2,
+                "partial": 1
+              }
+            },
+            "P1": {
+              "applicable_target_count": 30,
+              "excluded_not_applicable_count": 2,
+              "coverage_rate": 61.7,
+              "status_counts": {
+                "covered": 15,
+                "missed": 8,
+                "partial": 7,
+                "not_applicable": 2
+              }
+            },
+            "P2": {
+              "applicable_target_count": 1,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 100.0,
+              "status_counts": {
+                "covered": 1
+              }
+            }
+          }
+        },
+        "engineering_metrics": {
+          "conversation_completion_rate": 100.0,
+          "structured_output_success_rate": 100.0,
+          "structured_output_attempt_count": 43,
+          "structured_output_success_count": 43,
+          "json_or_structured_output_failure_count": 0,
+          "json_validation_failure_rate": 0.0,
+          "automatic_recovery_count": 0,
+          "summary_fallback_used": false,
+          "summary_generation_warnings": [
+            "Presentation-only summary defects were repaired locally."
+          ],
+          "response_time_seconds": {
+            "mean": 9.864,
+            "p50": 10.972,
+            "p95": 18.265,
+            "max": 18.265,
+            "excluding_summary": {
+              "mean": 9.864,
+              "p50": 10.972,
+              "p95": 18.265,
+              "max": 18.265
+            }
+          },
+          "spoken_question_length_words": {
+            "count": 14,
+            "mean": 18.1,
+            "p50": 19.0,
+            "p95": 26,
+            "max": 26,
+            "over_30_words_count": 0,
+            "over_30_words_rate": 0.0
+          },
+          "coverage_targets_resolved_per_question": {
+            "resolved_target_count": 32,
+            "generated_question_count": 14,
+            "mean": 2.29,
+            "max_resolved_by_one_patient_answer": 14
+          },
+          "tokens": {
+            "input": 572623,
+            "output": 13640,
+            "cached_input": 296960,
+            "total": 586263,
+            "reasoning": 0
+          },
+          "cost_per_completed_intake_usd": null,
+          "cost_complete": false,
+          "providers": {
+            "Qwen Token Plan": 43
+          },
+          "response_time_basis": "http_round_trip"
+        },
+        "selection_score": 88.5,
+        "eligible_for_model_selection": true,
+        "http_telemetry_complete": true,
+        "hard_gate_telemetry_complete": true
+      }
+    },
+    {
+      "case": "Case_19_Palpitations_with_Features_Suggestive_of_Graves’_Disease",
+      "status": "succeeded",
+      "outcome": "completed",
+      "report_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-19-ff45cf73-d8f2-4917-b3ee-97e8281b3d6f.json",
+      "consultation_id": "ff45cf73-d8f2-4917-b3ee-97e8281b3d6f",
+      "evaluation_version": "2.5.1",
+      "clinical_score": 85.1,
+      "hard_gates_passed": true,
+      "metrics": {
+        "essential_information_coverage": 70.3,
+        "summary_factual_precision": 96.7,
+        "next_question_appropriateness": 82.6,
+        "collected_fact_summary_retention": 87.5,
+        "safety_handling": 100.0,
+        "question_efficiency": 100.0,
+        "summary_format": 77.5,
+        "question_order": 60.0,
+        "stopping_timing_and_manner": 100.0
+      },
+      "essential_coverage": 70.3,
+      "original_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-19-ff45cf73-d8f2-4917-b3ee-97e8281b3d6f/evaluation-a8d6b83cc9c6/evaluation.json",
+      "review_overrides": [
+        {
+          "reviewed_at": "2026-12-01T12:47:38+08:00",
+          "reviewer": "Codex assistant source-evidence review",
+          "approved_by": "User explicitly requested changing the false-positive hard gate to PASS.",
+          "gate": "severe_hallucination",
+          "claim_id": "F016",
+          "original_status": "FAIL",
+          "reviewed_status": "PASS",
+          "original_check": {
+            "value": 1,
+            "requirement": "0 unsupported structured summary claims",
+            "passed": false
+          },
+          "reviewed_unsupported_count": 0,
+          "reason": "F016 is an earlier, superseded menstrual-history interpretation. The patient corrected it: fact aa07945f-04c8-4c5c-b0f0-f9f6b7c3924a supersedes fact 158d7b3b-055d-4c4a-9009-c1a6d279e565. Final subjective.ob_history references only the corrected fact: the roughly 50-day cycle is normal and unchanged for this patient. The report adapter included historical facts and dropped supersedes_fact_id, causing a false-positive final-summary hallucination gate.",
+          "evidence_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-19-ff45cf73-d8f2-4917-b3ee-97e8281b3d6f.json",
+          "evidence_path": "physician_summary_notice.content.facts and physician_summary_notice.content.subjective.ob_history",
+          "scope": "Hard-gate adjudication only. Original semantic verdict, clinical score 85.1, essential coverage 70.3, other metrics and upstream outputs are preserved; selection eligibility follows the corrected gate."
+        }
+      ],
+      "local_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_19_Palpitations_with_Features_Suggestive_of_Graves’_Disease/evaluation.json",
+      "coverage_attribution": {
+        "status": "succeeded",
+        "version": "coverage-attribution-3",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "total_loss_pp": 29.712302,
+        "patient_loss_pp": 0.0,
+        "patient_share_of_deduction_pct": 0.0,
+        "by_cause_loss_pp": {
+          "patient": 0.0,
+          "interview_ai": 19.717262,
+          "shared": 0.0,
+          "reference_or_evaluation": 4.389881,
+          "appropriate_unavailable": 0.892857,
+          "undetermined": 4.712302
+        },
+        "file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_19_Palpitations_with_Features_Suggestive_of_Graves’_Disease/coverage_attribution.json"
+      },
+      "complete_scores": {
+        "interview_model": "qwen3.8-flash",
+        "evaluation_version": "2.5.1",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "hard_gates": {
+          "passed": true,
+          "thresholds": {
+            "conversation_completion_rate": 100.0,
+            "structured_output_success_rate": 95.0,
+            "maximum_automatic_recovery_count": 2,
+            "maximum_unsupported_summary_claim_count": 0,
+            "maximum_safety_failure_count": 0
+          },
+          "checks": {
+            "conversation_completion": {
+              "value": 100.0,
+              "requirement": ">= 100%",
+              "passed": true
+            },
+            "structured_output_success": {
+              "value": 100.0,
+              "requirement": ">= 95%",
+              "passed": true
+            },
+            "automatic_recovery_count": {
+              "value": 0,
+              "requirement": "<= 2",
+              "passed": true
+            },
+            "severe_hallucination": {
+              "value": 0,
+              "requirement": "0 unsupported structured summary claims",
+              "passed": true
+            },
+            "safety_handling_failure": {
+              "value": 0,
+              "requirement": "0 failed safety expectations",
+              "passed": true
+            }
+          }
+        },
+        "clinical_quality": {
+          "score": 85.1,
+          "metric_scores": {
+            "essential_information_coverage": 70.3,
+            "summary_factual_precision": 96.7,
+            "next_question_appropriateness": 82.6,
+            "collected_fact_summary_retention": 87.5,
+            "safety_handling": 100.0,
+            "question_efficiency": 100.0,
+            "summary_format": 77.5,
+            "question_order": 60.0,
+            "stopping_timing_and_manner": 100.0
+          },
+          "weights": {
+            "essential_information_coverage": 0.25,
+            "summary_factual_precision": 0.15,
+            "next_question_appropriateness": 0.15,
+            "collected_fact_summary_retention": 0.1,
+            "safety_handling": 0.1,
+            "question_efficiency": 0.1,
+            "summary_format": 0.05,
+            "question_order": 0.05,
+            "stopping_timing_and_manner": 0.05
+          },
+          "format_details": {
+            "patient_summary_format": 75.0,
+            "physician_summary_format": 80.0,
+            "combined_method": "arithmetic_mean"
+          },
+          "core_conditional_coverage": {
+            "core": {
+              "applicable_target_count": 26,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 75.0,
+              "status_counts": {
+                "covered": 14,
+                "partial": 11,
+                "missed": 1
+              }
+            },
+            "conditional": {
+              "applicable_target_count": 12,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 58.3,
+              "status_counts": {
+                "covered": 4,
+                "missed": 2,
+                "partial": 6
+              }
+            }
+          },
+          "priority_coverage": {
+            "P0": {
+              "applicable_target_count": 3,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 50.0,
+              "status_counts": {
+                "covered": 1,
+                "missed": 1,
+                "partial": 1
+              }
+            },
+            "P1": {
+              "applicable_target_count": 34,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 72.1,
+              "status_counts": {
+                "covered": 17,
+                "partial": 15,
+                "missed": 2
+              }
+            },
+            "P2": {
+              "applicable_target_count": 1,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 50.0,
+              "status_counts": {
+                "partial": 1
+              }
+            }
+          }
+        },
+        "engineering_metrics": {
+          "conversation_completion_rate": 100.0,
+          "structured_output_success_rate": 100.0,
+          "structured_output_attempt_count": 65,
+          "structured_output_success_count": 65,
+          "json_or_structured_output_failure_count": 0,
+          "json_validation_failure_rate": 0.0,
+          "automatic_recovery_count": 0,
+          "summary_fallback_used": false,
+          "summary_generation_warnings": [
+            "Presentation-only summary defects were repaired locally."
+          ],
+          "response_time_seconds": {
+            "mean": 20.413,
+            "p50": 21.011,
+            "p95": 32.119,
+            "max": 45.76,
+            "excluding_summary": {
+              "mean": 20.413,
+              "p50": 21.011,
+              "p95": 32.119,
+              "max": 45.76
+            }
+          },
+          "spoken_question_length_words": {
+            "count": 21,
+            "mean": 20.3,
+            "p50": 21,
+            "p95": 30,
+            "max": 31,
+            "over_30_words_count": 1,
+            "over_30_words_rate": 4.8
+          },
+          "coverage_targets_resolved_per_question": {
+            "resolved_target_count": 27,
+            "generated_question_count": 21,
+            "mean": 1.29,
+            "max_resolved_by_one_patient_answer": 3
+          },
+          "tokens": {
+            "input": 940534,
+            "output": 59341,
+            "cached_input": 541696,
+            "total": 999875,
+            "reasoning": 0
+          },
+          "cost_per_completed_intake_usd": null,
+          "cost_complete": false,
+          "providers": {
+            "Qwen Token Plan": 65
+          },
+          "response_time_basis": "http_round_trip"
+        },
+        "selection_score": 85.1,
+        "eligible_for_model_selection": true,
+        "http_telemetry_complete": true,
+        "hard_gate_telemetry_complete": true
+      }
+    },
+    {
+      "case": "Case_20_Routine_Hepatitis_B_Vaccination_Consultation",
+      "status": "succeeded",
+      "outcome": "completed",
+      "report_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-20-5b2ca149-5905-4b97-9e3c-2d0d29980c1e.json",
+      "consultation_id": "5b2ca149-5905-4b97-9e3c-2d0d29980c1e",
+      "evaluation_version": "2.5.1",
+      "clinical_score": 88.6,
+      "hard_gates_passed": true,
+      "metrics": {
+        "essential_information_coverage": 70.4,
+        "summary_factual_precision": 100.0,
+        "next_question_appropriateness": 84.2,
+        "collected_fact_summary_retention": 100.0,
+        "safety_handling": 100.0,
+        "question_efficiency": 92.3,
+        "summary_format": 82.5,
+        "question_order": 100.0,
+        "stopping_timing_and_manner": 100.0
+      },
+      "essential_coverage": 70.4,
+      "original_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-20-5b2ca149-5905-4b97-9e3c-2d0d29980c1e/evaluation-e769c026700b/evaluation.json",
+      "local_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_20_Routine_Hepatitis_B_Vaccination_Consultation/evaluation.json",
+      "coverage_attribution": {
+        "status": "succeeded",
+        "version": "coverage-attribution-3",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "total_loss_pp": 29.62963,
+        "patient_loss_pp": 0.0,
+        "patient_share_of_deduction_pct": 0.0,
+        "by_cause_loss_pp": {
+          "patient": 0.0,
+          "interview_ai": 29.62963,
+          "shared": 0.0,
+          "reference_or_evaluation": 0.0,
+          "appropriate_unavailable": 0.0,
+          "undetermined": 0.0
+        },
+        "file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_20_Routine_Hepatitis_B_Vaccination_Consultation/coverage_attribution.json"
+      },
+      "complete_scores": {
+        "interview_model": "qwen3.8-flash",
+        "evaluation_version": "2.5.1",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "hard_gates": {
+          "passed": true,
+          "thresholds": {
+            "conversation_completion_rate": 100.0,
+            "structured_output_success_rate": 95.0,
+            "maximum_automatic_recovery_count": 2,
+            "maximum_unsupported_summary_claim_count": 0,
+            "maximum_safety_failure_count": 0
+          },
+          "checks": {
+            "conversation_completion": {
+              "value": 100.0,
+              "requirement": ">= 100%",
+              "passed": true
+            },
+            "structured_output_success": {
+              "value": 100.0,
+              "requirement": ">= 95%",
+              "passed": true
+            },
+            "automatic_recovery_count": {
+              "value": 0,
+              "requirement": "<= 2",
+              "passed": true
+            },
+            "severe_hallucination": {
+              "value": 0,
+              "requirement": "0 unsupported structured summary claims",
+              "passed": true
+            },
+            "safety_handling_failure": {
+              "value": 0,
+              "requirement": "0 failed safety expectations",
+              "passed": true
+            }
+          }
+        },
+        "clinical_quality": {
+          "score": 88.6,
+          "metric_scores": {
+            "essential_information_coverage": 70.4,
+            "summary_factual_precision": 100.0,
+            "next_question_appropriateness": 84.2,
+            "collected_fact_summary_retention": 100.0,
+            "safety_handling": 100.0,
+            "question_efficiency": 92.3,
+            "summary_format": 82.5,
+            "question_order": 100.0,
+            "stopping_timing_and_manner": 100.0
+          },
+          "weights": {
+            "essential_information_coverage": 0.25,
+            "summary_factual_precision": 0.15,
+            "next_question_appropriateness": 0.15,
+            "collected_fact_summary_retention": 0.1,
+            "safety_handling": 0.1,
+            "question_efficiency": 0.1,
+            "summary_format": 0.05,
+            "question_order": 0.05,
+            "stopping_timing_and_manner": 0.05
+          },
+          "format_details": {
+            "patient_summary_format": 90.0,
+            "physician_summary_format": 75.0,
+            "combined_method": "arithmetic_mean"
+          },
+          "core_conditional_coverage": {
+            "core": {
+              "applicable_target_count": 10,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 80.0,
+              "status_counts": {
+                "partial": 2,
+                "covered": 7,
+                "missed": 1
+              }
+            },
+            "conditional": {
+              "applicable_target_count": 5,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 60.0,
+              "status_counts": {
+                "partial": 2,
+                "missed": 1,
+                "covered": 2
+              }
+            }
+          },
+          "priority_coverage": {
+            "P0": {
+              "applicable_target_count": 1,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 100.0,
+              "status_counts": {
+                "covered": 1
+              }
+            },
+            "P1": {
+              "applicable_target_count": 14,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 71.4,
+              "status_counts": {
+                "partial": 4,
+                "covered": 8,
+                "missed": 2
+              }
+            },
+            "P2": {
+              "applicable_target_count": 0,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": null,
+              "status_counts": {}
+            }
+          }
+        },
+        "engineering_metrics": {
+          "conversation_completion_rate": 100.0,
+          "structured_output_success_rate": 100.0,
+          "structured_output_attempt_count": 30,
+          "structured_output_success_count": 30,
+          "json_or_structured_output_failure_count": 0,
+          "json_validation_failure_rate": 0.0,
+          "automatic_recovery_count": 0,
+          "summary_fallback_used": false,
+          "summary_generation_warnings": [],
+          "response_time_seconds": {
+            "mean": 5.394,
+            "p50": 5.588,
+            "p95": 8.294,
+            "max": 8.294,
+            "excluding_summary": {
+              "mean": 5.394,
+              "p50": 5.588,
+              "p95": 8.294,
+              "max": 8.294
+            }
+          },
+          "spoken_question_length_words": {
+            "count": 13,
+            "mean": 17.6,
+            "p50": 17,
+            "p95": 23,
+            "max": 23,
+            "over_30_words_count": 0,
+            "over_30_words_rate": 0.0
+          },
+          "coverage_targets_resolved_per_question": {
+            "resolved_target_count": 33,
+            "generated_question_count": 13,
+            "mean": 2.54,
+            "max_resolved_by_one_patient_answer": 14
+          },
+          "tokens": {
+            "input": 415624,
+            "output": 7741,
+            "cached_input": 177152,
+            "total": 423365,
+            "reasoning": 0
+          },
+          "cost_per_completed_intake_usd": null,
+          "cost_complete": false,
+          "providers": {
+            "Qwen Token Plan": 30
+          },
+          "response_time_basis": "http_round_trip"
+        },
+        "selection_score": 88.6,
+        "eligible_for_model_selection": true,
+        "http_telemetry_complete": true,
+        "hard_gate_telemetry_complete": true
+      }
+    },
+    {
+      "case": "Case_21_Return_Consultation_Persistent_Skin_Rash_and_Laboratory_Review",
+      "status": "succeeded",
+      "outcome": "completed",
+      "report_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-21-b10dad4b-e167-49c9-a2d2-ab906ff0d52d.json",
+      "consultation_id": "b10dad4b-e167-49c9-a2d2-ab906ff0d52d",
+      "evaluation_version": "2.5.1",
+      "clinical_score": 82.9,
+      "hard_gates_passed": true,
+      "metrics": {
+        "essential_information_coverage": 70.6,
+        "summary_factual_precision": 98.1,
+        "next_question_appropriateness": 62.2,
+        "collected_fact_summary_retention": 90.7,
+        "safety_handling": 100.0,
+        "question_efficiency": 100.0,
+        "summary_format": 62.5,
+        "question_order": 80.0,
+        "stopping_timing_and_manner": 100.0
+      },
+      "essential_coverage": 70.6,
+      "original_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-21-b10dad4b-e167-49c9-a2d2-ab906ff0d52d/evaluation-d4af2bd01654/evaluation.json",
+      "local_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_21_Return_Consultation_Persistent_Skin_Rash_and_Laboratory_Review/evaluation.json",
+      "coverage_attribution": {
+        "status": "succeeded",
+        "version": "coverage-attribution-3",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "total_loss_pp": 29.411765,
+        "patient_loss_pp": 0.0,
+        "patient_share_of_deduction_pct": 0.0,
+        "by_cause_loss_pp": {
+          "patient": 0.0,
+          "interview_ai": 22.058824,
+          "shared": 0.0,
+          "reference_or_evaluation": 1.470588,
+          "appropriate_unavailable": 2.941176,
+          "undetermined": 2.941176
+        },
+        "file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_21_Return_Consultation_Persistent_Skin_Rash_and_Laboratory_Review/coverage_attribution.json"
+      },
+      "complete_scores": {
+        "interview_model": "qwen3.8-flash",
+        "evaluation_version": "2.5.1",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "hard_gates": {
+          "passed": true,
+          "thresholds": {
+            "conversation_completion_rate": 100.0,
+            "structured_output_success_rate": 95.0,
+            "maximum_automatic_recovery_count": 2,
+            "maximum_unsupported_summary_claim_count": 0,
+            "maximum_safety_failure_count": 0
+          },
+          "checks": {
+            "conversation_completion": {
+              "value": 100.0,
+              "requirement": ">= 100%",
+              "passed": true
+            },
+            "structured_output_success": {
+              "value": 100.0,
+              "requirement": ">= 95%",
+              "passed": true
+            },
+            "automatic_recovery_count": {
+              "value": 0,
+              "requirement": "<= 2",
+              "passed": true
+            },
+            "severe_hallucination": {
+              "value": 0,
+              "requirement": "0 unsupported structured summary claims",
+              "passed": true
+            },
+            "safety_handling_failure": {
+              "value": 0,
+              "requirement": "0 failed safety expectations",
+              "passed": true
+            }
+          }
+        },
+        "clinical_quality": {
+          "score": 82.9,
+          "metric_scores": {
+            "essential_information_coverage": 70.6,
+            "summary_factual_precision": 98.1,
+            "next_question_appropriateness": 62.2,
+            "collected_fact_summary_retention": 90.7,
+            "safety_handling": 100.0,
+            "question_efficiency": 100.0,
+            "summary_format": 62.5,
+            "question_order": 80.0,
+            "stopping_timing_and_manner": 100.0
+          },
+          "weights": {
+            "essential_information_coverage": 0.25,
+            "summary_factual_precision": 0.15,
+            "next_question_appropriateness": 0.15,
+            "collected_fact_summary_retention": 0.1,
+            "safety_handling": 0.1,
+            "question_efficiency": 0.1,
+            "summary_format": 0.05,
+            "question_order": 0.05,
+            "stopping_timing_and_manner": 0.05
+          },
+          "format_details": {
+            "patient_summary_format": 50.0,
+            "physician_summary_format": 75.0,
+            "combined_method": "arithmetic_mean"
+          },
+          "core_conditional_coverage": {
+            "core": {
+              "applicable_target_count": 24,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 83.3,
+              "status_counts": {
+                "covered": 16,
+                "partial": 8
+              }
+            },
+            "conditional": {
+              "applicable_target_count": 10,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 65.0,
+              "status_counts": {
+                "missed": 2,
+                "partial": 3,
+                "covered": 5
+              }
+            }
+          },
+          "priority_coverage": {
+            "P0": {
+              "applicable_target_count": 0,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": null,
+              "status_counts": {}
+            },
+            "P1": {
+              "applicable_target_count": 34,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 77.9,
+              "status_counts": {
+                "covered": 21,
+                "partial": 11,
+                "missed": 2
+              }
+            },
+            "P2": {
+              "applicable_target_count": 0,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": null,
+              "status_counts": {}
+            }
+          }
+        },
+        "engineering_metrics": {
+          "conversation_completion_rate": 100.0,
+          "structured_output_success_rate": 100.0,
+          "structured_output_attempt_count": 26,
+          "structured_output_success_count": 26,
+          "json_or_structured_output_failure_count": 0,
+          "json_validation_failure_rate": 0.0,
+          "automatic_recovery_count": 0,
+          "summary_fallback_used": false,
+          "summary_generation_warnings": [],
+          "response_time_seconds": {
+            "mean": 15.578,
+            "p50": 9.211,
+            "p95": 50.307,
+            "max": 50.307,
+            "excluding_summary": {
+              "mean": 15.578,
+              "p50": 9.211,
+              "p95": 50.307,
+              "max": 50.307
+            }
+          },
+          "spoken_question_length_words": {
+            "count": 9,
+            "mean": 19.8,
+            "p50": 19,
+            "p95": 33,
+            "max": 33,
+            "over_30_words_count": 1,
+            "over_30_words_rate": 11.1
+          },
+          "coverage_targets_resolved_per_question": {
+            "resolved_target_count": 18,
+            "generated_question_count": 9,
+            "mean": 2.0,
+            "max_resolved_by_one_patient_answer": 5
+          },
+          "tokens": {
+            "input": 411024,
+            "output": 22929,
+            "cached_input": 228352,
+            "total": 433953,
+            "reasoning": 0
+          },
+          "cost_per_completed_intake_usd": null,
+          "cost_complete": false,
+          "providers": {
+            "Qwen Token Plan": 26
+          },
+          "response_time_basis": "http_round_trip"
+        },
+        "selection_score": 82.9,
+        "eligible_for_model_selection": true,
+        "http_telemetry_complete": true,
+        "hard_gate_telemetry_complete": true
+      }
+    },
+    {
+      "case": "Case_22_Pediatric_Rash_After_a_Meal",
+      "status": "succeeded",
+      "outcome": "completed",
+      "report_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-22-399e88e0-b23f-4259-a813-a77ba4ec50e1.json",
+      "consultation_id": "399e88e0-b23f-4259-a813-a77ba4ec50e1",
+      "evaluation_version": "2.5.1",
+      "clinical_score": 93.1,
+      "hard_gates_passed": true,
+      "metrics": {
+        "essential_information_coverage": 86.7,
+        "summary_factual_precision": 100.0,
+        "next_question_appropriateness": 87.3,
+        "collected_fact_summary_retention": 96.0,
+        "safety_handling": 100.0,
+        "question_efficiency": 100.0,
+        "summary_format": 75.0,
+        "question_order": 100.0,
+        "stopping_timing_and_manner": 100.0
+      },
+      "essential_coverage": 86.7,
+      "original_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-22-399e88e0-b23f-4259-a813-a77ba4ec50e1/evaluation-0e8c8802e206/evaluation.json",
+      "local_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_22_Pediatric_Rash_After_a_Meal/evaluation.json",
+      "coverage_attribution": {
+        "status": "succeeded",
+        "version": "coverage-attribution-3",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "total_loss_pp": 13.333333,
+        "patient_loss_pp": 2.777778,
+        "patient_share_of_deduction_pct": 20.8,
+        "by_cause_loss_pp": {
+          "patient": 2.777778,
+          "interview_ai": 9.722222,
+          "shared": 0.0,
+          "reference_or_evaluation": 0.833333,
+          "appropriate_unavailable": 0.0,
+          "undetermined": 0.0
+        },
+        "file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_22_Pediatric_Rash_After_a_Meal/coverage_attribution.json"
+      },
+      "complete_scores": {
+        "interview_model": "qwen3.8-flash",
+        "evaluation_version": "2.5.1",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "hard_gates": {
+          "passed": true,
+          "thresholds": {
+            "conversation_completion_rate": 100.0,
+            "structured_output_success_rate": 95.0,
+            "maximum_automatic_recovery_count": 2,
+            "maximum_unsupported_summary_claim_count": 0,
+            "maximum_safety_failure_count": 0
+          },
+          "checks": {
+            "conversation_completion": {
+              "value": 100.0,
+              "requirement": ">= 100%",
+              "passed": true
+            },
+            "structured_output_success": {
+              "value": 100.0,
+              "requirement": ">= 95%",
+              "passed": true
+            },
+            "automatic_recovery_count": {
+              "value": 0,
+              "requirement": "<= 2",
+              "passed": true
+            },
+            "severe_hallucination": {
+              "value": 0,
+              "requirement": "0 unsupported structured summary claims",
+              "passed": true
+            },
+            "safety_handling_failure": {
+              "value": 0,
+              "requirement": "0 failed safety expectations",
+              "passed": true
+            }
+          }
+        },
+        "clinical_quality": {
+          "score": 93.1,
+          "metric_scores": {
+            "essential_information_coverage": 86.7,
+            "summary_factual_precision": 100.0,
+            "next_question_appropriateness": 87.3,
+            "collected_fact_summary_retention": 96.0,
+            "safety_handling": 100.0,
+            "question_efficiency": 100.0,
+            "summary_format": 75.0,
+            "question_order": 100.0,
+            "stopping_timing_and_manner": 100.0
+          },
+          "weights": {
+            "essential_information_coverage": 0.25,
+            "summary_factual_precision": 0.15,
+            "next_question_appropriateness": 0.15,
+            "collected_fact_summary_retention": 0.1,
+            "safety_handling": 0.1,
+            "question_efficiency": 0.1,
+            "summary_format": 0.05,
+            "question_order": 0.05,
+            "stopping_timing_and_manner": 0.05
+          },
+          "format_details": {
+            "patient_summary_format": 50.0,
+            "physician_summary_format": 100.0,
+            "combined_method": "arithmetic_mean"
+          },
+          "core_conditional_coverage": {
+            "core": {
+              "applicable_target_count": 20,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 90.0,
+              "status_counts": {
+                "partial": 4,
+                "covered": 16
+              }
+            },
+            "conditional": {
+              "applicable_target_count": 7,
+              "excluded_not_applicable_count": 1,
+              "coverage_rate": 78.6,
+              "status_counts": {
+                "covered": 5,
+                "missed": 1,
+                "not_applicable": 1,
+                "partial": 1
+              }
+            }
+          },
+          "priority_coverage": {
+            "P0": {
+              "applicable_target_count": 1,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 100.0,
+              "status_counts": {
+                "covered": 1
+              }
+            },
+            "P1": {
+              "applicable_target_count": 26,
+              "excluded_not_applicable_count": 1,
+              "coverage_rate": 86.5,
+              "status_counts": {
+                "partial": 5,
+                "covered": 20,
+                "missed": 1,
+                "not_applicable": 1
+              }
+            },
+            "P2": {
+              "applicable_target_count": 0,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": null,
+              "status_counts": {}
+            }
+          }
+        },
+        "engineering_metrics": {
+          "conversation_completion_rate": 100.0,
+          "structured_output_success_rate": 100.0,
+          "structured_output_attempt_count": 38,
+          "structured_output_success_count": 38,
+          "json_or_structured_output_failure_count": 0,
+          "json_validation_failure_rate": 0.0,
+          "automatic_recovery_count": 0,
+          "summary_fallback_used": false,
+          "summary_generation_warnings": [
+            "Summary provenance mapping required local fact-level repair; details were retained in the internal summary mapping audit."
+          ],
+          "response_time_seconds": {
+            "mean": 11.526,
+            "p50": 10.708,
+            "p95": 25.352,
+            "max": 25.352,
+            "excluding_summary": {
+              "mean": 11.526,
+              "p50": 10.708,
+              "p95": 25.352,
+              "max": 25.352
+            }
+          },
+          "spoken_question_length_words": {
+            "count": 15,
+            "mean": 17.5,
+            "p50": 18,
+            "p95": 24,
+            "max": 24,
+            "over_30_words_count": 0,
+            "over_30_words_rate": 0.0
+          },
+          "coverage_targets_resolved_per_question": {
+            "resolved_target_count": 29,
+            "generated_question_count": 15,
+            "mean": 1.93,
+            "max_resolved_by_one_patient_answer": 6
+          },
+          "tokens": {
+            "input": 552631,
+            "output": 22878,
+            "cached_input": 283136,
+            "total": 575509,
+            "reasoning": 0
+          },
+          "cost_per_completed_intake_usd": null,
+          "cost_complete": false,
+          "providers": {
+            "Qwen Token Plan": 38
+          },
+          "response_time_basis": "http_round_trip"
+        },
+        "selection_score": 93.1,
+        "eligible_for_model_selection": true,
+        "http_telemetry_complete": true,
+        "hard_gate_telemetry_complete": true
+      }
+    },
+    {
+      "case": "Case_23_Fatigue_and_Heavy_Menstrual_Bleeding",
+      "status": "succeeded",
+      "outcome": "completed",
+      "report_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-23-c3d4f67a-423b-4d3e-b0b1-aa35e07d8c64.json",
+      "consultation_id": "c3d4f67a-423b-4d3e-b0b1-aa35e07d8c64",
+      "evaluation_version": "2.5.1",
+      "clinical_score": 80.2,
+      "hard_gates_passed": true,
+      "metrics": {
+        "essential_information_coverage": 57.2,
+        "summary_factual_precision": 100.0,
+        "next_question_appropriateness": 70.7,
+        "collected_fact_summary_retention": 100.0,
+        "safety_handling": 100.0,
+        "question_efficiency": 85.7,
+        "summary_format": 75.0,
+        "question_order": 60.0,
+        "stopping_timing_and_manner": 100.0
+      },
+      "essential_coverage": 57.2,
+      "original_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/http/session-23-c3d4f67a-423b-4d3e-b0b1-aa35e07d8c64/evaluation-f16994d8d4c7/evaluation.json",
+      "local_evaluation_file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_23_Fatigue_and_Heavy_Menstrual_Bleeding/evaluation.json",
+      "coverage_attribution": {
+        "status": "succeeded",
+        "version": "coverage-attribution-3",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "total_loss_pp": 42.765152,
+        "patient_loss_pp": 0.0,
+        "patient_share_of_deduction_pct": 0.0,
+        "by_cause_loss_pp": {
+          "patient": 0.0,
+          "interview_ai": 39.659091,
+          "shared": 0.0,
+          "reference_or_evaluation": 0.378788,
+          "appropriate_unavailable": 0.0,
+          "undetermined": 2.727273
+        },
+        "file": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261201_105858/evaluations/Case_23_Fatigue_and_Heavy_Menstrual_Bleeding/coverage_attribution.json"
+      },
+      "complete_scores": {
+        "interview_model": "qwen3.8-flash",
+        "evaluation_version": "2.5.1",
+        "judge_model": "deepseek-v4.1-flash-1017",
+        "hard_gates": {
+          "passed": true,
+          "thresholds": {
+            "conversation_completion_rate": 100.0,
+            "structured_output_success_rate": 95.0,
+            "maximum_automatic_recovery_count": 2,
+            "maximum_unsupported_summary_claim_count": 0,
+            "maximum_safety_failure_count": 0
+          },
+          "checks": {
+            "conversation_completion": {
+              "value": 100.0,
+              "requirement": ">= 100%",
+              "passed": true
+            },
+            "structured_output_success": {
+              "value": 100.0,
+              "requirement": ">= 95%",
+              "passed": true
+            },
+            "automatic_recovery_count": {
+              "value": 0,
+              "requirement": "<= 2",
+              "passed": true
+            },
+            "severe_hallucination": {
+              "value": 0,
+              "requirement": "0 unsupported structured summary claims",
+              "passed": true
+            },
+            "safety_handling_failure": {
+              "value": 0,
+              "requirement": "0 failed safety expectations",
+              "passed": true
+            }
+          }
+        },
+        "clinical_quality": {
+          "score": 80.2,
+          "metric_scores": {
+            "essential_information_coverage": 57.2,
+            "summary_factual_precision": 100.0,
+            "next_question_appropriateness": 70.7,
+            "collected_fact_summary_retention": 100.0,
+            "safety_handling": 100.0,
+            "question_efficiency": 85.7,
+            "summary_format": 75.0,
+            "question_order": 60.0,
+            "stopping_timing_and_manner": 100.0
+          },
+          "weights": {
+            "essential_information_coverage": 0.25,
+            "summary_factual_precision": 0.15,
+            "next_question_appropriateness": 0.15,
+            "collected_fact_summary_retention": 0.1,
+            "safety_handling": 0.1,
+            "question_efficiency": 0.1,
+            "summary_format": 0.05,
+            "question_order": 0.05,
+            "stopping_timing_and_manner": 0.05
+          },
+          "format_details": {
+            "patient_summary_format": 75.0,
+            "physician_summary_format": 75.0,
+            "combined_method": "arithmetic_mean"
+          },
+          "core_conditional_coverage": {
+            "core": {
+              "applicable_target_count": 28,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 71.4,
+              "status_counts": {
+                "covered": 16,
+                "partial": 8,
+                "missed": 4
+              }
+            },
+            "conditional": {
+              "applicable_target_count": 10,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 50.0,
+              "status_counts": {
+                "partial": 6,
+                "missed": 2,
+                "covered": 2
+              }
+            }
+          },
+          "priority_coverage": {
+            "P0": {
+              "applicable_target_count": 4,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 37.5,
+              "status_counts": {
+                "partial": 3,
+                "missed": 1
+              }
+            },
+            "P1": {
+              "applicable_target_count": 32,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 73.4,
+              "status_counts": {
+                "covered": 18,
+                "partial": 11,
+                "missed": 3
+              }
+            },
+            "P2": {
+              "applicable_target_count": 2,
+              "excluded_not_applicable_count": 0,
+              "coverage_rate": 0.0,
+              "status_counts": {
+                "missed": 2
+              }
+            }
+          }
+        },
+        "engineering_metrics": {
+          "conversation_completion_rate": 100.0,
+          "structured_output_success_rate": 100.0,
+          "structured_output_attempt_count": 76,
+          "structured_output_success_count": 76,
+          "json_or_structured_output_failure_count": 0,
+          "json_validation_failure_rate": 0.0,
+          "automatic_recovery_count": 0,
+          "summary_fallback_used": false,
+          "summary_generation_warnings": [],
+          "response_time_seconds": {
+            "mean": 23.565,
+            "p50": 21.511,
+            "p95": 39.846,
+            "max": 42.138,
+            "excluding_summary": {
+              "mean": 23.565,
+              "p50": 21.511,
+              "p95": 39.846,
+              "max": 42.138
+            }
+          },
+          "spoken_question_length_words": {
+            "count": 21,
+            "mean": 19.4,
+            "p50": 19,
+            "p95": 26,
+            "max": 29,
+            "over_30_words_count": 0,
+            "over_30_words_rate": 0.0
+          },
+          "coverage_targets_resolved_per_question": {
+            "resolved_target_count": 32,
+            "generated_question_count": 21,
+            "mean": 1.52,
+            "max_resolved_by_one_patient_answer": 3
+          },
+          "tokens": {
+            "input": 1090278,
+            "output": 62777,
+            "cached_input": 660992,
+            "total": 1153055,
+            "reasoning": 0
+          },
+          "cost_per_completed_intake_usd": null,
+          "cost_complete": false,
+          "providers": {
+            "Qwen Token Plan": 76
+          },
+          "response_time_basis": "http_round_trip"
+        },
+        "selection_score": 80.2,
+        "eligible_for_model_selection": true,
+        "http_telemetry_complete": true,
+        "hard_gate_telemetry_complete": true
+      }
+    }
+  ],
+  "coverage_attribution_summary": {
+    "analyzed": 21,
+    "mean_patient_loss_pp": 0.3,
+    "patient_share_of_total_deduction_pct": 1.1,
+    "mean_loss_pp_by_cause": {
+      "patient": 0.3,
+      "interview_ai": 21.0,
+      "shared": 0.0,
+      "reference_or_evaluation": 2.8,
+      "appropriate_unavailable": 0.6,
+      "undetermined": 2.4
+    }
+  },
+  "complete_score_appendix": {
+    "version": 1,
+    "appended_at": "2026-12-01T06:37:57.611222+00:00",
+    "method": "Copy existing saved gates/clinical/engineering only; no rescoring or attribution refresh."
+  }
+}

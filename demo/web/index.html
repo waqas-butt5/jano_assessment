@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Jano · Consultation Test Lab</title>
+  <link rel="stylesheet" href="/testing/styles.css">
+  <script src="/testing/app.js" defer></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/testing"><span class="brandmark">j</span> jano<span class="brand-divider"></span><span class="brand-subtitle">Test lab</span></a><div class="local-tag"><span></span> Local development</div></header>
+<main>
+  <section class="page-heading"><div class="eyebrow">CONSULTATION API</div><h1>A conversation, end to end.</h1><p>Play the patient. Inspect every request. Test the complete intake workflow.</p></section>
+  <div class="workspace">
+    <aside class="sidebar">
+      <section class="card setup-card"><div class="section-heading"><h2>Session setup</h2><span class="step">01</span></div>
+        <div id="authentication-settings" hidden>
+        <label for="token">AI service token</label><input id="token" type="password" placeholder="Paste AI_SERVICE_TOKEN from .env" autocomplete="off" spellcheck="false"><p class="help">Use AI_SERVICE_TOKEN from .env or your environment. Not saved in your browser.</p>
+        </div>
+        <div class="field-row"><div><label for="age">Patient age</label><input id="age" type="number" min="0" value="42"></div><div><label for="sex">Sex</label><select id="sex"><option value="F">Female</option><option value="M">Male</option><option value="other">Other</option><option value="unknown">Unknown</option></select></div></div>
+        <div id="pregnancy-status-field">
+          <label for="pregnancy-status">Pregnancy status</label>
+          <select id="pregnancy-status">
+            <option value="not_pregnant">Not pregnant</option>
+            <option value="pregnant">Pregnant</option>
+            <option value="not_applicable">Not applicable</option>
+            <option value="prefer_not_to_say" selected>Prefer not to say</option>
+          </select>
+          <p class="help">Used for new context created on the mock backend.</p>
+        </div>
+        <label for="manual-interview-profile">Manual interview model</label><select id="manual-interview-profile"><option value="">Loading models…</option></select><p class="help">Used only when you enter the patient answers yourself.</p>
+        <label class="checkbox"><input id="register-context" type="checkbox" checked><span>Create context on mock backend</span></label>
+        <div id="initial-measurements-setup">
+          <h3>Initial measurements</h3>
+          <p class="help">Optional test inputs, sent by the mock backend before the first AI response. Leave missing readings blank; no default readings are supplied.</p>
+          <div class="field-row">
+            <div><label for="initial-bp_systolic">Systolic BP (mmHg)</label><input id="initial-bp_systolic" type="number" step="any" placeholder="Optional"></div>
+            <div><label for="initial-bp_diastolic">Diastolic BP (mmHg)</label><input id="initial-bp_diastolic" type="number" step="any" placeholder="Optional"></div>
+          </div>
+          <div class="field-row">
+            <div><label for="initial-spo2">Oxygen saturation (%)</label><input id="initial-spo2" type="number" step="any" placeholder="Optional"></div>
+            <div><label for="initial-heart_rate">Pulse (beats/min)</label><input id="initial-heart_rate" type="number" step="any" placeholder="Optional"></div>
+          </div>
+          <label for="initial-temperature_c">Temperature (°C)</label><input id="initial-temperature_c" type="number" step="any" placeholder="Optional">
+          <div class="field-row">
+            <div><label for="initial-height_cm">Height (cm)</label><input id="initial-height_cm" type="number" step="any" placeholder="Optional"></div>
+            <div><label for="initial-weight_kg">Weight (kg)</label><input id="initial-weight_kg" type="number" step="any" placeholder="Optional"></div>
+          </div>
+          <p class="help">Manual test entries, not live hardware capture. Uncheck “Create context on mock backend” to use existing backend data instead.</p>
+        </div>
+        <button id="start" class="primary wide">Start a new consultation <span>↗</span></button>
+        <div class="separator"></div><label for="consultation-id">Consultation ID</label><input id="consultation-id" placeholder="Generated when you start" spellcheck="false"><button id="load" class="secondary wide">Load consultation</button>
+      </section>
+      <section class="card session-card"><div class="section-heading"><h2>Current state</h2><span id="state-pill" class="pill">Not started</span></div><dl><div><dt>Engine</dt><dd id="engine">Checking…</dd></div><div><dt>Summary version</dt><dd id="version">—</dd></div><div><dt>Notification sequence</dt><dd id="sequence">0</dd></div></dl><div class="session-actions"><button id="close" class="text-button danger" disabled>Stop intake</button></div></section>
+      <div class="note"><strong>Manual conversation</strong><p>Enter patient answers yourself. Real patient use requires the approved backend and frontend integration.</p></div>
+    </aside>
+    <div class="main-column">
+      <section class="card conversation-card"><div class="section-heading conversation-heading"><div><span class="eyebrow">LIVE SESSION</span><h2>Patient conversation</h2></div><div class="live-controls"><span id="activity" class="activity">Ready when you are</span><button id="clear" class="secondary compact">Clear chat</button></div></div>
+        <div id="conversation" class="conversation" aria-live="polite"><div id="empty" class="empty-state"><div class="chat-icon">↗</div><h3>Start with a new patient</h3><p>Your questions, answers, and workflow events will appear here.</p><span>One browser tab · One independent session</span></div></div>
+        <div id="alert" class="alert-box" hidden></div>
+        <form id="answer-form" class="composer"><label class="sr-only" for="answer">Patient answer</label><textarea id="answer" rows="2" placeholder="Write the patient's answer…" disabled></textarea><div class="composer-footer"><span id="composer-hint">Start a consultation to send an answer.</span><button id="send" class="primary" disabled>Send answer <span>↑</span></button></div></form>
+      </section>
+      <section id="measurement-panel" class="card action-card" hidden><div class="section-heading"><h2>Measurement task</h2><span class="pill">Input required</span></div><p id="measurement-reason"></p><p class="help">Enter only readings you have; you may leave any reading blank. Partial or empty submissions are saved as Not completed. Do not enter 0 for a missing reading.</p><div id="measurement-fields" class="measurement-grid"></div><div class="field-row"><div><label for="outcome">Outcome</label><select id="outcome"><option value="completed">Completed</option><option value="failed">Failed</option><option value="declined">Declined</option><option value="not_completed">Not completed</option></select></div><div><label for="source">Source</label><select id="source"><option value="manual">Manual</option><option value="device">Device</option></select></div></div><label for="device-id">Device ID (optional)</label><input id="device-id" placeholder="e.g. test-bp-monitor"><label for="failure-reason">Reason if not completed</label><input id="failure-reason" placeholder="Required for failure/refusal; optional for blank readings"><button id="submit-measurement" class="primary">Submit measurement</button></section>
+      <section id="summary-panel" class="card action-card" hidden><div class="section-heading"><h2>Review the summary</h2><span id="summary-version" class="pill"></span></div><div id="summary-text" class="summary-text"></div><label for="corrections">Corrections to patient-reported information</label><textarea id="corrections" rows="3" placeholder="Describe what should change. Original measurements remain unchanged."></textarea><div class="button-row"><button id="confirm" class="primary">Confirm summary</button><button id="revise" class="secondary">Request changes</button></div></section>
+      <section id="physician-summary-panel" class="card inspector" hidden><details><summary>Physician summary — S/O only (test reviewer view)</summary><pre id="physician-summary-text"></pre></details></section>
+      <div id="error" class="error-box" role="alert" hidden><span id="error-text"></span><button id="retry" class="secondary" hidden>Retry same request</button></div>
+      <section class="card inspector"><details open><summary><span>Request inspector</span><span class="inspector-note">Actual HTTP · JSON payloads</span></summary><div class="inspector-columns"><div><h3>Request</h3><pre id="request-json">No request yet.</pre></div><div><h3>Response</h3><pre id="response-json">No response yet.</pre></div></div></details></section>
+    </div>
+  </div>
+  <footer>Synthetic testing only. Model mode uses the configured interview provider; demo mode uses explicit test commands.</footer>
+</main>
+</body>
+</html>

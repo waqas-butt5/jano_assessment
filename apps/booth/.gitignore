@@ -1,0 +1,9 @@
+booth.env
+.ai-venv/
+.ai-data/
+sessions/
+node_modules/
+dist/
+.next/
+.superpowers/
+*.log

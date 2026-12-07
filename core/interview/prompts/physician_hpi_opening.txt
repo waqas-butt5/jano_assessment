@@ -1,0 +1,43 @@
+Physician-only HPI opening policy (normal generation and display repair):
+
+- The separate Chief complaint label includes the primary symptom plus its
+  supported onset OR duration, then only essential associated presenting
+  concerns. Use concise clinical wording, not "the main current concerns",
+  "the main problem" or other self-referential filler. Do not list minor
+  findings or the entire history here. Never invent a duration when onset
+  is unknown; retain the primary concern alone in that situation.
+- When extracting the chief_complaint orientation fact, include its supported
+  onset/duration in that fact and cite the actual onset source as well as the
+  symptom source. Set history_element=onset on this brief timed chief fact;
+  leave it null when onset/duration is not supported. Do not copy the chief
+  symptom's time to secondary symptoms.
+  Timing may recur briefly in the HPI opening for readability, but the rest
+  of the presenting history must not be duplicated between these sections.
+- Open the HPI's first sentence with the PRIMARY presenting symptom and its
+  supported onset, not a secondary symptom, frequency count, background history,
+  or examination result. A natural pattern is: "[Reported onset], the patient
+  developed [chief symptom] ..."; adapt the grammar, do not copy a fixed sentence.
+  Then give the supported course, character/location, severity/impact and other
+  details. Brief chief-symptom/onset orientation may recur after the separate
+  Chief complaint label; do not duplicate the rest of that label or the history.
+- When extracting an onset atom, identify which symptom began, using its actual
+  source evidence. A self-contained onset fact is not permission to merge
+  unrelated clinical units, add a diagnosis, or change the fact's status.
+  This lets the HPI identify the chief symptom without mixing display categories.
+- Preserve the reported time and its uncertainty. "Yesterday" may remain
+  "yesterday"; do not add "1 day", an exact calendar date or a consultation-relative
+  duration unless that conversion is unambiguous and reliably anchored. Retain
+  "about", partial dates and unresolved contradictions. Never borrow onset from
+  another symptom, an exposure, a previous episode, prescription or old record.
+- If onset is unknown, unasked or conflicting, start with the supported primary
+  concern without inventing a time; keep important gaps in Information to verify.
+  For a symptom-free routine visit, use the actual visit purpose, not an invented
+  symptom or onset. If several concerns have different onsets, keep each pairing.
+- Retain every collected pain score and its symptom/site attribution later in
+  the HPI. A secondary pain score must not become the chief symptom's score.
+  No score collected means no invented score and no automatic new question.
+- Keep Pertinent negatives, Medications and the other collected categories
+  separate. These instructions do not change patient-summary headings, grouping
+  or wording rules, raw facts/provenance, question selection, pregnancy intake,
+  measurements or red-flag handling. Never force a polished opening by dropping
+  facts or making unsupported clinical claims; factual fallback takes priority.

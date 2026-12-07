@@ -1,0 +1,102 @@
+{
+  "schema_version": "1.0",
+  "consultation_id": "0c3f2053-db18-4265-a812-ad52397bd9d7",
+  "started_at": "2026-12-05T00:03:41.338Z",
+  "ended_at": "2026-12-05T00:03:42.525Z",
+  "end_state": "alert",
+  "app": {
+    "name": "example",
+    "version": "0.0.0"
+  },
+  "ai": {
+    "base_url": "http://127.0.0.1:8300",
+    "mode": "demo",
+    "profile": null
+  },
+  "consent": {
+    "ai_conversation": true,
+    "audio_recording": true,
+    "confirmed_by": "Doctor (example)",
+    "confirmed_at": "2026-12-05T00:03:41.338Z"
+  },
+  "patient": {
+    "age": 58,
+    "sex": "M",
+    "pregnancy_status": "not_applicable"
+  },
+  "initial_readings": [
+    {
+      "metric": "bp_systolic",
+      "value": 150,
+      "unit": "mmHg"
+    },
+    {
+      "metric": "bp_diastolic",
+      "value": 95,
+      "unit": "mmHg"
+    },
+    {
+      "metric": "heart_rate",
+      "value": 104,
+      "unit": "beats/min"
+    }
+  ],
+  "turns": [
+    {
+      "index": 1,
+      "question_id": "61ae5c2e-6d77-42b1-9bfe-c57dd349d731",
+      "question_text": "Please describe the health concern you would like to discuss today. (API demo)",
+      "asked_at": "2026-12-05T00:03:41.424Z",
+      "answer": {
+        "mode": "voice",
+        "stt_raw_text": "My chest feels tight.",
+        "sent_text": "My chest feels tight.",
+        "edited": false,
+        "audio_file": "audio/answer-01.webm",
+        "speech_language": "en-US",
+        "sent_at": "2026-12-05T00:03:41.431Z"
+      }
+    },
+    {
+      "index": 2,
+      "question_id": "40f4d109-c0f8-4828-beab-eada70cf1a18",
+      "question_text": "Is there anything else you would like to add? (API demo)",
+      "asked_at": "2026-12-05T00:03:41.498Z",
+      "answer": {
+        "mode": "voice",
+        "stt_raw_text": "/alert",
+        "sent_text": "/alert",
+        "edited": false,
+        "audio_file": "audio/answer-02.webm",
+        "speech_language": "en-US",
+        "sent_at": "2026-12-05T00:03:41.507Z"
+      }
+    }
+  ],
+  "reading_requests": [],
+  "alerts": [
+    {
+      "at": "2026-12-05T00:03:41.507Z",
+      "level": "L4",
+      "reason": ""
+    }
+  ],
+  "patient_summary": {
+    "versions": [],
+    "replies": [],
+    "confirmed_at": null
+  },
+  "physician_summary": {
+    "received_at": "2026-12-05T00:03:42.525Z",
+    "text": "## Patient profile\n\n- Age: 58 years\n- Sex: male\n- Visit type: first\n- Pregnancy status: not applicable\n\n## Subjective\n\n- History of present illness: My chest feels tight.\n\n## Objective\n\n- blood pressure 150/95 mmHg (quality unknown).\n- pulse 104 beats/min (quality unknown).\n- Recorded acquisition dates: 2026-12-05; exact times remain with the structured readings.\n\n## Safety and handoff metadata\n\n- Recorded route: L4.\n- Immediate action required: true.\n- Recorded safety rationale: API demo alert; this is not a clinical assessment.\n\n### Information to verify\n\n- The demo engine does not assess clinical completeness or measurement quality.\n\n- For clinician verification; factual S/O only. Full source, timing and audit data are retained separately."
+  },
+  "rating": {
+    "accuracy": 3,
+    "missing": "",
+    "wrong": "",
+    "notes": "Alert was right to stop the intake; summary is short.",
+    "rated_at": "2026-12-05T00:03:42.525Z",
+    "rated_by": "Doctor (example)"
+  },
+  "errors": []
+}

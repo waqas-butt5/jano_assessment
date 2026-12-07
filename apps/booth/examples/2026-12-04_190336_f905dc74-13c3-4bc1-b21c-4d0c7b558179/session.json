@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "consultation_id": "f905dc74-13c3-4bc1-b21c-4d0c7b558179",
+  "started_at": "2026-12-05T00:03:36.538Z",
+  "ended_at": "2026-12-05T00:03:38.392Z",
+  "end_state": "completed",
+  "app": {
+    "name": "example",
+    "version": "0.0.0"
+  },
+  "ai": {
+    "base_url": "http://127.0.0.1:8300",
+    "mode": "demo",
+    "profile": null
+  },
+  "consent": {
+    "ai_conversation": true,
+    "audio_recording": true,
+    "confirmed_by": "Doctor (example)",
+    "confirmed_at": "2026-12-05T00:03:36.538Z"
+  },
+  "patient": {
+    "age": 34,
+    "sex": "F",
+    "pregnancy_status": "not_pregnant"
+  },
+  "initial_readings": [
+    {
+      "metric": "temperature_c",
+      "value": 37.8,
+      "unit": "°C"
+    },
+    {
+      "metric": "spo2",
+      "value": 97,
+      "unit": "%"
+    },
+    {
+      "metric": "heart_rate",
+      "value": 88,
+      "unit": "beats/min"
+    }
+  ],
+  "turns": [
+    {
+      "index": 1,
+      "question_id": "a42e490e-fcc2-4ed6-b83e-7d6150e5beb7",
+      "question_text": "Please describe the health concern you would like to discuss today. (API demo)",
+      "asked_at": "2026-12-05T00:03:36.632Z",
+      "answer": {
+        "mode": "voice",
+        "stt_raw_text": "I've had a cough for three days and since yesterday I feel feverish.",
+        "sent_text": "I've had a cough for three days and since yesterday I feel feverish.",
+        "edited": false,
+        "audio_file": "audio/answer-01.webm",
+        "speech_language": "en-US",
+        "sent_at": "2026-12-05T00:03:36.639Z"
+      }
+    },
+    {
+      "index": 2,
+      "question_id": "352fbd88-12bf-403b-8eed-d4a14920fc33",
+      "question_text": "Is there anything else you would like to add? (API demo)",
+      "asked_at": "2026-12-05T00:03:36.706Z",
+      "answer": {
+        "mode": "voice",
+        "stt_raw_text": "It's worse at night and keeps me awake.",
+        "sent_text": "It's worse at night and keeps me awake.",
+        "edited": false,
+        "audio_file": "audio/answer-02.webm",
+        "speech_language": "en-US",
+        "sent_at": "2026-12-05T00:03:36.713Z"
+      }
+    },
+    {
+      "index": 3,
+      "question_id": "ab2d5ca3-c522-4e40-9571-d05ab5133a3a",
+      "question_text": "Is there anything else you would like to add? (API demo)",
+      "asked_at": "2026-12-05T00:03:36.773Z",
+      "answer": {
+        "mode": "voice",
+        "stt_raw_text": "Some yellow phlegm in the morning.",
+        "sent_text": "Some yellow phlegm in the morning.",
+        "edited": false,
+        "audio_file": "audio/answer-03.webm",
+        "speech_language": "en-US",
+        "sent_at": "2026-12-05T00:03:36.780Z"
+      }
+    }
+  ],
+  "reading_requests": [],
+  "alerts": [],
+  "patient_summary": {
+    "versions": [
+      {
+        "summary_id": "7160df1a-9f44-4d58-9d5d-bd2c6498a32d",
+        "version": 1,
+        "received_at": "2026-12-05T00:03:38.309Z",
+        "text": "I've had a cough for three days and since yesterday I feel feverish.\n\nIt's worse at night and keeps me awake.\n\nSome yellow phlegm in the morning.\n\nPlease check whether this summary is accurate."
+      }
+    ],
+    "replies": [
+      {
+        "mode": "voice",
+        "stt_raw_text": "Yes, that's correct",
+        "sent_text": "Yes, that's correct",
+        "edited": false,
+        "audio_file": "audio/summary-reply-01.webm",
+        "speech_language": "en-US",
+        "sent_at": "2026-12-05T00:03:38.382Z",
+        "summary_version": 1
+      }
+    ],
+    "confirmed_at": "2026-12-05T00:03:38.386Z"
+  },
+  "physician_summary": {
+    "received_at": "2026-12-05T00:03:38.392Z",
+    "text": "## Patient profile\n\n- Age: 34 years\n- Sex: female\n- Visit type: first\n- Pregnancy status: not pregnant\n\n## Subjective\n\n- History of present illness: I've had a cough for three days and since yesterday I feel feverish. It's worse at night and keeps me awake. Some yellow phlegm in the morning.\n\n## Objective\n\n- temperature 37.8 °C (quality unknown).\n- oxygen saturation 97% (quality unknown).\n- pulse 88 beats/min (quality unknown).\n- Recorded acquisition dates: 2026-12-05; exact times remain with the structured readings.\n\n## Safety and handoff metadata\n\n- Recorded route: not recorded.\n- Immediate action required: false.\n\n### Information to verify\n\n- The demo engine does not assess clinical completeness or measurement quality.\n\n- For clinician verification; factual S/O only. Full source, timing and audit data are retained separately."
+  },
+  "rating": {
+    "accuracy": 4,
+    "missing": "Did not ask about sick contacts.",
+    "wrong": "",
+    "notes": "",
+    "rated_at": "2026-12-05T00:03:38.392Z",
+    "rated_by": "Doctor (example)"
+  },
+  "errors": []
+}

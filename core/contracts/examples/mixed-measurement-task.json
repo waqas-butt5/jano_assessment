@@ -1,0 +1,52 @@
+{
+  "task": {
+    "consultation_id": "11111111-1111-4111-8111-111111111111",
+    "action": "request_measurement",
+    "status": "waiting_measurement",
+    "mearsument_request_id": "22222222-2222-4222-8222-222222222222",
+    "repeat_of_request_id": "33333333-3333-4333-8333-333333333333",
+    "metrics": ["bp_systolic", "bp_diastolic", "spo2", "heart_rate", "height_cm", "weight_kg"],
+    "repeat_measurement_ids": {
+      "bp_systolic": "44444444-4444-4444-8444-444444444444",
+      "bp_diastolic": "55555555-5555-4555-8555-555555555555"
+    },
+    "reason": "Your blood pressure readings need to be checked again. I also don't have readings for your oxygen level, pulse, height, and weight. Please ask the staff to help repeat those readings and take the missing measurements. Let me know when you have finished."
+  },
+  "partial_submission": {
+    "mearsument_request_id": "22222222-2222-4222-8222-222222222222",
+    "outcome": "not_completed",
+    "failure_reason": "Pulse, height and weight are unavailable.",
+    "measurements": [
+      {
+        "measurement_id": "66666666-6666-4666-8666-666666666666",
+        "metric": "bp_systolic",
+        "value": 120,
+        "unit": "mmHg",
+        "measured_at": "2026-12-01T09:00:00+08:00",
+        "device_id": "booth-bp",
+        "source": "device",
+        "repeat_of_measurement_id": "44444444-4444-4444-8444-444444444444"
+      },
+      {
+        "measurement_id": "77777777-7777-4777-8777-777777777777",
+        "metric": "bp_diastolic",
+        "value": 80,
+        "unit": "mmHg",
+        "measured_at": "2026-12-01T09:00:00+08:00",
+        "device_id": "booth-bp",
+        "source": "device",
+        "repeat_of_measurement_id": "55555555-5555-4555-8555-555555555555"
+      },
+      {
+        "measurement_id": "88888888-8888-4888-8888-888888888888",
+        "metric": "spo2",
+        "value": 98,
+        "unit": "%",
+        "measured_at": "2026-12-01T09:00:00+08:00",
+        "device_id": "booth-oximeter",
+        "source": "device",
+        "repeat_of_measurement_id": null
+      }
+    ]
+  }
+}

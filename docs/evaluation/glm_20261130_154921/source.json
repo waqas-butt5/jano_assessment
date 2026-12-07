@@ -1,0 +1,17 @@
+{
+  "source_batch": "batch_20261130_154921",
+  "source_directory": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261130_154921",
+  "interview_models": [
+    "glm-5.3-flashx"
+  ],
+  "scored": 21,
+  "total": 21,
+  "source_files": {
+    "scores_summary.md": "e24e0908878b242e83b658c32b1d06637af3a7100ab8ec9a758b9f58ba3682a6",
+    "scores_summary.json": "39f724e777c3504927082eff6237b2b5a879cf683fbc61e7ca5889f016c61f69"
+  },
+  "linked_source_evidence": {
+    "scores_detailed.md": "/mnt/data/jano-AI-interview/testing/batch/results/logs/batch_20261130_154921/scores_detailed.md"
+  },
+  "scope": "Static saved scores only. No rejudging, case profiles, raw consultations, credentials or test runners. Markdown evidence links point to this provenance map; original evidence stays in development. Score JSON is a byte-for-byte copy; only evidence-link targets are adjusted in Markdown."
+}

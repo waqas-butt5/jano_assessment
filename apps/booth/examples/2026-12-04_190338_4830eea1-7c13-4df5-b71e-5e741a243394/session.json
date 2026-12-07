@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "consultation_id": "4830eea1-7c13-4df5-b71e-5e741a243394",
+  "started_at": "2026-12-05T00:03:38.392Z",
+  "ended_at": "2026-12-05T00:03:41.338Z",
+  "end_state": "completed",
+  "app": {
+    "name": "example",
+    "version": "0.0.0"
+  },
+  "ai": {
+    "base_url": "http://127.0.0.1:8300",
+    "mode": "demo",
+    "profile": null
+  },
+  "consent": {
+    "ai_conversation": true,
+    "audio_recording": true,
+    "confirmed_by": "Doctor (example)",
+    "confirmed_at": "2026-12-05T00:03:38.392Z"
+  },
+  "patient": {
+    "age": 41,
+    "sex": "M",
+    "pregnancy_status": "not_applicable"
+  },
+  "initial_readings": [
+    {
+      "metric": "temperature_c",
+      "value": 38.1,
+      "unit": "°C"
+    }
+  ],
+  "turns": [
+    {
+      "index": 1,
+      "question_id": "f2ac90e2-c014-4e99-b925-dc515e967152",
+      "question_text": "Please describe the health concern you would like to discuss today. (API demo)",
+      "asked_at": "2026-12-05T00:03:38.473Z",
+      "answer": {
+        "mode": "voice",
+        "stt_raw_text": "I've had a fever and a sore throat.",
+        "sent_text": "I've had a fever and a sore throat.",
+        "edited": false,
+        "audio_file": "audio/answer-01.webm",
+        "speech_language": "en-US",
+        "sent_at": "2026-12-05T00:03:38.481Z"
+      }
+    },
+    {
+      "index": 2,
+      "question_id": "b61601ce-642f-4ceb-8326-d7a19c343161",
+      "question_text": "Is there anything else you would like to add? (API demo)",
+      "asked_at": "2026-12-05T00:03:38.545Z",
+      "answer": {
+        "mode": "voice",
+        "stt_raw_text": "It hurts to swallow.",
+        "sent_text": "It hurts to swallow.",
+        "edited": false,
+        "audio_file": "audio/answer-02.webm",
+        "speech_language": "en-US",
+        "sent_at": "2026-12-05T00:03:38.552Z"
+      }
+    },
+    {
+      "index": 3,
+      "question_id": "774fe92f-a974-4098-8c70-b54e095fd8b6",
+      "question_text": "Is there anything else you would like to add? (API demo)",
+      "asked_at": "2026-12-05T00:03:38.625Z",
+      "answer": {
+        "mode": "voice",
+        "stt_raw_text": "No cough.",
+        "sent_text": "No cough.",
+        "edited": false,
+        "audio_file": "audio/answer-03.webm",
+        "speech_language": "en-US",
+        "sent_at": "2026-12-05T00:03:38.633Z"
+      }
+    }
+  ],
+  "reading_requests": [],
+  "alerts": [],
+  "patient_summary": {
+    "versions": [
+      {
+        "summary_id": "89cc3696-2053-4611-ad94-41fd754abbb0",
+        "version": 1,
+        "received_at": "2026-12-05T00:03:40.158Z",
+        "text": "I've had a fever and a sore throat.\n\nIt hurts to swallow.\n\nNo cough.\n\nPlease check whether this summary is accurate."
+      },
+      {
+        "summary_id": "89cc3696-2053-4611-ad94-41fd754abbb0",
+        "version": 2,
+        "received_at": "2026-12-05T00:03:41.247Z",
+        "text": "I've had a fever and a sore throat.\n\nIt hurts to swallow.\n\nNo cough.\n\nPatient correction (pending manual review): No, the fever started yesterday, not three days ago.\n\nPlease check whether this summary is accurate."
+      }
+    ],
+    "replies": [
+      {
+        "mode": "voice",
+        "stt_raw_text": "No, the fever started yesterday, not three days ago.",
+        "sent_text": "No, the fever started yesterday, not three days ago.",
+        "edited": false,
+        "audio_file": "audio/summary-reply-01.webm",
+        "speech_language": "en-US",
+        "sent_at": "2026-12-05T00:03:40.230Z",
+        "summary_version": 1
+      },
+      {
+        "mode": "voice",
+        "stt_raw_text": "Yes, that's correct",
+        "sent_text": "Yes, that's correct",
+        "edited": false,
+        "audio_file": "audio/summary-reply-02.webm",
+        "speech_language": "en-US",
+        "sent_at": "2026-12-05T00:03:41.330Z",
+        "summary_version": 2
+      }
+    ],
+    "confirmed_at": "2026-12-05T00:03:41.334Z"
+  },
+  "physician_summary": {
+    "received_at": "2026-12-05T00:03:41.338Z",
+    "text": "## Patient profile\n\n- Age: 41 years\n- Sex: male\n- Visit type: first\n- Pregnancy status: not applicable\n\n## Subjective\n\n- History of present illness: I've had a fever and a sore throat. It hurts to swallow. No cough. Patient correction (pending manual review): No, the fever started yesterday, not three days ago.\n\n## Objective\n\n- temperature 38.1 °C (quality unknown).\n- Recorded acquisition dates: 2026-12-05; exact times remain with the structured readings.\n\n## Safety and handoff metadata\n\n- Recorded route: not recorded.\n- Immediate action required: false.\n\n### Information to verify\n\n- The demo engine does not assess clinical completeness or measurement quality.\n\n- For clinician verification; factual S/O only. Full source, timing and audit data are retained separately."
+  },
+  "rating": {
+    "accuracy": 3,
+    "missing": "",
+    "wrong": "",
+    "notes": "Correction listed separately.",
+    "rated_at": "2026-12-05T00:03:41.338Z",
+    "rated_by": "Doctor (example)"
+  },
+  "errors": []
+}

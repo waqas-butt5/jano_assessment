@@ -1,0 +1,123 @@
+{
+  "schema_version": "2.3-draft.1",
+  "generated_at": "2026-11-27T09:00:00+08:00",
+  "as_of": null,
+  "patient": {
+    "patient_id": "660e8400-e29b-41d4-a716-446655440000",
+    "age": 28,
+    "age_days": null,
+    "sex": "F",
+    "pregnancy_status": "not_pregnant",
+    "preferred_language": "en",
+    "summary": null,
+    "summary_generated_at": null,
+    "created_at": "2026-11-27T08:55:00+08:00",
+    "updated_at": "2026-11-27T08:55:00+08:00"
+  },
+  "todays_visit": {
+    "consultation_id": "660e8400-e29b-41d4-a716-446655440001",
+    "reason": null,
+    "visit_type": "first",
+    "ordered_lab_test_ids": []
+  },
+  "consent_recording": true,
+  "allergies": [],
+  "conditions": [],
+  "medications": [],
+  "family_history": [],
+  "social_history": [],
+  "recent_consultations": [],
+  "lab_results": [],
+  "changes_since_last_visit": [],
+  "follow_ups": [],
+  "documents": [],
+  "availability": {
+    "allergies": "not_recorded",
+    "conditions": "not_recorded",
+    "medications": "not_recorded",
+    "family_history": "not_recorded",
+    "social_history": "not_recorded",
+    "recent_consultations": "not_recorded",
+    "lab_results": "not_recorded",
+    "changes_since_last_visit": "not_recorded",
+    "follow_ups": "not_recorded",
+    "documents": "not_recorded"
+  },
+  "initial_measurements": {
+    "collection_id": "660e8400-e29b-41d4-a716-446655440029",
+    "outcome": "completed",
+    "failure_reason": null,
+    "measurements": [
+      {
+        "measurement_id": "660e8400-e29b-41d4-a716-446655440030",
+        "metric": "bp_systolic",
+        "value": 110,
+        "unit": "mmHg",
+        "measured_at": "2026-11-27T09:00:00+08:00",
+        "device_id": null,
+        "repeat_of_measurement_id": null,
+        "source": "manual"
+      },
+      {
+        "measurement_id": "660e8400-e29b-41d4-a716-446655440031",
+        "metric": "bp_diastolic",
+        "value": 70,
+        "unit": "mmHg",
+        "measured_at": "2026-11-27T09:00:00+08:00",
+        "device_id": null,
+        "repeat_of_measurement_id": null,
+        "source": "manual"
+      },
+      {
+        "measurement_id": "660e8400-e29b-41d4-a716-446655440032",
+        "metric": "spo2",
+        "value": 99,
+        "unit": "%",
+        "measured_at": "2026-11-27T09:00:00+08:00",
+        "device_id": null,
+        "repeat_of_measurement_id": null,
+        "source": "manual"
+      },
+      {
+        "measurement_id": "660e8400-e29b-41d4-a716-446655440033",
+        "metric": "heart_rate",
+        "value": 75,
+        "unit": "beats/min",
+        "measured_at": "2026-11-27T09:00:00+08:00",
+        "device_id": null,
+        "repeat_of_measurement_id": null,
+        "source": "manual"
+      },
+      {
+        "measurement_id": "660e8400-e29b-41d4-a716-446655440034",
+        "metric": "temperature_c",
+        "value": 36.8,
+        "unit": "°C",
+        "measured_at": "2026-11-27T09:00:00+08:00",
+        "device_id": null,
+        "repeat_of_measurement_id": null,
+        "source": "manual"
+      },
+      {
+        "measurement_id": "660e8400-e29b-41d4-a716-446655440035",
+        "metric": "height_cm",
+        "value": 165,
+        "unit": "cm",
+        "measured_at": "2026-11-27T09:00:00+08:00",
+        "device_id": null,
+        "repeat_of_measurement_id": null,
+        "source": "manual"
+      },
+      {
+        "measurement_id": "660e8400-e29b-41d4-a716-446655440036",
+        "metric": "weight_kg",
+        "value": 60,
+        "unit": "kg",
+        "measured_at": "2026-11-27T09:00:00+08:00",
+        "device_id": null,
+        "repeat_of_measurement_id": null,
+        "source": "manual"
+      }
+    ]
+  }
+}
