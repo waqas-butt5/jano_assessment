@@ -1,0 +1,46 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+mkdir -p .ai-data
+if [ ! -f booth.env ]; then
+  cp booth.env.example booth.env
+  echo "Created booth.env from booth.env.example"
+fi
+if [ ! -d node_modules ]; then
+  npm install
+fi
+npm run build
+APP_PORT=$(awk -F= '/^APP_PORT=/{print $2}' booth.env)
+APP_PORT=${APP_PORT:-3000}
+python tools/run_ai.py > .ai-data/run_ai.log 2>&1 &
+AI_PID=$!
+cleanup() {
+  kill -INT "$AI_PID" 2>/dev/null || true
+  kill "$NODE_PID" 2>/dev/null || true
+}
+trap cleanup EXIT INT TERM
+ready=0
+i=0
+while [ "$i" -lt 240 ]; do
+  if grep -q READY .ai-data/run_ai.log; then ready=1; break; fi
+  if ! kill -0 "$AI_PID" 2>/dev/null; then
+    echo "The AI service stopped while starting. See apps/booth/.ai-data/run_ai.log"
+    exit 1
+  fi
+  i=$((i + 1))
+  sleep 0.5
+done
+if [ "$ready" -ne 1 ]; then
+  echo "The AI service did not become ready."
+  exit 1
+fi
+npx next start -H 127.0.0.1 -p "$APP_PORT" &
+NODE_PID=$!
+sleep 0.5
+URL="http://127.0.0.1:${APP_PORT}"
+if command -v open >/dev/null 2>&1; then
+  open -a "Google Chrome" "$URL" || echo "Open $URL in Google Chrome"
+else
+  google-chrome "$URL" || echo "Open $URL in Google Chrome"
+fi
+wait "$NODE_PID"
