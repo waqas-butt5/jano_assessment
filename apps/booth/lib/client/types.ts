@@ -32,6 +32,11 @@ export type AnswerInput = {
   audioBase64: string | null;
 };
 
+export type ReadingsInput = {
+  readings: { metric: string; value: string }[];
+  failureReason: string | null;
+};
+
 export type StartInput = {
   confirmedBy: string;
   age: number;

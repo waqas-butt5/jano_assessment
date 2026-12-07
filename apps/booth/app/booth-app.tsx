@@ -4,12 +4,14 @@ import { TurnBanner } from '@/components/TurnBanner';
 import { Header } from '@/components/Header';
 import { Conversation } from '@/components/phases/Conversation';
 import { IntakeForm } from '@/components/phases/IntakeForm';
+import { MeasurementCard } from '@/components/phases/MeasurementCard';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { useSession } from '@/lib/client/useSession';
 
 export function BoothApp() {
-  const { view, health, busy, start, retry, sendAnswer, stopSession, acknowledgeStop, speechLanguage } = useSession();
+  const { view, health, busy, start, retry, sendAnswer, submitReadings, stopSession, acknowledgeStop, speechLanguage } =
+    useSession();
   const showStopSession = view.phase !== 'intake' && view.phase !== 'stopped';
 
   return (
@@ -46,6 +48,43 @@ export function BoothApp() {
               Next patient
             </Button>
           </Card>
+        ) : view.phase === 'measurement' && view.measurement ? (
+          <div className="flex flex-col gap-4">
+            {view.error?.retryable ? (
+              <div id="session-error" role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm">
+                <p>{view.error.message}</p>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="mt-3 min-h-11"
+                  disabled={busy}
+                  onClick={() => void retry()}
+                >
+                  Retry
+                </Button>
+              </div>
+            ) : null}
+            <div className="split">
+              <MeasurementCard
+                reason={view.measurement.reason}
+                metrics={view.measurement.metrics}
+                error={view.error && !view.error.retryable ? view.error.message : null}
+                busy={busy}
+                onSubmit={(readings, failureReason) => void submitReadings(readings, failureReason)}
+              />
+              <Card className="p-6">
+                <h2 className="mb-4 text-base font-semibold">Conversation so far</h2>
+                <ol className="flex list-decimal flex-col gap-4 pl-5 text-sm leading-relaxed">
+                  {view.transcript.map((turn, index) => (
+                    <li key={`${turn.question}-${index}`}>
+                      <p className="font-medium text-primary">{turn.question}</p>
+                      {turn.answer ? <p className="text-muted-foreground">{turn.answer}</p> : null}
+                    </li>
+                  ))}
+                </ol>
+              </Card>
+            </div>
+          </div>
         ) : view.phase === 'conversation' || view.phase === 'waiting' ? (
           <Conversation
             question={view.question}

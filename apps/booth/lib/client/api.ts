@@ -1,4 +1,4 @@
-import type { AnswerInput, BoothView, CloseReason, HealthStatus, StartInput } from './types';
+import type { AnswerInput, BoothView, CloseReason, HealthStatus, ReadingsInput, StartInput } from './types';
 
 export class ApiError extends Error {
   constructor(
@@ -92,5 +92,13 @@ export function closeSession(consultationId: string, reason: CloseReason, signal
   ) as Promise<BoothView>;
 }
 
-export type { AnswerInput };
+export function postMeasurements(consultationId: string, input: ReadingsInput, signal?: AbortSignal) {
+  return request(
+    `/api/sessions/${encodeURIComponent(consultationId)}/measurements`,
+    { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) },
+    120_000,
+  ) as Promise<BoothView>;
+}
+
+export type { AnswerInput, ReadingsInput };
 export { LOAD_ERROR };

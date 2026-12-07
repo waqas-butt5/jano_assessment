@@ -8,6 +8,7 @@ import {
   getCurrent,
   getHealth,
   postAnswer,
+  postMeasurements,
   retrySession,
   startSession,
   type AnswerInput,
@@ -189,5 +190,37 @@ export function useSession() {
     startBody.current = null;
   }, []);
 
-  return { view, health, busy, start, retry, sendAnswer, stopSession, acknowledgeStop, speechLanguage };
+  const submitReadings = useCallback(
+    async (readings: { metric: string; value: string }[], failureReason: string | null) => {
+      const current = viewRef.current;
+      if (!current.consultationId) return;
+      const ticket = ++generation.current;
+      setBusy(true);
+      try {
+        const next = await postMeasurements(
+          current.consultationId,
+          { readings, failureReason },
+          life.current?.signal,
+        );
+        if (generation.current !== ticket) return;
+        if (next.error) {
+          setView((prev) => ({ ...prev, consultationId: next.consultationId ?? prev.consultationId, error: next.error }));
+          return;
+        }
+        setView(next);
+      } catch (error) {
+        if (life.current?.signal.aborted || generation.current !== ticket) return;
+        if (isAbort(error)) {
+          applyFailure(new ApiError('The booth did not answer in time. Try again.', true));
+          return;
+        }
+        applyFailure(error);
+      } finally {
+        if (generation.current === ticket) setBusy(false);
+      }
+    },
+    [applyFailure],
+  );
+
+  return { view, health, busy, start, retry, sendAnswer, submitReadings, stopSession, acknowledgeStop, speechLanguage };
 }
