@@ -9,6 +9,11 @@ afterEach(() => {
   cleanup();
 });
 
+async function chooseSelectOption(label: RegExp, optionLabel: string) {
+  await userEvent.click(screen.getByLabelText(label));
+  await userEvent.click(screen.getByRole('option', { name: optionLabel }));
+}
+
 describe('IntakeForm', () => {
   it('blocks Play until consent and details are complete, and keeps values after a validation error', async () => {
     const onStart = vi.fn();
@@ -21,8 +26,8 @@ describe('IntakeForm', () => {
     await userEvent.click(screen.getByRole('checkbox', { name: /AI assistant/i }));
     await userEvent.type(screen.getByLabelText(/Doctor confirming consent/i), 'Dr. Reyes');
     await userEvent.type(screen.getByLabelText(/^Age/i), '34');
-    await userEvent.selectOptions(screen.getByLabelText(/^Sex/i), 'F');
-    await userEvent.selectOptions(screen.getByLabelText(/Pregnancy status/i), 'not_pregnant');
+    await chooseSelectOption(/^Sex/i, 'Female');
+    await chooseSelectOption(/Pregnancy status/i, 'Not pregnant');
     expect(play).toBeEnabled();
     await userEvent.type(screen.getByLabelText(/BP systolic/i), '120');
     await userEvent.click(play);
@@ -33,8 +38,9 @@ describe('IntakeForm', () => {
 
   it('forces pregnancy to not applicable for male patients', async () => {
     render(<IntakeForm busy={false} error={null} onStart={vi.fn()} />);
-    await userEvent.selectOptions(screen.getByLabelText(/^Sex/i), 'M');
-    expect(screen.getByLabelText(/Pregnancy status/i)).toHaveValue('not_applicable');
-    expect(screen.getByLabelText(/Pregnancy status/i)).toBeDisabled();
+    await chooseSelectOption(/^Sex/i, 'Male');
+    const pregnancy = screen.getByLabelText(/Pregnancy status/i);
+    expect(pregnancy).toHaveTextContent(/Not applicable/i);
+    expect(pregnancy).toBeDisabled();
   });
 });

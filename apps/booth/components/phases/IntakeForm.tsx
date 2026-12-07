@@ -38,8 +38,7 @@ type Pregnancy = (typeof PREGNANCY_OPTIONS)[number]['value'] | '';
 type Errors = Partial<Record<'consent' | 'doctor' | 'age' | 'sex' | 'pregnancy' | 'bp' | (typeof NUMERIC)[number]['id'], string>>;
 
 const fieldClass = 'min-h-11 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
-const selectClass =
-  'flex h-11 min-h-11 w-full rounded-md border border-input bg-background px-3 text-base shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50';
+const selectTriggerClass = 'h-11 min-h-11 focus-visible:ring-2 focus-visible:ring-offset-2';
 
 function wholeAge(value: string) {
   const trimmed = value.trim();
@@ -238,22 +237,29 @@ export function IntakeForm({
         </Card>
         <Card className="flex flex-col gap-2 p-4">
           <Label htmlFor={`${baseId}-sex`}>Sex</Label>
-          <select
-            id={`${baseId}-sex`}
-            value={sex}
-            onChange={(event) => changeSex(event.target.value)}
-            onBlur={() => reveal('sex')}
-            className={selectClass}
-            aria-invalid={errors.sex ? true : undefined}
-            aria-describedby={errors.sex ? `${baseId}-sex-error` : undefined}
+          <Select
+            value={sex || undefined}
+            onValueChange={(value) => {
+              changeSex(value);
+              reveal('sex');
+            }}
           >
-            <option value="">Choose</option>
-            {SEX_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
+            <SelectTrigger
+              id={`${baseId}-sex`}
+              className={selectTriggerClass}
+              aria-invalid={errors.sex ? true : undefined}
+              aria-describedby={errors.sex ? `${baseId}-sex-error` : undefined}
+            >
+              <SelectValue placeholder="Choose" />
+            </SelectTrigger>
+            <SelectContent>
+              {SEX_OPTIONS.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
           {errors.sex ? (
             <p id={`${baseId}-sex-error`} role="alert" className="text-sm text-destructive">
               {errors.sex}
@@ -262,23 +268,30 @@ export function IntakeForm({
         </Card>
         <Card className="flex flex-col gap-2 p-4">
           <Label htmlFor={`${baseId}-pregnancy`}>Pregnancy status</Label>
-          <select
-            id={`${baseId}-pregnancy`}
-            value={pregnancyValue}
+          <Select
+            value={pregnancyValue || undefined}
             disabled={sex === 'M'}
-            onChange={(event) => setPregnancy(event.target.value as Pregnancy)}
-            onBlur={() => reveal('pregnancy')}
-            className={selectClass}
-            aria-invalid={errors.pregnancy ? true : undefined}
-            aria-describedby={errors.pregnancy ? `${baseId}-pregnancy-error` : undefined}
+            onValueChange={(value) => {
+              setPregnancy(value as Pregnancy);
+              reveal('pregnancy');
+            }}
           >
-            <option value="">Choose</option>
-            {PREGNANCY_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
+            <SelectTrigger
+              id={`${baseId}-pregnancy`}
+              className={selectTriggerClass}
+              aria-invalid={errors.pregnancy ? true : undefined}
+              aria-describedby={errors.pregnancy ? `${baseId}-pregnancy-error` : undefined}
+            >
+              <SelectValue placeholder="Choose" />
+            </SelectTrigger>
+            <SelectContent>
+              {PREGNANCY_OPTIONS.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
           {errors.pregnancy ? (
             <p id={`${baseId}-pregnancy-error`} role="alert" className="text-sm text-destructive">
               {errors.pregnancy}
@@ -288,7 +301,7 @@ export function IntakeForm({
         <Card className="flex flex-col gap-2 p-4">
           <Label htmlFor={`${baseId}-speech`}>Speech language</Label>
           <Select value={speechLanguage} onValueChange={setSpeechLanguage}>
-            <SelectTrigger id={`${baseId}-speech`} className="h-11 min-h-11 focus-visible:ring-2 focus-visible:ring-offset-2">
+            <SelectTrigger id={`${baseId}-speech`} className={selectTriggerClass}>
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
