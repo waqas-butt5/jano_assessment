@@ -118,6 +118,13 @@ function whereFor(kind: string) {
   return 'message';
 }
 
+function isPhysicianSummaryNotReady(error: unknown) {
+  if (!(error instanceof AiError)) return false;
+  if (error.status === 404) return true;
+  if (error.status === 409 && (error.code === 'SUMMARY_NOT_READY' || error.code === 'SUMMARY_NOT_CONFIRMED')) return true;
+  return false;
+}
+
 function readDraft(call: AiCall): Draft {
   const draft = (call as AiCall & { draft?: Draft }).draft;
   return draft ?? { mode: 'typed', sttRaw: null, speechLanguage: null, audioFile: null };
@@ -269,7 +276,7 @@ export class ConsultationService {
           open.session.physician_summary = { received_at: stamp(), text: physicianText(summary) };
           open.live.waitingFor = null;
         } catch (error) {
-          if (!(error instanceof AiError && error.status === 404)) throw error;
+          if (!isPhysicianSummaryNotReady(error)) throw error;
         }
       }
       this.save(open);

@@ -64,6 +64,7 @@ describe('ConsultationService', () => {
     const sessionsDir = mkdtempSync(path.join(tmpdir(), 'booth-consult-'));
     const calls: Scripted[] = [];
     let chestPainPosts = 0;
+    let physicianSummaryGets = 0;
     const fetchImpl = (async (url: string, init?: RequestInit) => {
       const headers = new Headers(init?.headers);
       const body = init?.body ? JSON.parse(String(init.body)) as Record<string, unknown> : null;
@@ -98,6 +99,12 @@ describe('ConsultationService', () => {
       if (String(url).includes('/status')) return jsonResponse(200, { status: 'escalated' });
       if (String(url).includes('/testing/api/notifications')) return jsonResponse(200, []);
       if (String(url).includes('/physician_summary')) {
+        physicianSummaryGets += 1;
+        if (physicianSummaryGets === 1) {
+          return jsonResponse(409, {
+            error: { code: 'SUMMARY_NOT_READY', message: 'Physician summary is still being prepared.', retryable: false },
+          });
+        }
         return jsonResponse(200, { physician_summary_text: '## Patient profile\n\nChest pain.' });
       }
       throw new Error(`Unexpected ${url}`);
@@ -135,6 +142,12 @@ describe('ConsultationService', () => {
     });
     expect(alerted.phase).toBe('alert');
     expect(alerted.alert).toEqual({ level: 'L4', message: 'API demo alert; this is not a clinical assessment.' });
+
+    const errorsBeforePoll = findByConsultation(sessionsDir, created.consultationId!)!.session.errors.length;
+    const waiting = await booth.tick(created.consultationId!);
+    expect(waiting.error).toBeNull();
+    expect(waiting.phase).toBe('alert');
+    expect(findByConsultation(sessionsDir, created.consultationId!)!.session.errors).toHaveLength(errorsBeforePoll);
 
     const reviewed = await booth.tick(created.consultationId!);
     expect(reviewed.phase).toBe('doctor_review');
