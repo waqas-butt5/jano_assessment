@@ -16,6 +16,6 @@
     "plugins": [{ "name": "next" }],
     "paths": { "@/*": ["./*"] }
   },
-  "include": ["next-env.d.ts", "app", "components", "lib", "server", "vitest.config.ts", ".next/types/**/*.ts"],
+  "include": ["next-env.d.ts", "app", "components", "constants", "lib", "server", "types", "validations", "vitest.config.ts", ".next/types/**/*.ts"],
   "exclude": ["node_modules"]
 }

@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom/vitest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Conversation } from '@/components/phases/Conversation';
@@ -57,7 +58,11 @@ function mockFetchForCurrent(current: BoothView) {
 }
 
 function SessionHarness() {
-  const { view, busy, retry, sendAnswer, speechLanguage } = useSession();
+  const { view, sessionReady, busy, retry, sendAnswer, speechLanguage } = useSession();
+
+  if (!sessionReady) {
+    return <p role="status">Loading session…</p>;
+  }
 
   if (view.phase === 'conversation' && view.question) {
     return (
@@ -112,5 +117,64 @@ describe('useSession resume after refresh', () => {
     mockFetchForCurrent(intakeView());
     render(<SessionHarness />);
     expect(await screen.findByText('Nothing is recorded until consent is confirmed.')).toBeInTheDocument();
+  });
+
+  it('classifies TimeoutError as a timeout and refreshes AI health status on failure', async () => {
+    let healthCalls = 0;
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL) => {
+        const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+        if (url.includes('/api/health')) {
+          healthCalls += 1;
+          const ai = healthCalls === 1 ? 'up' : 'down';
+          return new Response(JSON.stringify({ ai, mode: 'demo', message: '' }), {
+            status: 200,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        }
+        if (url.includes('/api/sessions/current')) {
+          return new Response(JSON.stringify(conversationView()), {
+            status: 200,
+            headers: { 'Content-Type': 'application/json' },
+          });
+        }
+        if (url.includes('/answers')) {
+          throw new DOMException('The operation timed out.', 'TimeoutError');
+        }
+        throw new Error(`Unexpected fetch: ${url}`);
+      }),
+    );
+
+    function TimeoutHarness() {
+      const { view, health, sessionReady, sendAnswer } = useSession();
+      if (!sessionReady) return null;
+      return (
+        <div>
+          <span data-testid="ai-state">{health?.ai ?? 'unknown'}</span>
+          {view.error ? <p role="alert">{view.error.message}</p> : null}
+          <button
+            type="button"
+            onClick={() =>
+              void sendAnswer({
+                text: 'hello',
+                mode: 'typed',
+                sttRaw: null,
+                speechLanguage: null,
+                audioBase64: null,
+              }).catch(() => {})
+            }
+          >
+            Trigger send
+          </button>
+        </div>
+      );
+    }
+
+    render(<TimeoutHarness />);
+    expect(await screen.findByTestId('ai-state')).toHaveTextContent('up');
+    await userEvent.click(screen.getByRole('button', { name: 'Trigger send' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('The booth did not answer in time. Try again.');
+    await waitFor(() => expect(screen.getByTestId('ai-state')).toHaveTextContent('down'));
   });
 });

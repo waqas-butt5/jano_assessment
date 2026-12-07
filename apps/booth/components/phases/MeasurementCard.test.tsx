@@ -19,6 +19,7 @@ describe('MeasurementCard', () => {
       <MeasurementCard reason={REASON} metrics={METRICS} error={null} busy={false} onSubmit={onSubmit} />,
     );
 
+    expect(screen.getByText(/AI requests readings/i)).toBeInTheDocument();
     expect(screen.getByText(REASON)).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Save readings' }));
@@ -58,6 +59,6 @@ describe('MeasurementCard', () => {
       />,
     );
     expect(screen.getByRole('alert')).toHaveTextContent('The AI service is not responding...');
-    expect(screen.getByLabelText(/BP systolic/i)).toHaveValue('148');
+    expect(screen.getByLabelText(/BP systolic/i)).toHaveValue(148);
   });
 });

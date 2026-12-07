@@ -6,7 +6,7 @@ export default defineConfig({
   resolve: { alias: { '@': path.resolve('.') } },
   css: { postcss: { plugins: [] } },
   test: {
-    include: ['server/**/*.test.ts', 'lib/**/*.test.ts', 'lib/**/*.test.tsx', 'components/**/*.test.tsx', 'app/**/*.test.tsx'],
+    include: ['server/**/*.test.ts', 'lib/**/*.test.ts', 'lib/**/*.test.tsx', 'validations/**/*.test.ts', 'components/**/*.test.tsx', 'app/**/*.test.tsx'],
     setupFiles: ['./vitest.setup.ts'],
   },
 });

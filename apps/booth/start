@@ -12,7 +12,20 @@ fi
 npm run build
 APP_PORT=$(awk -F= '/^APP_PORT=/{print $2}' booth.env)
 APP_PORT=${APP_PORT:-3000}
-python tools/run_ai.py > .ai-data/run_ai.log 2>&1 &
+PYTHON=${BOOTH_PYTHON:-}
+if [ -z "$PYTHON" ]; then
+  for bin in python3.12 python3.11 python3 python; do
+    if command -v "$bin" >/dev/null 2>&1; then
+      PYTHON=$bin
+      break
+    fi
+  done
+fi
+if [ -z "$PYTHON" ]; then
+  echo "Python 3.11+ is required (install python3 or set BOOTH_PYTHON)."
+  exit 1
+fi
+"$PYTHON" tools/run_ai.py > .ai-data/run_ai.log 2>&1 &
 AI_PID=$!
 cleanup() {
   kill -INT "$AI_PID" 2>/dev/null || true

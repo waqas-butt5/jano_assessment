@@ -1,4 +1,11 @@
-import type { AnswerInput, BoothView, CloseReason, FinishInput, HealthStatus, ReadingsInput, StartInput } from './types';
+import {
+  API_LONG_TIMEOUT_MS,
+  API_SHORT_TIMEOUT_MS,
+  DEFAULT_REQUEST_ERROR,
+  LOAD_ERROR,
+  REACH_ERROR,
+} from '@/constants';
+import type { AnswerInput, BoothView, CloseReason, FinishInput, HealthStatus, ReadingsInput, StartInput } from '@/types';
 
 export class ApiError extends Error {
   constructor(
@@ -10,9 +17,6 @@ export class ApiError extends Error {
     this.name = 'ApiError';
   }
 }
-
-const LOAD_ERROR = 'The booth could not load the session in progress.';
-const REACH_ERROR = 'The booth could not reach the server. Try again.';
 
 function timeoutSignal(parent: AbortSignal | undefined, ms: number) {
   const timeout = typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(ms) : undefined;
@@ -46,14 +50,15 @@ async function request(path: string, init: RequestInit, ms: number): Promise<unk
       headers: { Accept: 'application/json', ...init.headers },
     });
   } catch (error) {
-    if (error instanceof Error && error.name === 'AbortError') throw error;
+    const name = typeof error === 'object' && error !== null && 'name' in error ? (error as { name?: unknown }).name : null;
+    if (name === 'AbortError' || name === 'TimeoutError') throw error;
     throw new ApiError(REACH_ERROR, true);
   }
   const body = await readBody(response);
   if (!response.ok) {
     const parsed = errorBody(body);
     throw new ApiError(
-      parsed?.message ?? 'The request could not be completed.',
+      parsed?.message ?? DEFAULT_REQUEST_ERROR,
       parsed?.retryable ?? response.status >= 500,
       parsed?.reminder ?? false,
     );
@@ -62,30 +67,34 @@ async function request(path: string, init: RequestInit, ms: number): Promise<unk
 }
 
 export function getHealth(signal?: AbortSignal) {
-  return request('/api/health', { method: 'GET', signal }, 10_000) as Promise<HealthStatus>;
+  return request('/api/health', { method: 'GET', signal }, API_SHORT_TIMEOUT_MS) as Promise<HealthStatus>;
 }
 
 export function getCurrent(signal?: AbortSignal) {
-  return request('/api/sessions/current', { method: 'GET', signal }, 10_000) as Promise<BoothView>;
+  return request('/api/sessions/current', { method: 'GET', signal }, API_SHORT_TIMEOUT_MS) as Promise<BoothView>;
 }
 
 export function startSession(input: StartInput, signal?: AbortSignal) {
   return request(
     '/api/sessions',
     { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) },
-    120_000,
+    API_LONG_TIMEOUT_MS,
   ) as Promise<BoothView>;
 }
 
 export function retrySession(consultationId: string, signal?: AbortSignal) {
-  return request(`/api/sessions/${encodeURIComponent(consultationId)}/retry`, { method: 'POST', signal }, 120_000) as Promise<BoothView>;
+  return request(
+    `/api/sessions/${encodeURIComponent(consultationId)}/retry`,
+    { method: 'POST', signal },
+    API_LONG_TIMEOUT_MS,
+  ) as Promise<BoothView>;
 }
 
 export function postAnswer(consultationId: string, input: AnswerInput, signal?: AbortSignal) {
   return request(
     `/api/sessions/${encodeURIComponent(consultationId)}/answers`,
     { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) },
-    120_000,
+    API_LONG_TIMEOUT_MS,
   ) as Promise<BoothView>;
 }
 
@@ -93,7 +102,7 @@ export function closeSession(consultationId: string, reason: CloseReason, signal
   return request(
     `/api/sessions/${encodeURIComponent(consultationId)}/close`,
     { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ reason }) },
-    120_000,
+    API_LONG_TIMEOUT_MS,
   ) as Promise<BoothView>;
 }
 
@@ -101,7 +110,7 @@ export function postMeasurements(consultationId: string, input: ReadingsInput, s
   return request(
     `/api/sessions/${encodeURIComponent(consultationId)}/measurements`,
     { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) },
-    120_000,
+    API_LONG_TIMEOUT_MS,
   ) as Promise<BoothView>;
 }
 
@@ -109,19 +118,23 @@ export function postSummaryReply(consultationId: string, input: AnswerInput, sig
   return request(
     `/api/sessions/${encodeURIComponent(consultationId)}/summary-replies`,
     { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) },
-    120_000,
+    API_LONG_TIMEOUT_MS,
   ) as Promise<BoothView>;
 }
 
 export function postTick(consultationId: string, signal?: AbortSignal) {
-  return request(`/api/sessions/${encodeURIComponent(consultationId)}/tick`, { method: 'POST', signal }, 120_000) as Promise<BoothView>;
+  return request(
+    `/api/sessions/${encodeURIComponent(consultationId)}/tick`,
+    { method: 'POST', signal },
+    API_LONG_TIMEOUT_MS,
+  ) as Promise<BoothView>;
 }
 
 export function postFinish(consultationId: string, input: FinishInput, signal?: AbortSignal) {
   return request(
     `/api/sessions/${encodeURIComponent(consultationId)}/finish`,
     { method: 'POST', signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(input) },
-    120_000,
+    API_LONG_TIMEOUT_MS,
   ) as Promise<BoothView>;
 }
 

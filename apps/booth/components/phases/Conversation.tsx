@@ -1,33 +1,16 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { SpeakBox } from '@/components/SpeakBox';
-import { WaitingPanel } from '@/components/WaitingPanel';
+import { Volume2, VolumeX } from 'lucide-react';
+import { SpeakBox } from '@/components/booth/SpeakBox';
+import { WaitingPanel } from '@/components/booth/WaitingPanel';
+import { ErrorBanner } from '@/components/common/ErrorBanner';
+import { SectionPanel } from '@/components/layout/SectionPanel';
+import { TranscriptList } from '@/components/layout/TranscriptList';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import type { AnswerInput } from '@/lib/client/api';
-
-type ConversationProps = {
-  question: { id: string; text: string; number: number } | null;
-  transcript: { question: string; answer: string | null }[];
-  phase: 'conversation' | 'waiting';
-  polling: boolean;
-  statusMessage: string | null;
-  error: { message: string; retryable: boolean } | null;
-  busy: boolean;
-  language: string;
-  onSend: (input: AnswerInput) => void | Promise<void>;
-  onRetry: () => void;
-};
-
-async function audioToBase64(blob: Blob | null) {
-  if (!blob || blob.size === 0) return null;
-  const buffer = await blob.arrayBuffer();
-  const bytes = new Uint8Array(buffer);
-  let binary = '';
-  for (const byte of bytes) binary += String.fromCharCode(byte);
-  return btoa(binary);
-}
+import { SLOW_POLL_THRESHOLD_MS } from '@/constants';
+import { audioToBase64 } from '@/lib/speech';
+import type { ConversationProps } from '@/types';
 
 export function Conversation({
   question,
@@ -46,17 +29,55 @@ export function Conversation({
   const [audio, setAudio] = useState<Blob | null>(null);
   const [usedVoice, setUsedVoice] = useState(false);
   const [slow, setSlow] = useState(false);
+  const [canReadAloud, setCanReadAloud] = useState(false);
+  const [readingAloud, setReadingAloud] = useState(false);
   const waiting = phase === 'waiting' || polling;
   const inputsDisabled = waiting || busy;
+
+  useEffect(() => {
+    setCanReadAloud(typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined');
+  }, []);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    setReadingAloud(false);
+    return () => {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, [question?.id]);
 
   useEffect(() => {
     if (!polling) {
       setSlow(false);
       return;
     }
-    const timer = window.setTimeout(() => setSlow(true), 5000);
+    const timer = window.setTimeout(() => setSlow(true), SLOW_POLL_THRESHOLD_MS);
     return () => window.clearTimeout(timer);
   }, [polling]);
+
+  const toggleReadAloud = () => {
+    if (!question || !canReadAloud || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+    if (readingAloud) {
+      window.speechSynthesis.cancel();
+      setReadingAloud(false);
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(question.text);
+      utterance.lang = language;
+      utterance.onend = () => setReadingAloud(false);
+      utterance.onerror = () => setReadingAloud(false);
+      setReadingAloud(true);
+      window.speechSynthesis.speak(utterance);
+    } catch {
+      setReadingAloud(false);
+    }
+  };
 
   const send = async () => {
     const text = answer.trim();
@@ -80,23 +101,48 @@ export function Conversation({
   };
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-6">
       {error ? (
-        <div id="session-error" role="alert" className="rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm">
-          <p>{error.message}</p>
-          {error.retryable ? (
-            <Button type="button" variant="outline" className="mt-3 min-h-11" disabled={busy} onClick={() => void onRetry()}>
-              Retry
-            </Button>
-          ) : null}
-        </div>
+        <ErrorBanner
+          id="session-error"
+          message={error.message}
+          retryable={error.retryable}
+          busy={busy}
+          onRetry={onRetry}
+        />
       ) : null}
-      <div className="split">
-        <div className="flex flex-col gap-4">
+      <div className="split min-h-0">
+        <div className="flex min-h-0 flex-col gap-4">
           {question ? (
-            <Card className="p-6">
-              <h1 className="text-2xl font-semibold leading-snug">{question.text}</h1>
-            </Card>
+            <div className="panel panel-padding flex flex-col gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="text-overline uppercase tracking-wide text-primary">
+                  AI asks · Question {question.number}
+                </p>
+                {canReadAloud ? (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="h-10 gap-2 rounded-lg px-3.5 text-caption"
+                    onClick={toggleReadAloud}
+                  >
+                    {readingAloud ? (
+                      <>
+                        <VolumeX className="size-4" aria-hidden="true" />
+                        Stop reading
+                      </>
+                    ) : (
+                      <>
+                        <Volume2 className="size-4" aria-hidden="true" />
+                        Read aloud
+                      </>
+                    )}
+                  </Button>
+                ) : null}
+              </div>
+              <h1 className="text-display leading-snug">{question.text}</h1>
+            </div>
           ) : null}
           <SpeakBox
             language={language}
@@ -106,30 +152,25 @@ export function Conversation({
             onRaw={setSttRaw}
             onAudio={setAudio}
             onVoiceUsed={() => setUsedVoice(true)}
+            actions={
+              <Button
+                type="button"
+                size="lg"
+                className="min-h-12 rounded-[10px] px-6 font-semibold"
+                disabled={inputsDisabled || !answer.trim()}
+                aria-busy={busy || undefined}
+                onClick={() => void send()}
+              >
+                {busy ? 'Sending…' : 'Send answer'}
+              </Button>
+            }
           />
-          <div className="flex justify-end">
-            <Button
-              type="button"
-              className="min-h-11"
-              disabled={inputsDisabled || !answer.trim()}
-              aria-busy={busy || undefined}
-              onClick={() => void send()}
-            >
-              {busy ? 'Sending…' : 'Send answer'}
-            </Button>
-          </div>
         </div>
-        <Card className="p-6">
-          <h2 className="mb-4 text-base font-semibold">Conversation so far</h2>
-          <ol className="flex list-decimal flex-col gap-4 pl-5 text-sm leading-relaxed">
-            {transcript.map((turn, index) => (
-              <li key={`${turn.question}-${index}`}>
-                <p className="font-medium text-primary">{turn.question}</p>
-                {turn.answer ? <p className="text-muted-foreground">{turn.answer}</p> : null}
-              </li>
-            ))}
-          </ol>
-        </Card>
+        <SectionPanel title="Conversation so far" className="min-h-0 gap-4 overflow-hidden">
+          <div className="min-h-0 overflow-y-auto pr-1">
+            <TranscriptList transcript={transcript} />
+          </div>
+        </SectionPanel>
       </div>
       {waiting ? <WaitingPanel message={statusMessage} slow={slow} /> : null}
     </div>

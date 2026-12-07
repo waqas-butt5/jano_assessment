@@ -78,6 +78,18 @@ python apps/booth/tools/check_session.py --all <SESSIONS_DIR>
 
 Use `python3` if `python` is not on your PATH.
 
+## Browser tests (Playwright)
+
+From `apps/booth/`:
+
+```bash
+npm run test:e2e
+```
+
+The first run installs Chromium if needed. Tests start the demo AI service and Next.js dev server automatically (isolated sessions under `.e2e-sessions/`). Set `PLAYWRIGHT_REUSE_SERVER=1` to reuse an already-running booth on port 3000.
+
+Requires Python **3.11+** on your PATH (`python3.12` is tried first). Override with `BOOTH_PYTHON=/path/to/python3.12`.
+
 ## Limitations
 
 - No list of past sessions in the UI.

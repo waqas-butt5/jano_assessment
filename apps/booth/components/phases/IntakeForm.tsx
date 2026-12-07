@@ -1,107 +1,70 @@
 'use client';
 
 import { useId, useRef, useState } from 'react';
+import { Play } from 'lucide-react';
+import { ErrorBanner } from '@/components/common/ErrorBanner';
+import { PageHeading } from '@/components/layout/PageHeading';
+import { SectionPanel } from '@/components/layout/SectionPanel';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import type { StartInput } from '@/lib/client/types';
-import { METRICS } from '@/lib/metrics';
-
-const CONSENT_VOICE = 'The patient agrees to their voice being recorded and stored with this session.';
-const CONSENT_AI =
-  'The patient understands they will talk with an AI assistant before seeing the doctor, and can stop at any time.';
-const AGE_MESSAGE = 'Enter age as a whole number from 0 to 130.';
-const READING_MESSAGE = 'Enter a number, or leave the reading blank. Do not use 0.';
-const BP_MESSAGE = 'Blood pressure needs both numbers, or leave both blank.';
-
-const SEX_OPTIONS = [
-  { value: 'F', label: 'Female' },
-  { value: 'M', label: 'Male' },
-  { value: 'other', label: 'Other' },
-  { value: 'unknown', label: 'Not provided' },
-] as const;
-
-const PREGNANCY_OPTIONS = [
-  { value: 'not_pregnant', label: 'Not pregnant' },
-  { value: 'pregnant', label: 'Pregnant' },
-  { value: 'not_applicable', label: 'Not applicable' },
-  { value: 'prefer_not_to_say', label: 'Prefer not to say' },
-] as const;
-
-const NUMERIC = METRICS.filter((item) => item.numeric);
-
-type Sex = (typeof SEX_OPTIONS)[number]['value'] | '';
-type Pregnancy = (typeof PREGNANCY_OPTIONS)[number]['value'] | '';
-type Errors = Partial<Record<'consent' | 'doctor' | 'age' | 'sex' | 'pregnancy' | 'bp' | (typeof NUMERIC)[number]['id'], string>>;
+import {
+  AGE_MAX,
+  AGE_MIN,
+  CONSENT_AI,
+  CONSENT_VOICE,
+  DEFAULT_SPEECH_LANGUAGE,
+  NUMERIC_METRICS,
+  PREGNANCY_OPTIONS,
+  SEX_OPTIONS,
+  SPEECH_LANGUAGE_OPTIONS,
+} from '@/constants';
+import type { IntakeFormErrors, IntakeFormProps, IntakePregnancy, IntakeSex, StartInput } from '@/types';
+import { isValidAgeString, validateIntakeForm } from '@/validations';
 
 const fieldClass = 'min-h-11 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2';
 const selectTriggerClass = 'h-11 min-h-11 focus-visible:ring-2 focus-visible:ring-offset-2';
 
-function wholeAge(value: string) {
-  const trimmed = value.trim();
-  if (!/^\d+$/.test(trimmed)) return false;
-  const age = Number(trimmed);
-  return age >= 0 && age <= 130;
-}
-
-function readingProblem(value: string) {
-  const trimmed = value.trim();
-  if (!trimmed) return false;
-  if (!/^\d+(\.\d+)?$/.test(trimmed) || Number(trimmed) === 0) return true;
-  return false;
-}
-
-export function IntakeForm({
-  busy,
-  error,
-  onStart,
-}: {
-  busy: boolean;
-  error: string | null;
-  onStart: (input: StartInput) => void;
-}) {
+export function IntakeForm({ busy, error, onStart }: IntakeFormProps) {
   const baseId = useId();
   const [voice, setVoice] = useState(false);
   const [assistant, setAssistant] = useState(false);
   const [doctor, setDoctor] = useState('');
   const [age, setAge] = useState('');
-  const [sex, setSex] = useState<Sex>('');
-  const [pregnancy, setPregnancy] = useState<Pregnancy>('');
-  const [speechLanguage, setSpeechLanguage] = useState('en-US');
+  const [sex, setSex] = useState<IntakeSex>('');
+  const [pregnancy, setPregnancy] = useState<IntakePregnancy>('');
+  const [speechLanguage, setSpeechLanguage] = useState(DEFAULT_SPEECH_LANGUAGE);
   const [readings, setReadings] = useState<Record<string, string>>(() =>
-    Object.fromEntries(NUMERIC.map((item) => [item.id, ''])),
+    Object.fromEntries(NUMERIC_METRICS.map((item) => [item.id, ''])),
   );
-  const [errors, setErrors] = useState<Errors>({});
+  const [errors, setErrors] = useState<IntakeFormErrors>({});
   const submitLock = useRef(false);
 
-  const pregnancyValue: Pregnancy = sex === 'M' ? 'not_applicable' : pregnancy;
-  const ready = voice && assistant && doctor.trim() !== '' && wholeAge(age) && sex !== '' && pregnancyValue !== '';
+  const pregnancyValue: IntakePregnancy = sex === 'M' ? 'not_applicable' : pregnancy;
+  const ready = voice && assistant && doctor.trim() !== '' && isValidAgeString(age) && sex !== '' && pregnancyValue !== '';
 
-  function collect(): Errors {
-    const next: Errors = {};
-    if (!voice || !assistant) next.consent = 'Confirm both consent statements to start.';
-    if (!doctor.trim()) next.doctor = "Enter the doctor's name or role.";
-    if (!wholeAge(age)) next.age = AGE_MESSAGE;
-    if (!sex) next.sex = 'Choose sex.';
-    if (sex !== 'M' && !pregnancy) next.pregnancy = 'Choose pregnancy status.';
-    for (const metric of NUMERIC) {
-      if (readingProblem(readings[metric.id] ?? '')) next[metric.id] = READING_MESSAGE;
-    }
-    const systolic = (readings.bp_systolic ?? '').trim();
-    const diastolic = (readings.bp_diastolic ?? '').trim();
-    if ((systolic === '') !== (diastolic === '')) next.bp = BP_MESSAGE;
-    return next;
+  function collect(): IntakeFormErrors {
+    return validateIntakeForm({ voice, assistant, doctor, age, sex, pregnancy, readings });
   }
 
-  function reveal(key: keyof Errors) {
+  function reveal(key: keyof IntakeFormErrors) {
     const next = collect();
     setErrors((current) => {
       const copy = { ...current };
       if (next[key]) copy[key] = next[key];
       else delete copy[key];
+      return copy;
+    });
+  }
+
+  function syncConsentError(nextVoice: boolean, nextAssistant: boolean) {
+    setErrors((current) => {
+      if (!current.consent) return current;
+      if (!nextVoice || !nextAssistant) return current;
+      const copy = { ...current };
+      delete copy.consent;
       return copy;
     });
   }
@@ -120,7 +83,7 @@ export function IntakeForm({
         sex: sexValue,
         pregnancyStatus: sexValue === 'M' ? 'not_applicable' : (pregnancy as StartInput['pregnancyStatus']),
         speechLanguage,
-        readings: NUMERIC.filter((item) => (readings[item.id] ?? '').trim() !== '').map((item) => ({
+        readings: NUMERIC_METRICS.filter((item) => (readings[item.id] ?? '').trim() !== '').map((item) => ({
           metric: item.id,
           value: (readings[item.id] ?? '').trim(),
         })),
@@ -131,7 +94,7 @@ export function IntakeForm({
   }
 
   function changeSex(value: string) {
-    const next = value as Sex;
+    const next = value as IntakeSex;
     setSex(next);
     if (next === 'M') setPregnancy('not_applicable');
     else setPregnancy((current) => (current === 'not_applicable' ? '' : current));
@@ -148,228 +111,285 @@ export function IntakeForm({
       aria-label="New session"
       className="flex flex-col gap-6"
       autoComplete="off"
+      noValidate
       onSubmit={(event) => {
         event.preventDefault();
         submit();
       }}
     >
-      <div className="flex flex-col gap-2">
-        <h1 className="text-2xl font-semibold tracking-tight">New session</h1>
-        <p className="text-muted-foreground">Nothing is recorded until consent is confirmed.</p>
-      </div>
-      {error ? (
-        <p id="session-error" role="alert" className="text-sm text-destructive">
-          {error}
-        </p>
-      ) : null}
-      <div className="grid gap-4 lg:grid-cols-2">
-        <h2 className="text-base font-semibold lg:col-span-2">Consent</h2>
-        <Card className="p-4 lg:col-span-2">
+      <PageHeading title="New session" description="Nothing is recorded until consent is confirmed." />
+      {error ? <ErrorBanner id="session-error" message={error} retryable={false} /> : null}
+      <div className="grid gap-6 lg:grid-cols-2">
+        <SectionPanel title="Consent" className="flex flex-col gap-4 lg:min-h-[28rem]">
           <div className="flex items-start gap-3">
             <Checkbox
               id={`${baseId}-voice`}
               checked={voice}
-              onCheckedChange={(checked) => setVoice(checked === true)}
+              onCheckedChange={(checked) => {
+                const nextVoice = checked === true;
+                setVoice(nextVoice);
+                syncConsentError(nextVoice, assistant);
+              }}
               onBlur={() => reveal('consent')}
-              className="mt-0.5 h-11 w-11 focus-visible:ring-2 focus-visible:ring-offset-2"
+              className="mt-1 size-[1.375rem] shrink-0 focus-visible:ring-2 focus-visible:ring-offset-2"
               aria-describedby={errors.consent ? `${baseId}-consent-error` : undefined}
             />
-            <Label htmlFor={`${baseId}-voice`} className="text-base font-normal leading-snug">
+            <Label htmlFor={`${baseId}-voice`} className="text-body font-normal leading-snug">
               {CONSENT_VOICE}
             </Label>
           </div>
-        </Card>
-        <Card className="p-4 lg:col-span-2">
           <div className="flex items-start gap-3">
             <Checkbox
               id={`${baseId}-assistant`}
               checked={assistant}
-              onCheckedChange={(checked) => setAssistant(checked === true)}
+              onCheckedChange={(checked) => {
+                const nextAssistant = checked === true;
+                setAssistant(nextAssistant);
+                syncConsentError(voice, nextAssistant);
+              }}
               onBlur={() => reveal('consent')}
-              className="mt-0.5 h-11 w-11 focus-visible:ring-2 focus-visible:ring-offset-2"
+              className="mt-1 size-[1.375rem] shrink-0 focus-visible:ring-2 focus-visible:ring-offset-2"
               aria-describedby={errors.consent ? `${baseId}-consent-error` : undefined}
             />
-            <Label htmlFor={`${baseId}-assistant`} className="text-base font-normal leading-snug">
+            <Label htmlFor={`${baseId}-assistant`} className="text-body font-normal leading-snug">
               {CONSENT_AI}
             </Label>
           </div>
           {errors.consent ? (
-            <p id={`${baseId}-consent-error`} role="alert" className="mt-3 text-sm text-destructive">
+            <p id={`${baseId}-consent-error`} role="alert" className="text-caption text-destructive">
               {errors.consent}
             </p>
           ) : null}
-        </Card>
-        <Card className="flex flex-col gap-2 p-4">
-          <Label htmlFor={`${baseId}-doctor`}>Doctor confirming consent</Label>
-          <Input
-            id={`${baseId}-doctor`}
-            value={doctor}
-            onChange={(event) => setDoctor(event.target.value)}
-            onBlur={() => reveal('doctor')}
-            className={fieldClass}
-            aria-invalid={errors.doctor ? true : undefined}
-            aria-describedby={errors.doctor ? `${baseId}-doctor-error` : undefined}
-          />
-          {errors.doctor ? (
-            <p id={`${baseId}-doctor-error`} role="alert" className="text-sm text-destructive">
-              {errors.doctor}
-            </p>
-          ) : null}
-        </Card>
-        <h2 className="text-base font-semibold lg:col-span-2">Patient details</h2>
-        <Card className="flex flex-col gap-2 p-4">
-          <Label htmlFor={`${baseId}-age`}>Age</Label>
-          <Input
-            id={`${baseId}-age`}
-            inputMode="numeric"
-            value={age}
-            onChange={(event) => setAge(event.target.value)}
-            onBlur={() => reveal('age')}
-            className={fieldClass}
-            aria-invalid={errors.age ? true : undefined}
-            aria-describedby={errors.age ? `${baseId}-age-error` : undefined}
-          />
-          {errors.age ? (
-            <p id={`${baseId}-age-error`} role="alert" className="text-sm text-destructive">
-              {errors.age}
-            </p>
-          ) : null}
-        </Card>
-        <Card className="flex flex-col gap-2 p-4">
-          <Label htmlFor={`${baseId}-sex`}>Sex</Label>
-          <Select
-            value={sex || undefined}
-            onValueChange={(value) => {
-              changeSex(value);
-              reveal('sex');
-            }}
-          >
-            <SelectTrigger
-              id={`${baseId}-sex`}
-              className={selectTriggerClass}
-              aria-invalid={errors.sex ? true : undefined}
-              aria-describedby={errors.sex ? `${baseId}-sex-error` : undefined}
-            >
-              <SelectValue placeholder="Choose" />
-            </SelectTrigger>
-            <SelectContent>
-              {SEX_OPTIONS.map((option) => (
-                <SelectItem key={option.value} value={option.value}>
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {errors.sex ? (
-            <p id={`${baseId}-sex-error`} role="alert" className="text-sm text-destructive">
-              {errors.sex}
-            </p>
-          ) : null}
-        </Card>
-        <Card className="flex flex-col gap-2 p-4">
-          <Label htmlFor={`${baseId}-pregnancy`}>Pregnancy status</Label>
-          <Select
-            value={pregnancyValue || undefined}
-            disabled={sex === 'M'}
-            onValueChange={(value) => {
-              setPregnancy(value as Pregnancy);
-              reveal('pregnancy');
-            }}
-          >
-            <SelectTrigger
-              id={`${baseId}-pregnancy`}
-              className={selectTriggerClass}
-              aria-invalid={errors.pregnancy ? true : undefined}
-              aria-describedby={errors.pregnancy ? `${baseId}-pregnancy-error` : undefined}
-            >
-              <SelectValue placeholder="Choose" />
-            </SelectTrigger>
-            <SelectContent>
-              {PREGNANCY_OPTIONS.map((option) => (
-                <SelectItem key={option.value} value={option.value}>
-                  {option.label}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-          {errors.pregnancy ? (
-            <p id={`${baseId}-pregnancy-error`} role="alert" className="text-sm text-destructive">
-              {errors.pregnancy}
-            </p>
-          ) : null}
-        </Card>
-        <Card className="flex flex-col gap-2 p-4">
-          <Label htmlFor={`${baseId}-speech`}>Speech language</Label>
-          <Select value={speechLanguage} onValueChange={setSpeechLanguage}>
-            <SelectTrigger id={`${baseId}-speech`} className={selectTriggerClass}>
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="en-US">English</SelectItem>
-              <SelectItem value="fil-PH">Filipino</SelectItem>
-            </SelectContent>
-          </Select>
-        </Card>
-        <h2 className="text-base font-semibold lg:col-span-2">Readings already taken</h2>
-        {NUMERIC.map((metric) => {
-          const message = errors[metric.id];
-          const described = [message ? `${baseId}-${metric.id}-error` : null, errors.bp && metric.id.startsWith('bp_') ? `${baseId}-bp-error` : null]
-            .filter(Boolean)
-            .join(' ');
-          return (
-            <Card key={metric.id} className="flex flex-col gap-2 p-4">
-              <Label htmlFor={`${baseId}-${metric.id}`}>
-                {metric.label}
-                <span className="font-normal text-muted-foreground"> ({metric.unit})</span>
-              </Label>
+          <div className="flex flex-col gap-2">
+            <Label htmlFor={`${baseId}-doctor`}>Doctor confirming consent</Label>
+            <Input
+              id={`${baseId}-doctor`}
+              name="confirmed_by"
+              type="text"
+              value={doctor}
+              onChange={(event) => {
+                const value = event.target.value;
+                setDoctor(value);
+                if (value.trim()) {
+                  setErrors((current) => {
+                    if (!current.doctor) return current;
+                    const copy = { ...current };
+                    delete copy.doctor;
+                    return copy;
+                  });
+                }
+              }}
+              onBlur={() => reveal('doctor')}
+              className={fieldClass}
+              aria-invalid={errors.doctor ? true : undefined}
+              aria-describedby={errors.doctor ? `${baseId}-doctor-error` : undefined}
+            />
+            {errors.doctor ? (
+              <p id={`${baseId}-doctor-error`} role="alert" className="text-caption text-destructive">
+                {errors.doctor}
+              </p>
+            ) : null}
+          </div>
+          <p className="mt-auto rounded-md bg-background px-4 py-3.5 text-caption leading-relaxed text-muted-foreground">
+            Consent, doctor&apos;s name and time are saved with the session.
+          </p>
+        </SectionPanel>
+
+        <SectionPanel title="Patient details" description="Required by the AI">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div className="flex flex-col gap-2">
+              <Label htmlFor={`${baseId}-age`}>Age</Label>
               <Input
-                id={`${baseId}-${metric.id}`}
-                inputMode="decimal"
-                placeholder="Not taken"
-                value={readings[metric.id] ?? ''}
+                id={`${baseId}-age`}
+                name="age"
+                type="number"
+                min={AGE_MIN}
+                max={AGE_MAX}
+                step={1}
+                inputMode="numeric"
+                value={age}
+                onWheel={(event) => event.currentTarget.blur()}
                 onChange={(event) => {
                   const value = event.target.value;
-                  setReadings((current) => ({ ...current, [metric.id]: value }));
+                  setAge(value);
+                  if (isValidAgeString(value)) {
+                    setErrors((current) => {
+                      if (!current.age) return current;
+                      const copy = { ...current };
+                      delete copy.age;
+                      return copy;
+                    });
+                  }
+                }}
+                onBlur={() => reveal('age')}
+                className={fieldClass}
+                aria-invalid={errors.age ? true : undefined}
+                aria-describedby={errors.age ? `${baseId}-age-error` : undefined}
+              />
+              {errors.age ? (
+                <p id={`${baseId}-age-error`} role="alert" className="text-caption text-destructive">
+                  {errors.age}
+                </p>
+              ) : null}
+            </div>
+            <div className="flex flex-col gap-2">
+              <Label htmlFor={`${baseId}-sex`}>Sex</Label>
+              <Select value={sex} onValueChange={changeSex}>
+                <SelectTrigger
+                  id={`${baseId}-sex`}
+                  className={selectTriggerClass}
+                  aria-invalid={errors.sex ? true : undefined}
+                  aria-describedby={errors.sex ? `${baseId}-sex-error` : undefined}
+                >
+                  <SelectValue placeholder="Choose" />
+                </SelectTrigger>
+                <SelectContent>
+                  {SEX_OPTIONS.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {errors.sex ? (
+                <p id={`${baseId}-sex-error`} role="alert" className="text-caption text-destructive">
+                  {errors.sex}
+                </p>
+              ) : null}
+            </div>
+            <div className="flex flex-col gap-2">
+              <Label htmlFor={`${baseId}-pregnancy`}>Pregnancy status</Label>
+              <Select
+                value={pregnancyValue}
+                disabled={sex === 'M'}
+                onValueChange={(value) => {
+                  setPregnancy(value as IntakePregnancy);
                   setErrors((current) => {
-                    if (!current[metric.id] && !(current.bp && metric.id.startsWith('bp_'))) return current;
+                    if (!current.pregnancy) return current;
                     const copy = { ...current };
-                    delete copy[metric.id];
-                    if (metric.id.startsWith('bp_')) delete copy.bp;
+                    delete copy.pregnancy;
                     return copy;
                   });
                 }}
-                className={fieldClass}
-                aria-invalid={message || (errors.bp && metric.id.startsWith('bp_')) ? true : undefined}
-                aria-describedby={described || undefined}
-              />
-              {message ? (
-                <p id={`${baseId}-${metric.id}-error`} role="alert" className="text-sm text-destructive">
-                  {message}
+              >
+                <SelectTrigger
+                  id={`${baseId}-pregnancy`}
+                  className={selectTriggerClass}
+                  aria-invalid={errors.pregnancy ? true : undefined}
+                  aria-describedby={errors.pregnancy ? `${baseId}-pregnancy-error` : undefined}
+                >
+                  <SelectValue placeholder="Choose" />
+                </SelectTrigger>
+                <SelectContent>
+                  {PREGNANCY_OPTIONS.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              {errors.pregnancy ? (
+                <p id={`${baseId}-pregnancy-error`} role="alert" className="text-caption text-destructive">
+                  {errors.pregnancy}
                 </p>
               ) : null}
-            </Card>
-          );
-        })}
-        {errors.bp ? (
-          <p id={`${baseId}-bp-error`} role="alert" className="text-sm text-destructive lg:col-span-2">
-            {errors.bp}
-          </p>
-        ) : null}
-      </div>
-      <div className="flex justify-end">
-        <Button
-          type="submit"
-          size="lg"
-          className="min-h-14 min-w-64"
-          disabled={!ready || busy}
-          aria-busy={busy || undefined}
-          onClick={(event) => {
-            event.preventDefault();
-            submit();
-          }}
-        >
-          {busy ? 'Starting…' : 'Play: start session'}
-        </Button>
+            </div>
+            <div className="flex flex-col gap-2">
+              <Label htmlFor={`${baseId}-speech`}>Speech language</Label>
+              <Select value={speechLanguage} onValueChange={setSpeechLanguage}>
+                <SelectTrigger id={`${baseId}-speech`} className={selectTriggerClass}>
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {SPEECH_LANGUAGE_OPTIONS.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-3">
+            <h3 className="text-heading">
+              Readings already taken{' '}
+              <span className="text-body font-normal text-muted-foreground">(optional; the AI asks for missing ones)</span>
+            </h3>
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              {NUMERIC_METRICS.map((metric) => {
+                const message = errors[metric.id];
+                const described = [
+                  message ? `${baseId}-${metric.id}-error` : null,
+                  errors.bp && metric.id.startsWith('bp_') ? `${baseId}-bp-error` : null,
+                ]
+                  .filter(Boolean)
+                  .join(' ');
+                return (
+                  <div key={metric.id} className="flex flex-col justify-between gap-1.5">
+                    <Label htmlFor={`${baseId}-${metric.id}`} className="text-caption leading-snug">
+                      {metric.label}
+                      <span className="font-normal text-muted-foreground"> ({metric.unit})</span>
+                    </Label>
+                    <Input
+                      id={`${baseId}-${metric.id}`}
+                      name={metric.id}
+                      type="number"
+                      min={0.1}
+                      step="any"
+                      inputMode="decimal"
+                      placeholder="Not taken"
+                      value={readings[metric.id] ?? ''}
+                      onWheel={(event) => event.currentTarget.blur()}
+                      onChange={(event) => {
+                        const value = event.target.value;
+                        setReadings((current) => ({ ...current, [metric.id]: value }));
+                        setErrors((current) => {
+                          if (!current[metric.id] && !(current.bp && metric.id.startsWith('bp_'))) return current;
+                          const copy = { ...current };
+                          delete copy[metric.id];
+                          if (metric.id.startsWith('bp_')) delete copy.bp;
+                          return copy;
+                        });
+                      }}
+                      className={fieldClass}
+                      aria-invalid={message || (errors.bp && metric.id.startsWith('bp_')) ? true : undefined}
+                      aria-describedby={described || undefined}
+                    />
+                    {message ? (
+                      <p id={`${baseId}-${metric.id}-error`} role="alert" className="text-caption text-destructive">
+                        {message}
+                      </p>
+                    ) : null}
+                  </div>
+                );
+              })}
+            </div>
+            {errors.bp ? (
+              <p id={`${baseId}-bp-error`} role="alert" className="text-caption text-destructive">
+                {errors.bp}
+              </p>
+            ) : null}
+          </div>
+
+          <div className="mt-auto flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-caption text-muted-foreground">Synthetic test patient</p>
+            <Button
+              type="submit"
+              size="lg"
+              className="min-h-14 min-w-[16rem] gap-2.5 rounded-xl text-[1.0625rem] font-semibold"
+              disabled={!ready || busy}
+              aria-busy={busy || undefined}
+              onClick={(event) => {
+                event.preventDefault();
+                submit();
+              }}
+            >
+              <Play className="size-4 fill-current" aria-hidden="true" />
+              {busy ? 'Starting…' : 'Play: start session'}
+            </Button>
+          </div>
+        </SectionPanel>
       </div>
     </form>
   );

@@ -7,3 +7,9 @@ dist/
 .next/
 .superpowers/
 *.log
+.e2e-sessions/
+playwright-report/
+test-results/
+*.tsbuildinfo
+next-env.d.ts
+

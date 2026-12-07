@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom/vitest';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AlertScreen } from './AlertScreen';
 
 afterEach(() => {
@@ -34,5 +35,22 @@ describe('AlertScreen', () => {
       />,
     );
     expect(screen.getByRole('status')).toHaveTextContent('The physician summary is being prepared.');
+  });
+
+  it('renders the clinical reason card and a working Retry button when polling fails', async () => {
+    const onRetry = vi.fn();
+    render(
+      <AlertScreen
+        alert={{ level: 'L4', message: 'Chest pain reported.' }}
+        physicianSummaryText={null}
+        statusMessage={null}
+        polling={false}
+        error={{ message: 'Polling failed', retryable: true }}
+        onRetry={onRetry}
+      />,
+    );
+    expect(screen.getByText(/Reason given by the AI/i)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Retry' }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
   });
 });

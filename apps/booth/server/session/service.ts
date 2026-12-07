@@ -1,6 +1,34 @@
 import { randomUUID } from 'node:crypto';
-import { AiClient, AiError, type AiCall } from '../ai/client.js';
-import { listNotifications, registerConsultation, type Notification, type RegisterBody } from '../ai/testing.js';
+import { DEFAULT_SPEECH_LANGUAGE } from '@/constants';
+import type {
+  AiCall,
+  AnswerInput,
+  BoothView,
+  BoothViewError,
+  CloseReason,
+  CreateInput,
+  Draft,
+  FinishInput,
+  InitialMeasurements,
+  MeasurementSubmission,
+  MessageBody,
+  Notification,
+  OpenSession,
+  ReadingsInput,
+  RegisterBody,
+  ServiceOptions,
+  SessionRating,
+  Spoken,
+  SummaryBody,
+} from '@/types';
+import {
+  validateAccuracyScore,
+  validateAnswerText,
+  validateCreateInput,
+  validateVoiceClipSize,
+} from '@/validations';
+import { AiClient, AiError } from '../ai/client.js';
+import { listNotifications, registerConsultation } from '../ai/testing.js';
 import {
   closeConsultation,
   getPhysicianSummary,
@@ -9,81 +37,20 @@ import {
   postMessage,
   postSummaryConfirmation,
   startConsultation,
-  type MessageBody,
-  type SummaryBody,
 } from '../ai/v1.js';
-import {
-  buildInitialMeasurements,
-  buildMeasurementSubmission,
-  type InitialMeasurements,
-  type MeasurementSubmission,
-  type ReadingInput,
-} from '../measurements.js';
-import { toView, type BoothView, type BoothViewError } from '../view.js';
+import { buildInitialMeasurements, buildMeasurementSubmission } from '../measurements.js';
+import { toView } from '../view.js';
 import { applyAction, applyConfirmation, applyNotifications } from './apply.js';
 import { appendLog, createSessionDir, findByConsultation, findInProgress, writeAudio, writeLive, writeSession } from './store.js';
-import { emptyLive, emptySession, type LiveState, type SessionFile, type SessionRating, type Spoken } from './types.js';
+import { emptyLive, emptySession } from './types.js';
+
+export type { AnswerInput, CloseReason, CreateInput, FinishInput, ReadingsInput };
 
 export class BoothError extends Error {
   constructor(message: string, readonly retryable: boolean, readonly code = 'booth') {
     super(message);
   }
 }
-
-export type CreateInput = {
-  confirmedBy: string;
-  age: number;
-  sex: SessionFile['patient']['sex'];
-  pregnancyStatus: SessionFile['patient']['pregnancy_status'];
-  speechLanguage: string;
-  readings: ReadingInput[];
-};
-
-export type AnswerInput = {
-  text: string;
-  mode: 'voice' | 'typed';
-  sttRaw: string | null;
-  speechLanguage: string | null;
-  audioBase64: string | null;
-};
-
-export type ReadingsInput = {
-  readings: ReadingInput[];
-  failureReason: string | null;
-};
-
-export type FinishInput = {
-  accuracy: number | null;
-  missing: string;
-  wrong: string;
-  notes: string;
-  ratedBy: string;
-  skip: boolean;
-};
-
-export type CloseReason = 'patient_exit' | 'consent_withdrawn' | 'staff_terminated';
-
-type OpenSession = { folder: string; session: SessionFile; live: LiveState };
-
-type Draft = {
-  mode: 'voice' | 'typed';
-  sttRaw: string | null;
-  speechLanguage: string | null;
-  audioFile: string | null;
-};
-
-type ServiceOptions = {
-  sessionsDir: string;
-  aiBaseUrl: string;
-  token: string;
-  mode: 'demo' | 'model';
-  profile: string | null;
-  fetchImpl?: typeof fetch;
-};
-
-const SEXES = new Set<CreateInput['sex']>(['F', 'M', 'other', 'unknown']);
-const PREGNANCIES = new Set<CreateInput['pregnancyStatus']>(['not_pregnant', 'pregnant', 'not_applicable', 'prefer_not_to_say']);
-const ACCURACY = new Set([1, 2, 3, 4, 5]);
 
 function stamp() {
   return new Date().toISOString();
@@ -125,6 +92,10 @@ function isPhysicianSummaryNotReady(error: unknown) {
   return false;
 }
 
+function isMissingConsultation(error: unknown) {
+  return error instanceof AiError && error.status === 404 && error.code === 'NOT_FOUND';
+}
+
 function readDraft(call: AiCall): Draft {
   const draft = (call as AiCall & { draft?: Draft }).draft;
   return draft ?? { mode: 'typed', sttRaw: null, speechLanguage: null, audioFile: null };
@@ -152,17 +123,8 @@ function aiPath(...parts: string[]) {
 }
 
 function validateCreate(input: CreateInput) {
-  if (!input.confirmedBy || !input.confirmedBy.trim()) {
-    throw new BoothError('Enter who confirmed consent.', false, 'validation');
-  }
-  if (!Number.isInteger(input.age) || input.age < 0 || input.age > 130) {
-    throw new BoothError('Age must be a whole number from 0 to 130.', false, 'validation');
-  }
-  if (!SEXES.has(input.sex)) throw new BoothError('Sex must be F, M, other, or unknown.', false, 'validation');
-  if (!PREGNANCIES.has(input.pregnancyStatus)) throw new BoothError('Pregnancy status is not valid.', false, 'validation');
-  if (input.sex === 'M' && input.pregnancyStatus !== 'not_applicable') {
-    throw new BoothError('Pregnancy status is not applicable when sex is M.', false, 'validation');
-  }
+  const error = validateCreateInput(input);
+  if (error) throw new BoothError(error, false, 'validation');
 }
 
 export class ConsultationService {
@@ -198,7 +160,7 @@ export class ConsultationService {
     const open: OpenSession = {
       folder: createSessionDir(this.options.sessionsDir, consultationId, new Date()),
       session,
-      live: emptyLive(input.speechLanguage.trim() || 'en-US'),
+      live: emptyLive(input.speechLanguage.trim() || DEFAULT_SPEECH_LANGUAGE),
     };
     const body: RegisterBody = {
       consultation_id: consultationId,
@@ -213,8 +175,9 @@ export class ConsultationService {
 
   async answer(consultationId: string, input: AnswerInput): Promise<BoothView> {
     const open = this.load(consultationId);
+    const textError = validateAnswerText(input.text);
+    if (textError) throw new BoothError(textError, false, 'validation');
     const text = input.text.trim();
-    if (!text) throw new BoothError('Enter an answer before sending.', false, 'validation');
     const turn = [...open.session.turns].reverse().find(item => item.answer === null);
     if (!turn) throw new BoothError('There is no question to answer.', false);
     const body: MessageBody = {
@@ -230,8 +193,9 @@ export class ConsultationService {
 
   async summaryReply(consultationId: string, input: AnswerInput): Promise<BoothView> {
     const open = this.load(consultationId);
+    const textError = validateAnswerText(input.text);
+    if (textError) throw new BoothError(textError, false, 'validation');
     const text = input.text.trim();
-    if (!text) throw new BoothError('Enter an answer before sending.', false, 'validation');
     const latest = open.session.patient_summary.versions.at(-1);
     if (!latest) throw new BoothError('There is no summary to review.', false);
     const body: SummaryBody = {
@@ -320,8 +284,9 @@ export class ConsultationService {
       this.save(open);
       return this.present(open);
     }
-    if (!ACCURACY.has(input.accuracy ?? -1)) {
-      throw new BoothError('Accuracy must be a whole number from 1 to 5.', false, 'validation');
+    const accuracyError = validateAccuracyScore(input.accuracy);
+    if (accuracyError) {
+      throw new BoothError(accuracyError, false, 'validation');
     }
     const at = stamp();
     const rating: SessionRating = {
@@ -340,8 +305,21 @@ export class ConsultationService {
     return this.present(open);
   }
 
-  current(): BoothView {
-    return this.present(findInProgress(this.options.sessionsDir));
+  async current(): Promise<BoothView> {
+    while (true) {
+      const open = findInProgress(this.options.sessionsDir);
+      if (!open) return this.present(null);
+      try {
+        await getStatus(this.clientFor(open.folder), open.session.consultation_id);
+        return this.present(open);
+      } catch (error) {
+        if (isMissingConsultation(error)) {
+          this.abandonStopped(open, (error as AiError).message);
+          continue;
+        }
+      }
+      return this.present(open);
+    }
   }
 
   private async post(open: OpenSession, call: AiCall, where: string): Promise<BoothView> {
@@ -352,6 +330,7 @@ export class ConsultationService {
     } catch (error) {
       if (!(error instanceof AiError)) throw error;
       if (error.status === 409) return this.conflict(open, where, error);
+      if (call.kind === 'close' && isMissingConsultation(error)) return this.abandonStopped(open, error.message);
       return this.fail(open, where, error);
     }
   }
@@ -435,7 +414,8 @@ export class ConsultationService {
   private prepareVoice(open: OpenSession, input: AnswerInput, relative: string): Draft {
     if (input.mode !== 'voice') return { mode: 'typed', sttRaw: null, speechLanguage: null, audioFile: null };
     const bytes = Buffer.from(input.audioBase64 ?? '', 'base64');
-    if (bytes.length < 200) throw new BoothError('A voice clip must be at least 200 bytes.', false, 'validation');
+    const voiceError = validateVoiceClipSize(bytes.length);
+    if (voiceError) throw new BoothError(voiceError, false, 'validation');
     writeAudio(open.folder, relative, bytes);
     if (input.speechLanguage) open.live.speechLanguage = input.speechLanguage;
     return {
@@ -454,7 +434,21 @@ export class ConsultationService {
     return call;
   }
 
+  private abandonStopped(open: OpenSession, detail: string): BoothView {
+    const at = stamp();
+    open.session.end_state = 'stopped';
+    open.session.ended_at = at;
+    open.live.pendingCall = null;
+    open.session.errors.push({ at, where: 'abandon', message: detail });
+    this.save(open);
+    return this.present(open);
+  }
+
   private fail(open: OpenSession, where: string, error: unknown): BoothView {
+    if (where !== 'register' && isMissingConsultation(error)) {
+      this.abandonStopped(open, (error as AiError).message);
+      return this.present(null);
+    }
     const ai = error instanceof AiError ? error : null;
     const message = error instanceof Error ? error.message : 'The AI service is not responding. Check that it is running, then try again.';
     const retryable = Boolean(ai?.retryable) && ai?.status !== 409;

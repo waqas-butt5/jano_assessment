@@ -3,7 +3,7 @@ import { cleanup, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import '@testing-library/jest-dom/vitest';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { StopDialog } from '../StopDialog';
+import { StopDialog } from '@/components/booth/StopDialog';
 import { Conversation } from './Conversation';
 
 afterEach(() => {
@@ -33,6 +33,11 @@ describe('Conversation', () => {
   it('renders the AI question as a heading', () => {
     render(<Conversation {...baseProps} />);
     expect(screen.getByRole('heading', { level: 1, name: QUESTION.text })).toBeInTheDocument();
+  });
+
+  it('styles the AI question as display typography', () => {
+    render(<Conversation {...baseProps} />);
+    expect(screen.getByRole('heading', { level: 1, name: QUESTION.text })).toHaveClass('text-display');
   });
 
   it('disables Send until the doctor types an answer', async () => {

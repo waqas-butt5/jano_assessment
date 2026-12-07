@@ -100,4 +100,44 @@ describe('DoctorReview', () => {
       skip: true,
     });
   });
+
+  it('renders visible 1-5 score labels, a single-line Rated by input, and Retry on retryable error', async () => {
+    const onRetry = vi.fn();
+    render(
+      <DoctorReview
+        text={'## Subjective\n\n- **Cough:** 3 days'}
+        alert={null}
+        reminderShown={false}
+        busy={false}
+        error="Save timed out"
+        retryable
+        onFinish={vi.fn()}
+        onRetry={onRetry}
+      />,
+    );
+    for (const score of ['1', '2', '3', '4', '5']) {
+      expect(screen.getByRole('radio', { name: score })).toHaveTextContent(score);
+    }
+    expect(screen.getByLabelText(/Who is rating/i).tagName).toBe('INPUT');
+    await userEvent.click(screen.getByRole('button', { name: 'Retry' }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+
+  it('bolds Physician summary titles and Title: value labels', () => {
+    render(
+      <DoctorReview
+        text={'## Patient profile\n\n- Age: 41 years\n- Sex: male'}
+        alert={null}
+        reminderShown={false}
+        busy={false}
+        error={null}
+        onFinish={vi.fn()}
+      />,
+    );
+    expect(screen.getByRole('heading', { name: 'Physician summary' })).toHaveClass('font-bold');
+    expect(screen.getByRole('heading', { name: 'Rate this summary' })).toHaveClass('font-bold');
+    expect(screen.getByRole('heading', { name: 'Patient profile' })).toHaveClass('font-bold');
+    expect(screen.getByText('Age:')).toHaveClass('font-bold');
+    expect(screen.getByText('Sex:')).toHaveClass('font-bold');
+  });
 });

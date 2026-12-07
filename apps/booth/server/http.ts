@@ -1,19 +1,15 @@
+import { AI_DOWN_MESSAGE, AI_READY_MESSAGE, DEFAULT_REQUEST_ERROR } from '@/constants';
+import type {
+  AnswerInput,
+  BoothConfig,
+  CloseReason,
+  CreateInput,
+  FinishInput,
+  HttpDispatchOptions,
+  ReadingsInput,
+} from '@/types';
 import { AiError } from './ai/client.js';
-import type { BoothConfig } from './config.js';
-import {
-  BoothError,
-  ConsultationService,
-  type AnswerInput,
-  type CloseReason,
-  type CreateInput,
-  type FinishInput,
-  type ReadingsInput,
-} from './session/service.js';
-
-const READY = 'The AI service is ready.';
-const DOWN = 'The AI service is not running.';
-
-type Options = { config: BoothConfig; fetchImpl?: typeof fetch };
+import { BoothError, ConsultationService } from './session/service.js';
 
 function json(status: number, body: unknown) {
   return new Response(JSON.stringify(body), {
@@ -29,12 +25,12 @@ function failure(error: unknown) {
   if (error instanceof BoothError && error.code === 'rating_reminder') {
     return json(409, { error: { message: error.message, retryable: false, reminder: true } });
   }
-  const message = error instanceof Error ? error.message : 'The request could not be completed.';
+  const message = error instanceof Error ? error.message : DEFAULT_REQUEST_ERROR;
   const retryable = error instanceof BoothError || error instanceof AiError ? error.retryable : false;
   return json(400, { error: { message, retryable } });
 }
 
-function serviceFor(options: Options) {
+function serviceFor(options: HttpDispatchOptions) {
   return new ConsultationService({
     sessionsDir: options.config.sessionsDir,
     aiBaseUrl: options.config.aiBaseUrl,
@@ -46,14 +42,14 @@ function serviceFor(options: Options) {
 }
 
 async function health(config: BoothConfig, fetchImpl?: typeof fetch) {
-  const down = { ai: 'down' as const, mode: config.aiMode, message: DOWN };
+  const down = { ai: 'down' as const, mode: config.aiMode, message: AI_DOWN_MESSAGE };
   try {
     const response = await (fetchImpl ?? fetch)(`${config.aiBaseUrl}/health`, {
       method: 'GET',
       headers: { Accept: 'application/json' },
     });
     if (!response.ok) return json(200, down);
-    return json(200, { ai: 'up' as const, mode: config.aiMode, message: READY });
+    return json(200, { ai: 'up' as const, mode: config.aiMode, message: AI_READY_MESSAGE });
   } catch {
     return json(200, down);
   }
@@ -71,7 +67,7 @@ async function sessionAction(service: ConsultationService, id: string, action: s
   return json(404, { error: { message: 'Not found.', retryable: false } });
 }
 
-async function route(request: Request, options: Options) {
+async function route(request: Request, options: HttpDispatchOptions) {
   const service = serviceFor(options);
   const pathname = new URL(request.url).pathname.replace(/\/$/, '') || '/';
   const method = request.method.toUpperCase();
@@ -82,7 +78,7 @@ async function route(request: Request, options: Options) {
   }
   if (pathname === '/api/sessions/current') {
     if (method !== 'GET') return json(405, { error: { message: 'Method not allowed.', retryable: false } });
-    return json(200, service.current());
+    return json(200, await service.current());
   }
   if (pathname === '/api/sessions') {
     if (method !== 'POST') return json(405, { error: { message: 'Method not allowed.', retryable: false } });
@@ -96,6 +92,6 @@ async function route(request: Request, options: Options) {
   return sessionAction(service, decodeURIComponent(match[1]), match[2], request);
 }
 
-export function dispatch(request: Request, options: Options): Promise<Response> {
+export function dispatch(request: Request, options: HttpDispatchOptions): Promise<Response> {
   return route(request, options).catch(failure);
 }

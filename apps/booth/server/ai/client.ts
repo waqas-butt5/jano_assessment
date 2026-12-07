@@ -1,4 +1,7 @@
 import { randomUUID } from 'node:crypto';
+import type { AiCall, AiClientOptions, CallLog } from '@/types';
+
+export type { AiCall, CallLog };
 
 export class AiError extends Error {
   replay?: { key: string; requestId: string };
@@ -7,30 +10,8 @@ export class AiError extends Error {
   }
 }
 
-export type CallLog = {
-  at: string;
-  method: string;
-  path: string;
-  status: number;
-  ms: number;
-  request_id: string;
-  request: unknown;
-  response: unknown;
-};
-
-export type AiCall = { key: string; requestId: string; method: 'POST'; path: string; body: unknown; kind: string };
-
-type Options = {
-  baseUrl: string;
-  token: string;
-  onLog: (entry: CallLog) => void;
-  fetchImpl?: typeof fetch;
-  now?: () => string;
-  uuid?: () => string;
-};
-
 export class AiClient {
-  constructor(private readonly options: Options) {}
+  constructor(private readonly options: AiClientOptions) {}
 
   async request(method: 'GET' | 'POST', path: string, body: unknown, replay?: Pick<AiCall, 'key' | 'requestId'>): Promise<unknown> {
     const requestId = replay?.requestId ?? (this.options.uuid ?? randomUUID)();

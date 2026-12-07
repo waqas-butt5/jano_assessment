@@ -1,25 +1,7 @@
-import type { LiveState, SessionFile } from './session/types.js';
+import { DEFAULT_SPEECH_LANGUAGE } from '@/constants';
+import type { BoothView, BoothViewError, LiveState, SessionFile } from '@/types';
 
-export type BoothView = {
-  consultationId: string | null;
-  phase: 'intake' | 'conversation' | 'measurement' | 'waiting' | 'alert' | 'patient_summary' | 'doctor_review' | 'stopped';
-  turn: 'patient' | 'doctor' | 'ai' | 'urgent';
-  mode: 'demo' | 'model';
-  question: { id: string; text: string; number: number } | null;
-  transcript: { question: string; answer: string | null }[];
-  measurement: { requestId: string; reason: string; metrics: string[] } | null;
-  alert: { level: string; message: string } | null;
-  patientSummary: { summaryId: string; version: number; text: string; clarify: string | null } | null;
-  physicianSummaryText: string | null;
-  statusMessage: string | null;
-  error: { message: string; retryable: boolean } | null;
-  polling: boolean;
-  endState: 'in_progress' | 'completed' | 'alert' | 'stopped' | 'error' | null;
-  reminderShown: boolean;
-  speechLanguage: string;
-};
-
-export type BoothViewError = { message: string; retryable: boolean } | null;
+export type { BoothView, BoothViewError };
 
 function place(session: SessionFile, live: LiveState): { phase: BoothView['phase']; turn: BoothView['turn']; polling: boolean } {
   const waiting = live.waitingFor !== null;
@@ -52,7 +34,7 @@ export function toView(session: SessionFile | null, live: LiveState | null, mode
       polling: false,
       endState: null,
       reminderShown: live?.reminderShown ?? false,
-      speechLanguage: 'en-US',
+      speechLanguage: DEFAULT_SPEECH_LANGUAGE,
     };
   }
   const state: LiveState = live ?? {

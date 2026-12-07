@@ -1,7 +1,9 @@
 import { appendFileSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import type { CallLog } from '../ai/client.js';
-import { emptyLive, type LiveState, type SessionFile } from './types.js';
+import { DEFAULT_SPEECH_LANGUAGE } from '@/constants';
+import type { CallLog, LiveState, SessionFile } from '@/types';
+import { validateVoiceClipSize } from '@/validations';
+import { emptyLive } from './types.js';
 
 export function folderStamp(date: Date): string {
   const p = (n: number) => String(n).padStart(2, '0');
@@ -32,7 +34,7 @@ export function readLive(folder: string): LiveState {
   try {
     return JSON.parse(readFileSync(path.join(folder, 'live.json'), 'utf8')) as LiveState;
   } catch {
-    return emptyLive('en-US');
+    return emptyLive(DEFAULT_SPEECH_LANGUAGE);
   }
 }
 
@@ -41,7 +43,8 @@ export function appendLog(folder: string, entry: CallLog) {
 }
 
 export function writeAudio(folder: string, relativePath: string, bytes: Buffer) {
-  if (bytes.length < 200) throw new Error('A voice clip must be at least 200 bytes.');
+  const voiceError = validateVoiceClipSize(bytes.length);
+  if (voiceError) throw new Error(voiceError);
   const target = path.join(folder, relativePath);
   mkdirSync(path.dirname(target), { recursive: true });
   writeFileSync(target, bytes);

@@ -236,4 +236,34 @@ describe('ConsultationService', () => {
     expect(checked.stdout).toContain('PASS');
     expect(checked.status).toBe(0);
   });
+
+  it('returns intake when the AI service no longer has an in-progress consultation', async () => {
+    const sessionsDir = mkdtempSync(path.join(tmpdir(), 'booth-orphan-'));
+    const fetchImpl = (async (url: string, init?: RequestInit) => {
+      const target = String(url);
+      if (target.endsWith('/testing/api/consultations')) {
+        return jsonResponse(200, { consultation_id: (JSON.parse(String(init?.body)) as { consultation_id: string }).consultation_id });
+      }
+      if (target.endsWith('/v1/consultations')) {
+        return jsonResponse(201, { action: 'ask_question', question_id: QUESTION_ID, question: QUESTION, status: 'interviewing' });
+      }
+      if (target.includes('/status')) {
+        return jsonResponse(404, { error: { code: 'NOT_FOUND', message: 'The consultation does not exist.', retryable: false } });
+      }
+      throw new Error(`Unexpected ${target}`);
+    }) as typeof fetch;
+
+    const booth = service(sessionsDir, fetchImpl);
+    const created = await booth.create(startInput());
+    const id = created.consultationId!;
+    expect(created.phase).toBe('conversation');
+
+    const current = await booth.current();
+    expect(current.phase).toBe('intake');
+    expect(current.consultationId).toBeNull();
+    expect(current.error).toBeNull();
+
+    const saved = findByConsultation(sessionsDir, id);
+    expect(saved?.session.end_state).toBe('stopped');
+  });
 });

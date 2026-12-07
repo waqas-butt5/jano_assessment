@@ -2,24 +2,32 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
-  ApiError,
+  DEFAULT_REQUEST_ERROR,
+  DEFAULT_SPEECH_LANGUAGE,
+  HEALTH_POLL_INTERVAL_MS,
   LOAD_ERROR,
+  TICK_POLL_INTERVAL_MS,
+  TIMEOUT_ERROR_MESSAGE,
+} from '@/constants';
+import type { AnswerInput, BoothView, CloseReason, FinishInput, HealthStatus, ReadingInput, StartInput } from '@/types';
+import {
+  ApiError,
   closeSession,
   getCurrent,
   getHealth,
   postAnswer,
-  postMeasurements,
   postFinish,
+  postMeasurements,
   postSummaryReply,
   postTick,
   retrySession,
   startSession,
-  type AnswerInput,
 } from './api';
-import { intakeView, type BoothView, type CloseReason, type FinishInput, type HealthStatus, type StartInput } from './types';
+import { intakeView } from './types';
 
 function isAbort(error: unknown) {
-  return error instanceof Error && error.name === 'AbortError';
+  const name = typeof error === 'object' && error !== null && 'name' in error ? (error as { name?: unknown }).name : null;
+  return name === 'AbortError' || name === 'TimeoutError';
 }
 
 export function useSession() {
@@ -28,8 +36,9 @@ export function useSession() {
   const [busy, setBusy] = useState(false);
   const viewRef = useRef(view);
   const startBody = useRef<StartInput | null>(null);
-  const [speechLanguage, setSpeechLanguage] = useState('en-US');
+  const [speechLanguage, setSpeechLanguage] = useState(DEFAULT_SPEECH_LANGUAGE);
   const [savedNotice, setSavedNotice] = useState(false);
+  const [sessionReady, setSessionReady] = useState(false);
   const life = useRef<AbortController | null>(null);
   const generation = useRef(0);
   const tickInFlight = useRef(false);
@@ -40,11 +49,23 @@ export function useSession() {
     setSpeechLanguage(next.speechLanguage);
   }, []);
 
+  const refreshHealth = useCallback(async () => {
+    const signal = life.current?.signal;
+    if (signal?.aborted) return;
+    try {
+      const nextHealth = await getHealth(signal);
+      if (!signal?.aborted) setHealth(nextHealth);
+    } catch {
+      // Ignore transient health probe errors
+    }
+  }, []);
+
   const applyFailure = useCallback((error: unknown) => {
-    const message = error instanceof Error ? error.message : 'The request could not be completed.';
+    const message = error instanceof Error ? error.message : DEFAULT_REQUEST_ERROR;
     const retryable = error instanceof ApiError ? error.retryable : true;
     setView((prev) => ({ ...prev, error: { message, retryable } }));
-  }, []);
+    if (retryable) void refreshHealth();
+  }, [refreshHealth]);
 
   const load = useCallback(async (signal: AbortSignal, ticket: number) => {
     const [healthResult, currentResult] = await Promise.allSettled([getHealth(signal), getCurrent(signal)]);
@@ -52,9 +73,11 @@ export function useSession() {
     if (healthResult.status === 'fulfilled') setHealth(healthResult.value);
     if (currentResult.status === 'fulfilled') {
       adoptView(currentResult.value);
+      setSessionReady(true);
       return;
     }
     setView((prev) => ({ ...prev, error: { message: LOAD_ERROR, retryable: true } }));
+    setSessionReady(true);
   }, [adoptView]);
 
   useEffect(() => {
@@ -62,8 +85,14 @@ export function useSession() {
     life.current = controller;
     const ticket = ++generation.current;
     void load(controller.signal, ticket);
-    return () => controller.abort();
-  }, [load]);
+    const healthTimer = window.setInterval(() => {
+      void refreshHealth();
+    }, HEALTH_POLL_INTERVAL_MS);
+    return () => {
+      window.clearInterval(healthTimer);
+      controller.abort();
+    };
+  }, [load, refreshHealth]);
 
   useEffect(() => {
     if (!view.polling || !view.consultationId) return;
@@ -84,7 +113,7 @@ export function useSession() {
           tickInFlight.current = false;
         }
       })();
-    }, 1000);
+    }, TICK_POLL_INTERVAL_MS);
     return () => {
       window.clearInterval(interval);
       tickInFlight.current = false;
@@ -114,7 +143,7 @@ export function useSession() {
       } catch (error) {
         if (life.current?.signal.aborted || generation.current !== ticket) return;
         if (isAbort(error)) {
-          applyFailure(new ApiError('The booth did not answer in time. Try again.', true));
+          applyFailure(new ApiError(TIMEOUT_ERROR_MESSAGE, true));
           return;
         }
         applyFailure(error);
@@ -187,7 +216,7 @@ export function useSession() {
       } catch (error) {
         if (life.current?.signal.aborted || generation.current !== ticket) return;
         if (isAbort(error)) {
-          applyFailure(new ApiError('The booth did not answer in time. Try again.', true));
+          applyFailure(new ApiError(TIMEOUT_ERROR_MESSAGE, true));
           throw error;
         }
         applyFailure(error);
@@ -212,7 +241,7 @@ export function useSession() {
       } catch (error) {
         if (life.current?.signal.aborted || generation.current !== ticket) return;
         if (isAbort(error)) {
-          applyFailure(new ApiError('The booth did not answer in time. Try again.', true));
+          applyFailure(new ApiError(TIMEOUT_ERROR_MESSAGE, true));
           return;
         }
         applyFailure(error);
@@ -231,7 +260,7 @@ export function useSession() {
   }, []);
 
   const submitReadings = useCallback(
-    async (readings: { metric: string; value: string }[], failureReason: string | null) => {
+    async (readings: ReadingInput[], failureReason: string | null) => {
       const current = viewRef.current;
       if (!current.consultationId) return;
       const ticket = ++generation.current;
@@ -251,7 +280,7 @@ export function useSession() {
       } catch (error) {
         if (life.current?.signal.aborted || generation.current !== ticket) return;
         if (isAbort(error)) {
-          applyFailure(new ApiError('The booth did not answer in time. Try again.', true));
+          applyFailure(new ApiError(TIMEOUT_ERROR_MESSAGE, true));
           return;
         }
         applyFailure(error);
@@ -283,7 +312,7 @@ export function useSession() {
       } catch (error) {
         if (life.current?.signal.aborted || generation.current !== ticket) return;
         if (isAbort(error)) {
-          applyFailure(new ApiError('The booth did not answer in time. Try again.', true));
+          applyFailure(new ApiError(TIMEOUT_ERROR_MESSAGE, true));
           return;
         }
         if (error instanceof ApiError && error.reminder) {
@@ -319,7 +348,7 @@ export function useSession() {
       } catch (error) {
         if (life.current?.signal.aborted || generation.current !== ticket) return;
         if (isAbort(error)) {
-          applyFailure(new ApiError('The booth did not answer in time. Try again.', true));
+          applyFailure(new ApiError(TIMEOUT_ERROR_MESSAGE, true));
           throw error;
         }
         applyFailure(error);
@@ -334,6 +363,7 @@ export function useSession() {
   return {
     view,
     health,
+    sessionReady,
     busy,
     savedNotice,
     start,
