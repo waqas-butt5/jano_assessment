@@ -15,7 +15,3 @@ htmlcov/
 core/logs/
 demo/data/
 demo/summary_replays/
-
-# Local AI project config (agents, skills, control plane)
-ai_project_config/
-.agents
