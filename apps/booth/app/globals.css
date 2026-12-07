@@ -26,3 +26,9 @@
   * { @apply border-border; }
   body { @apply bg-background text-foreground overflow-x-clip; }
 }
+
+@layer components {
+  .split {
+    @apply grid gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)];
+  }
+}

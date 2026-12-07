@@ -1,8 +1,18 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ApiError, LOAD_ERROR, getCurrent, getHealth, retrySession, startSession } from './api';
-import { intakeView, type BoothView, type HealthStatus, type StartInput } from './types';
+import {
+  ApiError,
+  LOAD_ERROR,
+  closeSession,
+  getCurrent,
+  getHealth,
+  postAnswer,
+  retrySession,
+  startSession,
+  type AnswerInput,
+} from './api';
+import { intakeView, type BoothView, type CloseReason, type HealthStatus, type StartInput } from './types';
 
 function isAbort(error: unknown) {
   return error instanceof Error && error.name === 'AbortError';
@@ -14,6 +24,7 @@ export function useSession() {
   const [busy, setBusy] = useState(false);
   const viewRef = useRef(view);
   const startBody = useRef<StartInput | null>(null);
+  const [speechLanguage, setSpeechLanguage] = useState('en-US');
   const life = useRef<AbortController | null>(null);
   const generation = useRef(0);
   viewRef.current = view;
@@ -47,6 +58,7 @@ export function useSession() {
     async (input: StartInput) => {
       const ticket = ++generation.current;
       startBody.current = input;
+      setSpeechLanguage(input.speechLanguage);
       setBusy(true);
       try {
         const next = await startSession(input, life.current?.signal);
@@ -120,5 +132,62 @@ export function useSession() {
     }
   }, [applyFailure, reload, start]);
 
-  return { view, health, busy, start, retry };
+  const sendAnswer = useCallback(
+    async (input: AnswerInput) => {
+      const current = viewRef.current;
+      if (!current.consultationId) return;
+      const ticket = ++generation.current;
+      setBusy(true);
+      try {
+        const next = await postAnswer(current.consultationId, input, life.current?.signal);
+        if (generation.current !== ticket) return;
+        if (next.error) {
+          setView((prev) => ({ ...prev, consultationId: next.consultationId ?? prev.consultationId, error: next.error }));
+          return;
+        }
+        setView(next);
+      } catch (error) {
+        if (life.current?.signal.aborted || generation.current !== ticket) return;
+        if (isAbort(error)) {
+          applyFailure(new ApiError('The booth did not answer in time. Try again.', true));
+          return;
+        }
+        applyFailure(error);
+      } finally {
+        if (generation.current === ticket) setBusy(false);
+      }
+    },
+    [applyFailure],
+  );
+
+  const stopSession = useCallback(
+    async (reason: CloseReason) => {
+      const current = viewRef.current;
+      if (!current.consultationId) return;
+      const ticket = ++generation.current;
+      setBusy(true);
+      try {
+        const next = await closeSession(current.consultationId, reason, life.current?.signal);
+        if (generation.current !== ticket) return;
+        setView(next);
+      } catch (error) {
+        if (life.current?.signal.aborted || generation.current !== ticket) return;
+        if (isAbort(error)) {
+          applyFailure(new ApiError('The booth did not answer in time. Try again.', true));
+          return;
+        }
+        applyFailure(error);
+      } finally {
+        if (generation.current === ticket) setBusy(false);
+      }
+    },
+    [applyFailure],
+  );
+
+  const acknowledgeStop = useCallback(() => {
+    setView((prev) => intakeView(prev.mode));
+    startBody.current = null;
+  }, []);
+
+  return { view, health, busy, start, retry, sendAnswer, stopSession, acknowledgeStop, speechLanguage };
 }

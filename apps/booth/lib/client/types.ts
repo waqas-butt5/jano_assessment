@@ -22,6 +22,16 @@ export type HealthStatus = {
   message: string;
 };
 
+export type CloseReason = 'patient_exit' | 'consent_withdrawn' | 'staff_terminated';
+
+export type AnswerInput = {
+  text: string;
+  mode: 'voice' | 'typed';
+  sttRaw: string | null;
+  speechLanguage: string | null;
+  audioBase64: string | null;
+};
+
 export type StartInput = {
   confirmedBy: string;
   age: number;
